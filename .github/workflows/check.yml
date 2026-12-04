@@ -2,6 +2,9 @@ name: MoonBit checks
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+env:
+  # 固定与本地验证一致的工具链版本，避免格式化规则随最新版漂移
+  MOONBIT_VERSION: 0.1.20261117
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -9,7 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install MoonBit toolchain
         run: |
-          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh -o /tmp/moonbit-install.sh
+          bash /tmp/moonbit-install.sh "$MOONBIT_VERSION"
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - uses: actions/setup-node@v4
         with:
@@ -20,6 +24,7 @@ jobs:
       - run: moon version --all
       - run: moon fmt --check
       - run: moon info
+      - run: git diff --exit-code
       - run: moon check --deny-warn --target all -j 1
       - run: |
           for target in js wasm-gc wasm; do
