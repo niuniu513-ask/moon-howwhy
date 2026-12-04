@@ -1,0 +1,99 @@
+# moon-howwhy
+
+纯 MoonBit 的关系查询来源解释库。给原始记录分配 token，执行选择、投影、并集和自然连接后，结果仍携带“由哪些记录、通过哪些替代路径产生”的多项式，可做删除影响分析、最小充分来源集合和独立事件概率计算。
+
+[![CI](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml/badge.svg)](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml)
+[![mooncakes.io](https://img.shields.io/badge/mooncakes.io-niuniu513--ask%2Fmoon--howwhy-blue)](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)
+
+包名 `niuniu513-ask/moon-howwhy`，版本 0.1.0，MIT，无第三方运行依赖。安装：`moon add niuniu513-ask/moon-howwhy`；源码与问题跟踪见 [GitHub 仓库](https://github.com/niuniu513-ask/moon-howwhy)。
+
+## 真实工作流
+
+1. **查询解释与供应链数据核对**：分析人员输入订单表和库存表，连接后投影客户，输出每个客户来自哪些“订单 AND 库存”组合。删除某批库存记录，可重算哪些客户结果保留。
+2. **权限路径审计**：平台开发者输入成员关系与组授权表，得到每项权限的全部正向授权路径及最小充分记录集；撤销单个授权后识别仍存在的替代路径。这里只分析正向关系，不执行访问控制，也不处理拒绝优先策略。
+3. **ETL 重复数据诊断**：数据工程师合并多个来源的同一发票，保留 bag 重数与每个输入行的贡献；查询形式导数或删除一个输入 token，解释重复结果是否消失。程序不自行决定哪条业务记录应当去重。
+
+三个合成数据场景均在 `cmd/demo/main.mbt` 中运行。
+
+## 使用
+
+需要 MoonBit 工具链，当前验证版本为 `moonc v0.10.21`（2026-11-16）。JS 示例需要 Node.js；独立对照脚本需要 Python 3.10+ 标准库。
+
+在本项目目录运行：
+
+```powershell
+moon check --deny-warn --target all -j 1
+moon build --deny-warn --target js -j 1
+moon test --deny-warn --target js -j 1
+moon run cmd/demo --target js
+node scripts/cli.mjs examples.json
+python scripts/oracle.py
+moon test --deny-warn --target js -j 1
+```
+
+当前工作区若没有 `moon` 命令，可先设置：
+
+```powershell
+$env:MOON_HOME = 'D:/moonbit/_tools/moon-audit-20261118'
+$env:PATH = "$env:MOON_HOME/bin;$env:PATH"
+```
+
+其他环境使用实际安装路径。JS、Wasm、WasmGC 均已构建和测试；未验证 Native 执行。`scripts/verify.ps1` 可复现开发检查。
+
+## API 示例
+
+调用方包的 `moon.pkg` 导入 `"niuniu513-ask/moon-howwhy" @why`（或用 `moon add niuniu513-ask/moon-howwhy` 后由 `moon.pkg` 自动引入），示例主体：
+
+```moonbit
+let orders = @why.source(
+  ["customer", "product"],
+  [["Ada", "P1"], ["Ada", "P2"]],
+  ["o1", "o2"],
+).unwrap()
+let stock = @why.source(
+  ["product"], [["P1"], ["P2"]], ["s1", "s2"],
+).unwrap()
+let result = @why.project(
+  @why.natural_join(orders, stock).unwrap(), ["customer"],
+).unwrap()
+let explanation = result.rows[0].annotation
+let sufficient = @why.witnesses(explanation).unwrap()
+// sufficient = [["o1", "s1"], ["o2", "s2"]]
+let remaining = @why.delete_tokens(result, ["s2"]).unwrap()
+```
+
+完整公开签名见 `pkg.generated.mbti`。
+
+| API | 输入 → 输出 |
+|---|---|
+| `source` / `relation` | 源表或注释行 → 校验、合并同值元组后的关系 |
+| `select_equal` / `project` / `rename` | 关系 → 筛选、列投影或重命名 |
+| `union_all` / `natural_join` | 两个关系 → 注释加法或乘法传播 |
+| `delete_tokens` | 关系、删除 token → 精确保留未使用这些 token 的推导 |
+| `polynomial` / `token` / `constant` | 非负整数项 → 规范多项式 |
+| `add` / `multiply` / `derivative` | 注释 → 合并、组合或形式灵敏度 |
+| `evaluate` | 注释、非负实数权重 → 半环代入值 |
+| `survives` / `witnesses` | 注释 → 删除后的存在性 / 包含意义下最小充分 token 集 |
+| `probability` | 注释、独立 token 概率 → 枚举可能世界的精确事件概率（Double 数值计算） |
+
+## 语义与边界
+
+注释 `a*b + a*c` 表示两条替代推导；同值结果合并时相加，连接时相乘。`a*a` 保留重复使用同一记录的事实，系数记录 bag 重数。`witnesses` 将重复因子视为同一事件并去除非最小超集；它给出所有包含最小的充分来源集，不是寻找一个最短来源集，也不是解释不存在的结果。
+
+`evaluate` 是通常的非负实数代入，**不能直接当成事件概率**。`a*b+a*c` 在三者概率均为 0.5 时，代入值是 0.5，而事件概率是 0.375；`probability` 通过共享 token 的同一可能世界避免重复计数。token 之间须独立；同名 token 在所有关系中表示同一输入事件。不同来源的不同记录必须使用全局唯一 token；有意复用 token 才表示共享来源/自连接。
+
+关系采用字符串单元格、精确相等与 bag 语义；列名唯一，自然连接按同名列相等，无公共列时做笛卡尔积；零列关系受支持。`project` 不执行 SQL DISTINCT。无 SQL 解析、NULL 三值逻辑、差集、否定、outer join、聚合、递归查询或数据库连接器。本期 API 是正关系代数内核，未来适配层可直接构造 `Relation`，但这些未来能力不计作已完成。
+
+采用**展开的规范稀疏多项式**，不是压缩电路，也不承诺大规模查询性能。上限：64 列，4096 输入/输出行，4096 规范项，单项次数 64，系数 0..10^9；规范化输入或乘法工作项最多 65536；连接输入行对最多 65536；概率 token 最多 16，世界×项数最多 10,000,000。超限返回 `Err`，不截断成“完整结果”。多项式与关系公开记录方便集成，公开操作重新校验并复制数组；调用方不应并发修改传入数组。
+
+## JSON 与验证
+
+`examples.json` 是多项式评估批次。`cmd/batch` 接受一个 JSON 数组参数；`scripts/cli.mjs` 从文件或标准输入读取并分块转交 MoonBit，避免 Windows 参数长度限制。每项有 `terms` 与 `weights`，返回规范项、代入值、概率、最小来源集。因同时计算概率，此批次接口权重须在 [0,1]；更一般非负权重使用库 `evaluate`。单个解析输入上限 1,000,000 UTF-16 code units、1000 项请求，重复 JSON 键拒绝。批次任一项失败则整个批次返回错误。CLI 的单项大小还受操作系统参数限制。
+
+`scripts/oracle.py` 用 Python `Counter`、`Fraction` 和可能世界独立核对 240 组多项式（960 项结果核对），并从原始行对枚举生成 80 个关系回归测试；生成文件已随项目交付。10 个手写测试覆盖 bag/self-join、共享来源概率、错误、边界和复制语义。详见 `docs/VALIDATION.md`。
+
+## 生态关系与赛事
+
+通用多项式、半环、数据血缘图均已有 MoonBit 项目，本项目不声称发明这些基础能力。独立价值是**由关系运算自动推导行级备选/合取来源，并保持可执行的删除与解释语义**。已与 MedSeal、MoonLineage、MoonFlowGraph、Fathom SQL、luna-poly 比较；结果、原始查询范围和未查到的内容见 `SOURCES.md` 和 `docs/NOVELTY.md`。
+
+截至 2026-12-04，有限公开检索未发现相同核心，不是全网零重叠保证。比赛适用信息见 `docs/CONTEST.md`。当前仅本地构建，未初始化 Git、提交、上传、报名或发布，不能称已通过官方审核。申报书须由参赛者理解项目后人工撰写。
