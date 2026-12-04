@@ -1,23 +1,28 @@
-# Local validation — 2026-12-04
+# 验证记录 — 2026-12-04
 
-Local source: `D:/moonbit/moon-howwhy`. Toolchain: moon 0.1.20261117, moonc v0.10.21+06da1ed44, moonrun 0.1.20261117. No Git repository initialized.
+源码：`D:/moonbit/moon-howwhy`，git 仓库已初始化并推送到 <https://github.com/niuniu513-ask/moon-howwhy>。
+本地工具链：moon 0.1.20261117、moonc v0.10.21+06da1ed44、moonrun 0.1.20261117，Windows 11。
+复现命令：`scripts/verify.ps1`（完整终端记录见 `docs/verification.log`）。
 
-| Check | Observed result |
+| 检查 | 实测结果 |
 |---|---|
-| `moon fmt --check` and `moon info` | Passed; generated public interface included |
-| `moon check --deny-warn --target all -j 1` | Passed |
-| JS check/build/test/demo | Passed; **90 tests, 90 passed** |
-| WasmGC build/test/demo | Passed; **90 tests, 90 passed** |
-| Wasm build/test/demo | Passed; **90 tests, 90 passed** |
-| JSON file adapter `node scripts/cli.mjs examples.json` | Passed; evaluation 0.5, event probability 0.375 |
-| Independent Python oracle | **240 polynomial/world cases, 960 comparisons**, all passed |
-| Independent raw-row query fixtures | **80 cases**, included in the 90 tests; original row-pair enumeration supplies expected annotations |
-| Clean source copy without `_build`/`.mooncakes` | JS check/build, all 90 tests, demo and file adapter passed |
+| `moon fmt --check`、`moon info` | 通过；生成的 `pkg.generated.mbti` 与 `cmd/*/pkg.generated.mbti` 包名为 `niuniu513-ask/moon-howwhy` |
+| `moon check --deny-warn --target all -j 1` | 通过 |
+| JS 构建 + 测试 + 演示 | 通过；**90 个测试全部通过** |
+| Wasm 构建 + 测试 + 演示 | 通过；**90 个测试全部通过** |
+| WasmGC 构建 + 测试 + 演示 | 通过；**90 个测试全部通过** |
+| `moon run cmd/demo --target js` | 三类工作流输出正常：Ada 两条独立推导、witnesses `[["o1","s1"],["o2","s2"]]`、事件概率 0.8076000000000001、删 s2 后仅保留 o1/s1 |
+| JSON 适配器 `node scripts/cli.mjs examples.json` | `ok: true`，`evaluation` 0.5，`probability` 0.375 |
+| 独立 Python oracle `python scripts/oracle.py` | seed 20261204，**240 组多项式/世界用例、960 条断言**，另生成 **80 组原始推导回归用例**，全部通过 |
+| 发布包自检 | `moon publish` 打包后解压到临时目录再跑 `moon check`，通过 |
+| GitHub Actions | run 47339990693 通过：类型检查、js/wasm/wasm-gc 构建+测试+演示、oracle、JSON 适配器 |
+| Mooncakes | `niuniu513-ask/moon-howwhy@0.1.0` 已上架（注册表 API 返回 `"version":"0.1.0","yanked":false`） |
+| 消费端安装 | 独立模块 `moon add niuniu513-ask/moon-howwhy` 后编译、运行 `moon test --target js` 通过 |
 
-Full ordinary development checks are reproducible with `scripts/verify.ps1`; terminal transcript: `verification.log`. Independent result summary: `oracle-results.json`. The script regenerates oracle fixtures and then runs them; those generated `.mbt` tests are also included in source so a MoonBit-only consumer can run them without Python.
+90 个测试由 10 个手写用例与 80 个生成的原始推导用例组成。手写用例覆盖半环恒等式与系数上限、重复 token 求导、重叠世界的概率、连接/投影/并集/删除、自连接的 bag 语义、零列与空关系、模式错误、防御性拷贝、JSON 错误与重复键、资源预算与 Unicode token 规范化。
 
-Fresh copy used: `D:/moonbit/_scratch/dec2026-clean-f801c033/moon-howwhy`. The toolchain itself is shared; no project-specific build cache or external packages were copied. This confirms source-level reproducibility in the current toolchain, not arbitrary future compiler compatibility.
+## 边界
 
-The 10 handwritten tests cover semiring identities and coefficient limits, repeated-token derivative, overlapping-world probabilities, join/project/union/remove, self-join bag semantics, zero-column/empty relations, schema errors, defensive copies, JSON errors/duplicate keys, resource budgets and Unicode token canonicalization. They do not prove the implementation correct for every input.
-
-Native executable execution has not been verified. The CI configuration exists but no online CI run was triggered. GitHub publication, Mooncakes package publication, registration, initial review and final contest approval were not performed. These deliberate external omissions do not imply local code failure, but prevent claiming official acceptance. Actual double-project eligibility and December deadlines remain unresolved as recorded in CONTEST.md.
+- 本机没有 C 编译器，native 目标未执行；CI 的 `moon check --target all` 覆盖 native 的类型检查，但不覆盖 native 运行。
+- CI 安装官方最新工具链，格式化规则会随版本漂移，因此 `moon fmt --check` 只作为本地固定工具链的提交门槛，CI 不比较格式。
+- oracle 通过 Node 调用 JS 构建产物 `cmd/batch`，运行前需 `moon build cmd/demo cmd/batch --target js`（`scripts/verify.ps1` 已按此顺序执行）。

@@ -1,17 +1,39 @@
 {
   "project": "moon-howwhy",
   "date": "2026-12-04",
-  "git_initialized": false,
+  "git_initialized": true,
+  "git_commit": "db7930fe16632723def3292c6e818165d2829387",
+  "git_commit_count": 19,
+  "repository": "https://github.com/niuniu513-ask/moon-howwhy",
+  "release": "https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.1.0",
+  "ci_workflow": "https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml",
+  "mooncakes": "https://mooncakes.io/docs/niuniu513-ask/moon-howwhy",
+  "package": "niuniu513-ask/moon-howwhy",
+  "version": "0.1.0",
+  "toolchain": "moon 0.1.20261117 / moonc v0.10.21",
+  "tests": {
+    "js": 90,
+    "wasm": 90,
+    "wasm_gc": 90,
+    "oracle_world_cases": 240,
+    "oracle_assertions": 960,
+    "oracle_raw_cases": 80
+  },
   "files": [
     {
+      "path": ".gitattributes",
+      "bytes": 93,
+      "sha256": "2d5c51b98423d02776c4feeb8e5ee3ec2bd44c00603855fd6443c5f8b6910750"
+    },
+    {
       "path": ".github/workflows/check.yml",
-      "bytes": 958,
-      "sha256": "cf0aedc8afc052d8a00a6dac3cc9c9e41d825ba93c424a7fb9b40c66ee20ae49"
+      "bytes": 1290,
+      "sha256": "64eed85012bc2106e7960924ecd4e2ba136a8f9bd4c2ca251f9be2efc28e8e4c"
     },
     {
       "path": ".gitignore",
-      "bytes": 63,
-      "sha256": "e1379ef102ba7b31e327894cb9a95f02da2d4fb56846d66f242a67e8cb22dbc4"
+      "bytes": 72,
+      "sha256": "38471ed0f4044bd03937211624f9e5045b37fe72e57bfe8c48a060ef72652777"
     },
     {
       "path": "cmd/batch/main.mbt",
@@ -20,13 +42,13 @@
     },
     {
       "path": "cmd/batch/moon.pkg",
-      "bytes": 94,
-      "sha256": "f8ce021302d78797344c78a5b8fb9455d86429728fbe71e68a61d5d9ba0ac0de"
+      "bytes": 102,
+      "sha256": "22ca60fd1a6998a9c51ee3a6cff0be4b03813db79bf9519baf1df78e1377a8dd"
     },
     {
       "path": "cmd/batch/pkg.generated.mbti",
-      "bytes": 156,
-      "sha256": "8fa01d959bc7bb23f15ba4e6d9ccc9ab4010c6ef55fd88f0fdd9160efa375038"
+      "bytes": 164,
+      "sha256": "956955547c37e1a6dd9020f1ba9c2dbfc3aa9f243b1fa438d73c350c2afdd09e"
     },
     {
       "path": "cmd/demo/main.mbt",
@@ -35,43 +57,43 @@
     },
     {
       "path": "cmd/demo/moon.pkg",
-      "bytes": 95,
-      "sha256": "57ee6f3ea221e7a0e2663b0fd5ff3bf67f3ce25d3bee72d72e167ee37ecd0bf3"
+      "bytes": 103,
+      "sha256": "da0f49cc882f290b984bd38c28c79e3eb88d00921bdf1062b3ff3eaf5fb53e19"
     },
     {
       "path": "cmd/demo/pkg.generated.mbti",
-      "bytes": 155,
-      "sha256": "369d73f5cf309736a857cb2c9947ac9d2f389fad39d192034db922434d09a8f0"
+      "bytes": 163,
+      "sha256": "08500c2bdfa5a50fe6571bdfd70c9c71f706c93f74536b68812e6a234b73d48b"
     },
     {
       "path": "docs/CONTEST.md",
-      "bytes": 4006,
-      "sha256": "f5f065b8e21bf70311951cae4f86c8b096bf53308ebb680d09f191d0f1ab7fd1"
+      "bytes": 4005,
+      "sha256": "a0b0cd56057a7ad81ec2e207635370deeab99c040d32410d440d51da488083bc"
     },
     {
       "path": "docs/NOVELTY.md",
-      "bytes": 11078,
-      "sha256": "f19977841fe0cbc04d9415f5f00f9db2410d429dc0997f40b5bf1bfc62b2cd0d"
+      "bytes": 11016,
+      "sha256": "418f0584cdeaa6eabbdfbe3629c07cf420ec51d3f81f0b6c52b3fdc8043d3263"
     },
     {
       "path": "docs/oracle-results.json",
-      "bytes": 199,
-      "sha256": "56ec124e848879bce640fbb633cec50ba119c22e56e1af9f980f098f67080e0a"
+      "bytes": 179,
+      "sha256": "352bd6c50807933355157e4b7bf4d5ddf16f1e69b89748e2407907c4c0469b3f"
     },
     {
       "path": "docs/research-evidence-manifest.json",
-      "bytes": 24374,
-      "sha256": "2a2fddd55f781845ec2a931190b9c6c7b19ff417e0912a05722d99a2cbb9c441"
+      "bytes": 23772,
+      "sha256": "b458f2ad42f1aedfdef0e217ab1d1b5eaa060160b43cdefe927a2d1b081bec7a"
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 2481,
-      "sha256": "4ad0d5227bbb422257ae34481d635525d8420b4d3dc4de4b5bf8d4d2f0086de2"
+      "bytes": 2606,
+      "sha256": "af5a02895372fa5d65d8464abbf6a8bb946c138dc93946d803000a102b94ce30"
     },
     {
       "path": "docs/verification.log",
-      "bytes": 6252,
-      "sha256": "f9b3dddc6f04bf3d2b63cb1b5a8381553f2393d0485ba3254bbfe7ce6ca6beea"
+      "bytes": 6962,
+      "sha256": "0cf3848bca2514fc9b6201ea91f2648502cde52feec08263ebbc5e9fcbdba063"
     },
     {
       "path": "examples.json",
@@ -90,8 +112,8 @@
     },
     {
       "path": "moon.mod",
-      "bytes": 285,
-      "sha256": "9750ea415b967f2c4c8d5c02930bc4767d512caa1442e22613a44f51d6e6bff6"
+      "bytes": 354,
+      "sha256": "1bf12c0ce4503715b3669e8e08e629b015a7d4cbc0e960d95f8425352fc605e0"
     },
     {
       "path": "moon.pkg",
@@ -105,8 +127,8 @@
     },
     {
       "path": "pkg.generated.mbti",
-      "bytes": 1861,
-      "sha256": "bf56500b6e4cd22f339ed68f152b6a46fb3a5f51f0662d06db1c1a87442e7013"
+      "bytes": 1869,
+      "sha256": "983d726ec9129a75b545e649817c8bd43db4294a2567e004ec34d0df53849ca3"
     },
     {
       "path": "provenance.mbt",
@@ -120,8 +142,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7216,
-      "sha256": "6ba8ff6686aa8006a1a0b07895095acb1912a22893f5c8c99815ca65d040316b"
+      "bytes": 7584,
+      "sha256": "9e9df27d300bfb75542ad47f82a84ee561d4f40a9b3a2e4bdc1b47fad9d4fe6c"
     },
     {
       "path": "relation.mbt",
@@ -130,18 +152,18 @@
     },
     {
       "path": "scripts/cli.mjs",
-      "bytes": 1121,
-      "sha256": "422f05ec70e6c5b14c160c284f7e6485d2d45ae68c6b1a160db85b0ffb9b621c"
+      "bytes": 1101,
+      "sha256": "8ce7f82ba96a92fdfb70b5345000950ace9c64d7ef97fc9c183d1e84c47e02b5"
     },
     {
       "path": "scripts/oracle.py",
-      "bytes": 4393,
-      "sha256": "958176404dd7641a3c248ba44414c7af73e7f643941925d301ec56c5821ae774"
+      "bytes": 4732,
+      "sha256": "7bbcc41cef241212d4a8a2913d3cea3be7a823146b18e1869be4df9f11de7398"
     },
     {
       "path": "scripts/verify.ps1",
-      "bytes": 1121,
-      "sha256": "af42bedb22bac56a9a2d2ec919ec58fe8c860eebbd5661abf3e521e2f254b4cf"
+      "bytes": 1095,
+      "sha256": "abd9ee3421226cbd3e8a23be97a588f1917957208f111c609251ae6dd6511d3b"
     },
     {
       "path": "SOURCES.md",
