@@ -1,0 +1,7 @@
+_build/
+.mooncakes/
+*.zip
+__pycache__/
+.DS_Store
+Thumbs.db
+申报书.md
