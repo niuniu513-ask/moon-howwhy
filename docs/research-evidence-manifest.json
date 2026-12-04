@@ -1,0 +1,602 @@
+[
+  {
+    "file": "dblp.html",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\dblp.html",
+    "bytes": 7442,
+    "sha256": "0ff0e76fd840de238daca1ad1b0c8ed43ab5ec85b5d6f4ee6b84e04ae99887e9"
+  },
+  {
+    "file": "fathom-sql-lineage_edges.mbt",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\fathom-sql-lineage_edges.mbt",
+    "bytes": 25586,
+    "sha256": "989594e2fadc437c708c7e1fadbe7bc547d4a8a88a0b4dd7bc102037427868fd"
+  },
+  {
+    "file": "fathom-sql-lineage_model.mbt",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\fathom-sql-lineage_model.mbt",
+    "bytes": 2456,
+    "sha256": "9fa3afacb5d3db49af13d11d140741c895df47defe225a3349695058ec490c17"
+  },
+  {
+    "file": "fathom-sql-README.md",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\fathom-sql-README.md",
+    "bytes": 12894,
+    "sha256": "6675a9fdbbd74ac040fbafdad58b182632304eb68171d2b0095a68208e4512f6"
+  },
+  {
+    "file": "fathom-sql-tree.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\fathom-sql-tree.json",
+    "bytes": 449464,
+    "sha256": "8ed3a9275fdd7f78655d27ed07fa9282f05562f0f577f0938f4e324a4d92edcf"
+  },
+  {
+    "file": "github-0.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-0.json",
+    "bytes": 72,
+    "sha256": "53895997f5e07566d90a3f34b7fbb880fb1acf32d885aa31fbb268a6d7769d2a"
+  },
+  {
+    "file": "github-1.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-1.json",
+    "bytes": 84734,
+    "sha256": "6f5f50f05099c9e285451fe1f9a2f2861ec4213d3573433feef9d8c9bc359ebf"
+  },
+  {
+    "file": "github-2.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-2.json",
+    "bytes": 72,
+    "sha256": "53895997f5e07566d90a3f34b7fbb880fb1acf32d885aa31fbb268a6d7769d2a"
+  },
+  {
+    "file": "github-3.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-3.json",
+    "bytes": 6286,
+    "sha256": "9396ab0c42863a79ac57bbf551f2b017f531f0f15726d6702c959d8f4758d813"
+  },
+  {
+    "file": "github-4.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-4.json",
+    "bytes": 26231,
+    "sha256": "5059911a1998924c345b43c73e7ea5aa9a893ab6cf2344938084cf4ec28bbd1f"
+  },
+  {
+    "file": "github-5.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-5.json",
+    "bytes": 6190,
+    "sha256": "fa8f1db6d753688db4cf617a8020854d3609843eb83ad94f66524e6f18154060"
+  },
+  {
+    "file": "github-6.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-6.json",
+    "bytes": 6430,
+    "sha256": "2e16119d1cbdac4cca5db9ca6a0b6657ab4bac5de92f1199565ecc6f52f264d4"
+  },
+  {
+    "file": "github-7.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-7.json",
+    "bytes": 6286,
+    "sha256": "9396ab0c42863a79ac57bbf551f2b017f531f0f15726d6702c959d8f4758d813"
+  },
+  {
+    "file": "github-8.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-8.json",
+    "bytes": 12401,
+    "sha256": "5ca5a62cdc69e29b36838689f005078ea5309c93f8a7f295a9d4c2de73c0a609"
+  },
+  {
+    "file": "github-query-summary.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-query-summary.json",
+    "bytes": 8756,
+    "sha256": "7e906ffd31bbd7313d77d2f9a5b55d88ecaf5e6166f5e232c16c745505a75072"
+  },
+  {
+    "file": "github-round2-1.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-round2-1.json",
+    "bytes": 13492,
+    "sha256": "bda8ed404a6927ca585528642713e46dc8431161d3d246a8b9ae4784ed4bb0d1"
+  },
+  {
+    "file": "github-round2-2.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-round2-2.json",
+    "bytes": 6404,
+    "sha256": "aa3e957bc21188499fc6623d5e125ca51df6f3c0c3dba3c2efd7f3ea72c476a7"
+  },
+  {
+    "file": "github-round2-3.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-round2-3.json",
+    "bytes": 97745,
+    "sha256": "b7c6a052285bb8e7aca619da4a17b98bc685a50024f01d0baf2d7254fdab8c14"
+  },
+  {
+    "file": "github-round2-4.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-round2-4.json",
+    "bytes": 38830,
+    "sha256": "8e780cd5442d4264e3573ad860294a6e925e5c967447f5fd901134ab05b98e64"
+  },
+  {
+    "file": "github-round2-5.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-round2-5.json",
+    "bytes": 6618,
+    "sha256": "c9839515dac7d28adcdfa67d84d6139ef5c9278d54c2baf43f2a9b45d9f7ed5e"
+  },
+  {
+    "file": "github-round2-6.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-round2-6.json",
+    "bytes": 72,
+    "sha256": "53895997f5e07566d90a3f34b7fbb880fb1acf32d885aa31fbb268a6d7769d2a"
+  },
+  {
+    "file": "github-round2-7.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-round2-7.json",
+    "bytes": 72,
+    "sha256": "53895997f5e07566d90a3f34b7fbb880fb1acf32d885aa31fbb268a6d7769d2a"
+  },
+  {
+    "file": "github-round2-8.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-round2-8.json",
+    "bytes": 72,
+    "sha256": "53895997f5e07566d90a3f34b7fbb880fb1acf32d885aa31fbb268a6d7769d2a"
+  },
+  {
+    "file": "github-round2-9.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-round2-9.json",
+    "bytes": 19416,
+    "sha256": "9c27dfa120279e7c8a97604e68f72dbb071fbfe2b6da34a997a76b87f33e7a29"
+  },
+  {
+    "file": "github-round2-summary.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-round2-summary.json",
+    "bytes": 10990,
+    "sha256": "37c982ebc30496e2667b894e314e3e099b86a6c93f122bb23eabfd07ec9c676a"
+  },
+  {
+    "file": "github-round3-0.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-round3-0.json",
+    "bytes": 72,
+    "sha256": "53895997f5e07566d90a3f34b7fbb880fb1acf32d885aa31fbb268a6d7769d2a"
+  },
+  {
+    "file": "github-round3-summary.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\github-round3-summary.json",
+    "bytes": 899,
+    "sha256": "12009ca612d4b51ab93a901652cc18311ecb0e047bdabe54b5e917fe6c2fe5c2"
+  },
+  {
+    "file": "green-probe.pdf",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\green-probe.pdf",
+    "bytes": 62381,
+    "sha256": "f2f60b72cf79574d5d2bc55ad40a72e2690eaf1b79f4c586e460d1a7959a9fd3"
+  },
+  {
+    "file": "luna-poly-doc_manual_architecture.md",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\luna-poly-doc_manual_architecture.md",
+    "bytes": 4649,
+    "sha256": "584dcbeebbaf73ae162b3f64cfd893467581ee992b6715b45703bf36ceaaae66"
+  },
+  {
+    "file": "luna-poly-README.md",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\luna-poly-README.md",
+    "bytes": 3497,
+    "sha256": "55188da85c3eafb5b6c031749989d0e8db9e9277d8380d123441f8b52c14ba0b"
+  },
+  {
+    "file": "luna-poly-src_immut_context_context.mbt",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\luna-poly-src_immut_context_context.mbt",
+    "bytes": 26883,
+    "sha256": "1cb0b5b539a043a4ab31a171f03906904fed6b43a9470b2cf4b397ebfacadc7a"
+  },
+  {
+    "file": "luna-poly-src_immut_context_pkg.generated.mbti",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\luna-poly-src_immut_context_pkg.generated.mbti",
+    "bytes": 6585,
+    "sha256": "8c411b2359fd196e39c881c78096f52d5bc130c6175a2614a040c1518329b3c5"
+  },
+  {
+    "file": "luna-poly-src_immut_sparse_pkg.generated.mbti",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\luna-poly-src_immut_sparse_pkg.generated.mbti",
+    "bytes": 3654,
+    "sha256": "bb05dfccec927c700795e29ddddc5944872e67b59f77291e5a75aeb08ffb7b20"
+  },
+  {
+    "file": "luna-poly-src_immut_sparse_sparse_polynomial.mbt",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\luna-poly-src_immut_sparse_sparse_polynomial.mbt",
+    "bytes": 8676,
+    "sha256": "0ab22633031b3a14b6e65ab5353c94f599c3591256ca651ae3fafb40c4c1d5d0"
+  },
+  {
+    "file": "luna-poly-tree.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\luna-poly-tree.json",
+    "bytes": 37439,
+    "sha256": "a1e441ef779dce77726d8cde14d49584501738be0951f8dc113aa8b5b6fe8ef7"
+  },
+  {
+    "file": "mc-round2-0.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round2-0.json",
+    "bytes": 1005,
+    "sha256": "0b54400a13add6d7f3541156d6c0f24d53dc6f2589cbd269bafb7ebc4f955ec4"
+  },
+  {
+    "file": "mc-round2-1.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round2-1.json",
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "file": "mc-round2-10.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round2-10.json",
+    "bytes": 32528,
+    "sha256": "51c754e58ff0902277342b3cfcfb245ad571b4bde6bb6f9c653c51a59583abfe"
+  },
+  {
+    "file": "mc-round2-11.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round2-11.json",
+    "bytes": 21039,
+    "sha256": "7919c9e5c70e488fd513acb898ff790dcde324f510490890d9386b5fad3e7604"
+  },
+  {
+    "file": "mc-round2-2.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round2-2.json",
+    "bytes": 35306,
+    "sha256": "4d966e3b490e29972e57ec4be66dd65600cae3bc84fb74721660f2b42c4027f9"
+  },
+  {
+    "file": "mc-round2-3.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round2-3.json",
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "file": "mc-round2-4.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round2-4.json",
+    "bytes": 52005,
+    "sha256": "757bb8046538f2f02ff68d0ce68997280c74a7f5d988c7755364744af4dec0af"
+  },
+  {
+    "file": "mc-round2-5.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round2-5.json",
+    "bytes": 7487,
+    "sha256": "7b43897317f2f701c82eccc95b974ef5ff30561850ed3574819704a4e839e95d"
+  },
+  {
+    "file": "mc-round2-6.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round2-6.json",
+    "bytes": 22246,
+    "sha256": "554f907b733d79eb8ddbca69832b3591d94ea61e8d3ec11a935a5a5b517ecf9c"
+  },
+  {
+    "file": "mc-round2-7.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round2-7.json",
+    "bytes": 30843,
+    "sha256": "6f724faef55d3babf648650f833d8b8301f520b39da14f109cc3667c62e619c3"
+  },
+  {
+    "file": "mc-round2-8.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round2-8.json",
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "file": "mc-round2-9.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round2-9.json",
+    "bytes": 1458,
+    "sha256": "543fa19c62ba8cde463afaa504835d5a05601ecd9d0cbeca07a3f86e990c77cb"
+  },
+  {
+    "file": "mc-round3-0.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round3-0.json",
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "file": "mc-round3-1.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round3-1.json",
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "file": "mc-round3-2.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round3-2.json",
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "file": "mc-round3-3.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round3-3.json",
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "file": "mc-round3-4.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round3-4.json",
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "file": "mc-round3-5.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round3-5.json",
+    "bytes": 2897,
+    "sha256": "7fa7f028aec1195d83c178a824b26b1bcb633dceed0e91497f409a19750271ef"
+  },
+  {
+    "file": "mc-round3-6.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mc-round3-6.json",
+    "bytes": 17825,
+    "sha256": "100e7ebabc02b9bdffb710217e4b30344836b2272c96f9c0fa44f467265e1fa5"
+  },
+  {
+    "file": "MedSeal-api_evidence_evidence.mbt",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\MedSeal-api_evidence_evidence.mbt",
+    "bytes": 6054,
+    "sha256": "704df4e75c1ea079d5b4a9c2c6944c11bf60dca4394f73613d8d53e8d817d064"
+  },
+  {
+    "file": "MedSeal-api_evidence_pkg.generated.mbti",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\MedSeal-api_evidence_pkg.generated.mbti",
+    "bytes": 1557,
+    "sha256": "e50aa9ab9c10098b4958408a53f10ee738f0090d5c44098382cf796d4b8de301"
+  },
+  {
+    "file": "MedSeal-README.md",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\MedSeal-README.md",
+    "bytes": 3651,
+    "sha256": "2310d5a8f25379d2d58374d4c84ad6dae44c8dd75c91138b3134f842d095c0ba"
+  },
+  {
+    "file": "MedSeal-tree.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\MedSeal-tree.json",
+    "bytes": 330854,
+    "sha256": "10e5e41c8d99ef2357a80834192e0480ec7c10a39e2b6abfb1a8b6c92afff8bc"
+  },
+  {
+    "file": "MoonBDD-moon.mod",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\MoonBDD-moon.mod",
+    "bytes": 749,
+    "sha256": "46f965d8d303009e1f9e013ae95e1fc76ffc2aa31bb147db7859c1ca1de7db84"
+  },
+  {
+    "file": "MoonBDD-pkg.generated.mbti",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\MoonBDD-pkg.generated.mbti",
+    "bytes": 9759,
+    "sha256": "9b61f62780792c592e7567b73d0b82837ca02a769194d7cdc05ba72631a082f8"
+  },
+  {
+    "file": "MoonBDD-README.md",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\MoonBDD-README.md",
+    "bytes": 6633,
+    "sha256": "3acc343d453399384c300bcfd2eb4a769298f0cef9ff4bc66d2c4991e6c105fe"
+  },
+  {
+    "file": "mooncakes-BDD.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-BDD.json",
+    "bytes": 11666,
+    "sha256": "2f6a94ec7a2d80d36fbdaacde0adc18ae782ff9bf38863331bc022d59cb91ae0"
+  },
+  {
+    "file": "mooncakes-calibration.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-calibration.json",
+    "bytes": 36716,
+    "sha256": "007e5693ea7c0e57caba9d47c5def0dbaacb189db97155b4f22f746262d72037"
+  },
+  {
+    "file": "mooncakes-conformal.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-conformal.json",
+    "bytes": 33368,
+    "sha256": "cfc49bc7a6e7e47bb8951ea588e1b38df32aa428c896ee130994f39c963f92ac"
+  },
+  {
+    "file": "mooncakes-Dempster.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-Dempster.json",
+    "bytes": 1427,
+    "sha256": "07d9f06209596d75cad14c2b503d4a9149394f93105f7fca7a914b258ba06a62"
+  },
+  {
+    "file": "mooncakes-fault.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-fault.json",
+    "bytes": 42894,
+    "sha256": "0a674fa3f2e2f0431ba3dcfff76cb83837e24f4927cef37e6a2f4f426f5b8001"
+  },
+  {
+    "file": "mooncakes-lineage.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-lineage.json",
+    "bytes": 39301,
+    "sha256": "c7a68091089eed889816313f76cb9d859dffbaf2325257f559c5af07dcfea3eb"
+  },
+  {
+    "file": "mooncakes-normal.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-normal.json",
+    "bytes": 36846,
+    "sha256": "308b6409470fea60581d02841157a853d732183c0a35746e116cf3b912b2ae77"
+  },
+  {
+    "file": "mooncakes-prediction.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-prediction.json",
+    "bytes": 40911,
+    "sha256": "48ceb434bc3f19656794c71c541f57ac8d1d2f6b9283b16648024ac44584f04e"
+  },
+  {
+    "file": "mooncakes-provenance.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-provenance.json",
+    "bytes": 21573,
+    "sha256": "ba4d8b8469fbd877d0724dc8dad12cd76a1f0401900781f6ca5a0141bdd296c7"
+  },
+  {
+    "file": "mooncakes-round2-summary.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-round2-summary.json",
+    "bytes": 33669,
+    "sha256": "23b1edd946bda433c89f2df2ad08784d199036efb3c9cd4f1742cfdd5c021594"
+  },
+  {
+    "file": "mooncakes-round3-summary.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-round3-summary.json",
+    "bytes": 6531,
+    "sha256": "d85b117f335a6d26373b58eb1a98b80db8535cba28dd783f166ef68e90d1a76c"
+  },
+  {
+    "file": "mooncakes-semiring.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-semiring.json",
+    "bytes": 9622,
+    "sha256": "9eaeae34c76f99d402a122c85f634c590dcc6cf43ce244b54423bd564c5b978d"
+  },
+  {
+    "file": "mooncakes-Shafer.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-Shafer.json",
+    "bytes": 41323,
+    "sha256": "798cadf8227437c87333a987b8ff11582866f6f15c0f4b14c63c34fffd0844e1"
+  },
+  {
+    "file": "mooncakes-Shapley.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-Shapley.json",
+    "bytes": 7712,
+    "sha256": "7f4cc9b8e76caa12e58be7490a04171e8261d38b80fdc5ae5fda89a511ea3788"
+  },
+  {
+    "file": "mooncakes-summary.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes-summary.json",
+    "bytes": 470094,
+    "sha256": "c95f41d34ac809d59819c8df32bebd19a93921f64a213c8bc61552b8dcd2791b"
+  },
+  {
+    "file": "mooncakes.html",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes.html",
+    "bytes": 136358,
+    "sha256": "3503c69dca3226c4e79e38b69869198321113d95dcc3a3bff99cc4af2bcf6de0"
+  },
+  {
+    "file": "mooncakes.js",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\mooncakes.js",
+    "bytes": 1479445,
+    "sha256": "869fd8004621c69de14c2e46e3f3037adee1598da11a4281fc7b36d1c50c0630"
+  },
+  {
+    "file": "moonfault-moon.mod",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonfault-moon.mod",
+    "bytes": 330,
+    "sha256": "3e9a3450471a5d79d64a346888345005843dae89111ece31012f958aeab37d0e"
+  },
+  {
+    "file": "moonfault-pkg.generated.mbti",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonfault-pkg.generated.mbti",
+    "bytes": 5441,
+    "sha256": "ec3943acdc57821547f5f6f52ff5a3262641436d75e7e93f21c100a7260cc8a9"
+  },
+  {
+    "file": "moonfault-README.md",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonfault-README.md",
+    "bytes": 4122,
+    "sha256": "08d3ec16535a998cdc8b8a13dd86f448dde56498528ef66e9b8fa4545e45bbd8"
+  },
+  {
+    "file": "moonflowgraph-flowgraph.mbt",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonflowgraph-flowgraph.mbt",
+    "bytes": 18262,
+    "sha256": "beace6b523c6b381c1cd782465327f80be8c2fbf9a8f3a832233af66c35589c7"
+  },
+  {
+    "file": "moonflowgraph-pkg.generated.mbti",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonflowgraph-pkg.generated.mbti",
+    "bytes": 8542,
+    "sha256": "2b2d87418e0535637171313696dde930772d78c140c69914d3b21bd3a218c12b"
+  },
+  {
+    "file": "moonflowgraph-README.md",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonflowgraph-README.md",
+    "bytes": 7988,
+    "sha256": "134622882608ea70cf749004fb136f172d3bd48d93ce3fa54a60ca4b18ae1e39"
+  },
+  {
+    "file": "moonflowgraph-tree.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonflowgraph-tree.json",
+    "bytes": 16721,
+    "sha256": "492cc91885199e6eb03513e4d3775cd11b945d7a9981aecfc0f0249308306975"
+  },
+  {
+    "file": "moonlineage-moonlineage.mbt",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonlineage-moonlineage.mbt",
+    "bytes": 13336,
+    "sha256": "7be64a1ca54b11e8c972a8646d8e152b1f27d4ac2ca1c7cc8c19c4aefeacd7d0"
+  },
+  {
+    "file": "moonlineage-pkg.generated.mbti",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonlineage-pkg.generated.mbti",
+    "bytes": 4658,
+    "sha256": "696df3edef591087c03ffc5759c426be37f39507bca8c9a5f6f59f15101e14a8"
+  },
+  {
+    "file": "moonlineage-README.md",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonlineage-README.md",
+    "bytes": 5734,
+    "sha256": "0753af83f79a333f1a0828309c6fddba5c197e61c46e439a4223f7def56e1a01"
+  },
+  {
+    "file": "moonlineage-tree.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonlineage-tree.json",
+    "bytes": 10345,
+    "sha256": "09b3107350e496fe9fbaf27a60dfa28d6aeabb20e95e33f5a483e3ad747453a5"
+  },
+  {
+    "file": "moonnormal-moon.mod",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonnormal-moon.mod",
+    "bytes": 423,
+    "sha256": "32a9237cedf7f71b39a988060a6f4568a4853ec09332b24e80970b57d4a600c9"
+  },
+  {
+    "file": "moonnormal-pkg.generated.mbti",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonnormal-pkg.generated.mbti",
+    "bytes": 13199,
+    "sha256": "665b2f593c9f87c79cc8d9146125ca71777466aefb004b575ec6155c09dbcbdc"
+  },
+  {
+    "file": "moonnormal-README.md",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\moonnormal-README.md",
+    "bytes": 5269,
+    "sha256": "1772f77d935e3fe854d6fcc49ff4661ca8d1118981220dcb3eea58d05787848e"
+  },
+  {
+    "file": "paper2-1.pdf",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\paper2-1.pdf",
+    "bytes": 888032,
+    "sha256": "1bbe46c4b002385da71d7021a92c1dc47f523ce2fa8fcad616b83edbc53b8502"
+  },
+  {
+    "file": "paper3-2.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\paper3-2.json",
+    "bytes": 6728,
+    "sha256": "8a0581480de2f89bf747cece52dbaf09de1c9d3b43e0a84d98267f2ec95c588d"
+  },
+  {
+    "file": "pods07-probe.pdf",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\pods07-probe.pdf",
+    "bytes": 985,
+    "sha256": "386b34a61993becbf7b38a44cdefdb19d704ffa04849de52bc3d698793841f34"
+  },
+  {
+    "file": "prov07-probe.pdf",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\prov07-probe.pdf",
+    "bytes": 39314,
+    "sha256": "708aa152b42907a974a9e78b85d1ed03833d859fe32b425c8cda4f94ed7d4d5e"
+  },
+  {
+    "file": "provenance-neighbor-summary.json",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\provenance-neighbor-summary.json",
+    "bytes": 38086,
+    "sha256": "ebd1c2d3f478796dfca152eb1ed3c185419a5f66eea6fe8f710b2b5c9924eea7"
+  },
+  {
+    "file": "REPORT.md",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\REPORT.md",
+    "bytes": 10693,
+    "sha256": "a87447c56311e20e42b8b8803f1f12edf404b317ade3d86f3a8deb3b9d21afe2"
+  },
+  {
+    "file": "tannen-2017.txt",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\tannen-2017.txt",
+    "bytes": 22040,
+    "sha256": "cec37f973ec7b2a3dbaf2a56ea0be07a413ea2c66a37787d084731d71cf53b94"
+  },
+  {
+    "file": "tannen-home.html",
+    "local_evidence_path": "D:\\moonbit\\_scratch\\dec2026-novelty\\tannen-home.html",
+    "bytes": 2327,
+    "sha256": "20f819892a5067bfba8a27b7f1312c4c9f2d817a32ae22e738942ca839847f88"
+  }
+]

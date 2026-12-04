@@ -1,0 +1,109 @@
+moon 0.1.20261117 (eb64713 2026-11-17) D:\moonbit\_tools\moon-audit-20261118\bin\moon.exe
+moonc v0.10.21+06da1ed44 (2026-11-16) D:\moonbit\_tools\moon-audit-20261118\bin\moonc.exe
+moonrun 0.1.20261117 (eb64713 2026-11-17) D:\moonbit\_tools\moon-audit-20261118\bin\moonrun.exe
+Finished. moon: ran 11 tasks, now up to date
+Finished. moon: ran 4 tasks, now up to date
+Finished. moon: ran 28 tasks, now up to date
+Artifacts:
+  local/moon-howwhy/cmd/batch  js  D:\moonbit\moon-howwhy\_build\js\debug\build\cmd\batch\batch.js
+  local/moon-howwhy/cmd/demo   js  D:\moonbit\moon-howwhy\_build\js\debug\build\cmd\demo\demo.js
+Finished. moon: ran 5 tasks, now up to date
+Total tests: 90, passed: 90, failed: 0.
+Order + inventory explanation: Ada has two independent derivations
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}]}},{"cells":["Bo"],"annotation":{"terms":[{"coefficient":1,"factors":["o3","s2"]}]}}]}
+Minimal sufficient input sets:
+[["o1","s1"],["o2","s2"]]
+Probability with overlapping/shared records is evaluated by possible worlds:
+0.8076000000000001
+What if s2 is removed?
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]}]}}]}
+Entitlement audit: membership AND grant; either path suffices
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g1","m1"]},{"coefficient":1,"factors":["g2","m2"]}]}}]}
+Removing one grant retains access through another membership:
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g2","m2"]}]}}]}
+ETL reconciliation: two independent ingestion sources
+{"columns":["invoice"],"rows":[{"cells":["I-17"],"annotation":{"terms":[{"coefficient":1,"factors":["fileA_row1"]},{"coefficient":1,"factors":["fileB_row9"]}]}}]}
+Sensitivity of output multiplicity to fileA_row1:
+{"terms":[{"coefficient":1,"factors":[]}]}
+Artifacts:
+  local/moon-howwhy/cmd/batch  wasm-gc  D:\moonbit\moon-howwhy\_build\wasm-gc\debug\build\cmd\batch\batch.wasm
+  local/moon-howwhy/cmd/demo   wasm-gc  D:\moonbit\moon-howwhy\_build\wasm-gc\debug\build\cmd\demo\demo.wasm
+Finished. moon: ran 5 tasks, now up to date
+Total tests: 90, passed: 90, failed: 0.
+Order + inventory explanation: Ada has two independent derivations
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}]}},{"cells":["Bo"],"annotation":{"terms":[{"coefficient":1,"factors":["o3","s2"]}]}}]}
+Minimal sufficient input sets:
+[["o1","s1"],["o2","s2"]]
+Probability with overlapping/shared records is evaluated by possible worlds:
+0.8076000000000001
+What if s2 is removed?
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]}]}}]}
+Entitlement audit: membership AND grant; either path suffices
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g1","m1"]},{"coefficient":1,"factors":["g2","m2"]}]}}]}
+Removing one grant retains access through another membership:
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g2","m2"]}]}}]}
+ETL reconciliation: two independent ingestion sources
+{"columns":["invoice"],"rows":[{"cells":["I-17"],"annotation":{"terms":[{"coefficient":1,"factors":["fileA_row1"]},{"coefficient":1,"factors":["fileB_row9"]}]}}]}
+Sensitivity of output multiplicity to fileA_row1:
+{"terms":[{"coefficient":1,"factors":[]}]}
+Artifacts:
+  local/moon-howwhy/cmd/batch  wasm  D:\moonbit\moon-howwhy\_build\wasm\debug\build\cmd\batch\batch.wasm
+  local/moon-howwhy/cmd/demo   wasm  D:\moonbit\moon-howwhy\_build\wasm\debug\build\cmd\demo\demo.wasm
+Finished. moon: ran 5 tasks, now up to date
+Total tests: 90, passed: 90, failed: 0.
+Order + inventory explanation: Ada has two independent derivations
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}]}},{"cells":["Bo"],"annotation":{"terms":[{"coefficient":1,"factors":["o3","s2"]}]}}]}
+Minimal sufficient input sets:
+[["o1","s1"],["o2","s2"]]
+Probability with overlapping/shared records is evaluated by possible worlds:
+0.8076000000000001
+What if s2 is removed?
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]}]}}]}
+Entitlement audit: membership AND grant; either path suffices
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g1","m1"]},{"coefficient":1,"factors":["g2","m2"]}]}}]}
+Removing one grant retains access through another membership:
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g2","m2"]}]}}]}
+ETL reconciliation: two independent ingestion sources
+{"columns":["invoice"],"rows":[{"cells":["I-17"],"annotation":{"terms":[{"coefficient":1,"factors":["fileA_row1"]},{"coefficient":1,"factors":["fileB_row9"]}]}}]}
+Sensitivity of output multiplicity to fileA_row1:
+{"terms":[{"coefficient":1,"factors":[]}]}
+{"seed": 20261204, "polynomial_world_cases": 240, "assertions": 960, "generated_raw_relation_cases": 80, "status": "passed; run moon test for generated cases"}
+Finished. moon: ran 11 tasks, now up to date
+Total tests: 90, passed: 90, failed: 0.
+{
+  "ok": true,
+  "result": [
+    {
+      "polynomial": {
+        "terms": [
+          {
+            "coefficient": 1,
+            "factors": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "coefficient": 1,
+            "factors": [
+              "a",
+              "c"
+            ]
+          }
+        ]
+      },
+      "evaluation": 0.5,
+      "probability": 0.375,
+      "witnesses": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ]
+    }
+  ]
+}

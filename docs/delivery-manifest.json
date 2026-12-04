@@ -1,0 +1,157 @@
+{
+  "project": "moon-howwhy",
+  "date": "2026-12-04",
+  "git_initialized": false,
+  "files": [
+    {
+      "path": ".github/workflows/check.yml",
+      "bytes": 958,
+      "sha256": "cf0aedc8afc052d8a00a6dac3cc9c9e41d825ba93c424a7fb9b40c66ee20ae49"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 63,
+      "sha256": "e1379ef102ba7b31e327894cb9a95f02da2d4fb56846d66f242a67e8cb22dbc4"
+    },
+    {
+      "path": "cmd/batch/main.mbt",
+      "bytes": 372,
+      "sha256": "a079534456bab47d606fe0246ca5e823f0249c2232126ccc03d5c2d69a4b0a5f"
+    },
+    {
+      "path": "cmd/batch/moon.pkg",
+      "bytes": 94,
+      "sha256": "f8ce021302d78797344c78a5b8fb9455d86429728fbe71e68a61d5d9ba0ac0de"
+    },
+    {
+      "path": "cmd/batch/pkg.generated.mbti",
+      "bytes": 156,
+      "sha256": "8fa01d959bc7bb23f15ba4e6d9ccc9ab4010c6ef55fd88f0fdd9160efa375038"
+    },
+    {
+      "path": "cmd/demo/main.mbt",
+      "bytes": 2244,
+      "sha256": "cd59ecd71fee40790eed8149b28159bc5541d50fa4401b5b62e6eadf100eddd4"
+    },
+    {
+      "path": "cmd/demo/moon.pkg",
+      "bytes": 95,
+      "sha256": "57ee6f3ea221e7a0e2663b0fd5ff3bf67f3ce25d3bee72d72e167ee37ecd0bf3"
+    },
+    {
+      "path": "cmd/demo/pkg.generated.mbti",
+      "bytes": 155,
+      "sha256": "369d73f5cf309736a857cb2c9947ac9d2f389fad39d192034db922434d09a8f0"
+    },
+    {
+      "path": "docs/CONTEST.md",
+      "bytes": 4006,
+      "sha256": "f5f065b8e21bf70311951cae4f86c8b096bf53308ebb680d09f191d0f1ab7fd1"
+    },
+    {
+      "path": "docs/NOVELTY.md",
+      "bytes": 11078,
+      "sha256": "f19977841fe0cbc04d9415f5f00f9db2410d429dc0997f40b5bf1bfc62b2cd0d"
+    },
+    {
+      "path": "docs/oracle-results.json",
+      "bytes": 199,
+      "sha256": "56ec124e848879bce640fbb633cec50ba119c22e56e1af9f980f098f67080e0a"
+    },
+    {
+      "path": "docs/research-evidence-manifest.json",
+      "bytes": 24374,
+      "sha256": "2a2fddd55f781845ec2a931190b9c6c7b19ff417e0912a05722d99a2cbb9c441"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "bytes": 2481,
+      "sha256": "4ad0d5227bbb422257ae34481d635525d8420b4d3dc4de4b5bf8d4d2f0086de2"
+    },
+    {
+      "path": "docs/verification.log",
+      "bytes": 6252,
+      "sha256": "f9b3dddc6f04bf3d2b63cb1b5a8381553f2393d0485ba3254bbfe7ce6ca6beea"
+    },
+    {
+      "path": "examples.json",
+      "bytes": 177,
+      "sha256": "0b1db3b1f60435ebb462488a080e48fbaba7e443d711220555e45ab2e9caf184"
+    },
+    {
+      "path": "json_io.mbt",
+      "bytes": 2846,
+      "sha256": "bb09fca55eb1cd2daeb416d4bdceca11b4730d4fc34c2d35d23dd59c088e9adb"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1102,
+      "sha256": "b25a900f5a2c6bb31e2f98be586d358437731302c48408e765adf3ce45b09f66"
+    },
+    {
+      "path": "moon.mod",
+      "bytes": 285,
+      "sha256": "9750ea415b967f2c4c8d5c02930bc4767d512caa1442e22613a44f51d6e6bff6"
+    },
+    {
+      "path": "moon.pkg",
+      "bytes": 38,
+      "sha256": "0c9c8b5768ee43ba43fead81e79b877ec73f2ab9742f23fc18d5c816775b3272"
+    },
+    {
+      "path": "oracle_generated_wbtest.mbt",
+      "bytes": 61762,
+      "sha256": "ee4e52d094e3d1dab1d10636a693403519ed77bbc319f6600884b7c30bbd012e"
+    },
+    {
+      "path": "pkg.generated.mbti",
+      "bytes": 1861,
+      "sha256": "bf56500b6e4cd22f339ed68f152b6a46fb3a5f51f0662d06db1c1a87442e7013"
+    },
+    {
+      "path": "provenance.mbt",
+      "bytes": 7618,
+      "sha256": "9fb69fbafbbca361973a0e9dff49d16dc99030f932f00a44813dbaea03a18998"
+    },
+    {
+      "path": "provenance_wbtest.mbt",
+      "bytes": 6522,
+      "sha256": "96ecd35d1d665d9248702617b907ef777920c1e1ad47747904f9110eb43f2fab"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7216,
+      "sha256": "6ba8ff6686aa8006a1a0b07895095acb1912a22893f5c8c99815ca65d040316b"
+    },
+    {
+      "path": "relation.mbt",
+      "bytes": 5898,
+      "sha256": "73c64f42f6988bc08d04bdcc3ad3eccccd94f18f37352ff152e4fe5cae24b67e"
+    },
+    {
+      "path": "scripts/cli.mjs",
+      "bytes": 1121,
+      "sha256": "422f05ec70e6c5b14c160c284f7e6485d2d45ae68c6b1a160db85b0ffb9b621c"
+    },
+    {
+      "path": "scripts/oracle.py",
+      "bytes": 4393,
+      "sha256": "958176404dd7641a3c248ba44414c7af73e7f643941925d301ec56c5821ae774"
+    },
+    {
+      "path": "scripts/verify.ps1",
+      "bytes": 1121,
+      "sha256": "af42bedb22bac56a9a2d2ec919ec58fe8c860eebbd5661abf3e521e2f254b4cf"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 4591,
+      "sha256": "d2dc1865ace326c5a9ca09df1d8bf57d8249a741f5d263c12fc488e73a2a8ac7"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 611,
+      "sha256": "8eb71dfceea140aa91a879303d0977026616a1b2de9e0329381a7b934ca83691"
+    }
+  ]
+}
