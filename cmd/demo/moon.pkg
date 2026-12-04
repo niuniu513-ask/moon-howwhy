@@ -1,0 +1,6 @@
+import {
+  "moonbitlang/core/json",
+  "niuniu513-ask/moon-howwhy" @lib,
+}
+
+pkgtype(kind: "executable")
