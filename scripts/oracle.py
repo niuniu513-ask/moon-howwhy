@@ -5,9 +5,10 @@ from collections import Counter
 from fractions import Fraction as F
 from itertools import product
 from pathlib import Path
-import json, random, subprocess
+import json, os, random, subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
+MOON = os.environ.get('MOON_BIN', 'moon')
 rng = random.Random(20261204)
 requests, expected = [], []
 for _ in range(240):
@@ -83,6 +84,13 @@ test "oracle raw derivation case %d" {
 }
 ''' % (case, mb(left), mb(lt), mb(right), mb(rt), ','.join(rows)))
 (ROOT / 'oracle_generated_wbtest.mbt').write_text('\n'.join(tests), encoding='utf-8')
+# Keep the generated fixtures in canonical format so `moon fmt --check` stays green
+# after regenerating them; formatting is a separate toolchain concern, not a test.
+try:
+    subprocess.run([MOON, 'fmt'], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+except (OSError, subprocess.CalledProcessError) as exc:
+    print('warning: could not run moon fmt on generated tests:', exc)
+
 report = dict(seed=20261204, polynomial_world_cases=len(requests), assertions=len(requests)*4,
               generated_raw_relation_cases=80, status='passed; run moon test for generated cases')
 (ROOT / 'docs/oracle-results.json').write_text(json.dumps(report, indent=2)+'\n')

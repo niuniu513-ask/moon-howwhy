@@ -1,74 +1,85 @@
+# verification transcript — 2026-12-04 — moon 0.1.20261117 (moonc v0.10.21), Windows 11 — targets js / wasm / wasm-gc
+# 复现：设置 MOON_HOME=D:/moonbit/_tools/moon-audit-20261118，然后 powershell -ExecutionPolicy Bypass -File scripts/verify.ps1
+# 说明：本机无 C 编译器，native 目标未执行；CI 在 Linux 上另跑一次 check 与三目标测试。
+
 moon 0.1.20261117 (eb64713 2026-11-17) D:\moonbit\_tools\moon-audit-20261118\bin\moon.exe
 moonc v0.10.21+06da1ed44 (2026-11-16) D:\moonbit\_tools\moon-audit-20261118\bin\moonc.exe
 moonrun 0.1.20261117 (eb64713 2026-11-17) D:\moonbit\_tools\moon-audit-20261118\bin\moonrun.exe
+powershell.exe : Finished. moon: ran 11 tasks, now up to date
+所在位置 行:7 字符: 8
++ $out = & powershell -NoProfile -ExecutionPolicy Bypass -Command "[Con ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Finished. moon:... now up to date:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. moon: ran 3 tasks, now up to date
+Finished. moon: ran 7 tasks, now up to date
+Finished. moon: ran 5 tasks, now up to date
+Artifacts:
+  niuniu513-ask/moon-howwhy/cmd/batch  js  D:\moonbit\moon-howwhy\_build\js\debug\build\cmd\batch\batch.js
+  niuniu513-ask/moon-howwhy/cmd/demo   js  D:\moonbit\moon-howwhy\_build\js\debug\build\cmd\demo\demo.js
+Total tests: 90, passed: 90, failed: 0.
+Order + inventory explanation: Ada has two independent derivations
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}]}},{"cells":["Bo"],"annotation":{"terms":[{"coefficient":1,"factors":["o3","s2"]}]}}]}
+Minimal sufficient input sets:
+[["o1","s1"],["o2","s2"]]
+Probability with overlapping/shared records is evaluated by possible worlds:
+0.8076000000000001
+What if s2 is removed?
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]}]}}]}
+Entitlement audit: membership AND grant; either path suffices
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g1","m1"]},{"coefficient":1,"factors":["g2","m2"]}]}}]}
+Removing one grant retains access through another membership:
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g2","m2"]}]}}]}
+ETL reconciliation: two independent ingestion sources
+{"columns":["invoice"],"rows":[{"cells":["I-17"],"annotation":{"terms":[{"coefficient":1,"factors":["fileA_row1"]},{"coefficient":1,"factors":["fileB_row9"]}]}}]}
+Sensitivity of output multiplicity to fileA_row1:
+{"terms":[{"coefficient":1,"factors":[]}]}
+Finished. moon: ran 5 tasks, now up to date
+Artifacts:
+  niuniu513-ask/moon-howwhy/cmd/batch  wasm-gc  D:\moonbit\moon-howwhy\_build\wasm-gc\debug\build\cmd\batch\batch.wasm
+  niuniu513-ask/moon-howwhy/cmd/demo   wasm-gc  D:\moonbit\moon-howwhy\_build\wasm-gc\debug\build\cmd\demo\demo.wasm
+Total tests: 90, passed: 90, failed: 0.
+Order + inventory explanation: Ada has two independent derivations
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}]}},{"cells":["Bo"],"annotation":{"terms":[{"coefficient":1,"factors":["o3","s2"]}]}}]}
+Minimal sufficient input sets:
+[["o1","s1"],["o2","s2"]]
+Probability with overlapping/shared records is evaluated by possible worlds:
+0.8076000000000001
+What if s2 is removed?
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]}]}}]}
+Entitlement audit: membership AND grant; either path suffices
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g1","m1"]},{"coefficient":1,"factors":["g2","m2"]}]}}]}
+Removing one grant retains access through another membership:
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g2","m2"]}]}}]}
+ETL reconciliation: two independent ingestion sources
+{"columns":["invoice"],"rows":[{"cells":["I-17"],"annotation":{"terms":[{"coefficient":1,"factors":["fileA_row1"]},{"coefficient":1,"factors":["fileB_row9"]}]}}]}
+Sensitivity of output multiplicity to fileA_row1:
+{"terms":[{"coefficient":1,"factors":[]}]}
+Finished. moon: ran 5 tasks, now up to date
+Artifacts:
+  niuniu513-ask/moon-howwhy/cmd/batch  wasm  D:\moonbit\moon-howwhy\_build\wasm\debug\build\cmd\batch\batch.wasm
+  niuniu513-ask/moon-howwhy/cmd/demo   wasm  D:\moonbit\moon-howwhy\_build\wasm\debug\build\cmd\demo\demo.wasm
+Total tests: 90, passed: 90, failed: 0.
+Order + inventory explanation: Ada has two independent derivations
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}]}},{"cells":["Bo"],"annotation":{"terms":[{"coefficient":1,"factors":["o3","s2"]}]}}]}
+Minimal sufficient input sets:
+[["o1","s1"],["o2","s2"]]
+Probability with overlapping/shared records is evaluated by possible worlds:
+0.8076000000000001
+What if s2 is removed?
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]}]}}]}
+Entitlement audit: membership AND grant; either path suffices
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g1","m1"]},{"coefficient":1,"factors":["g2","m2"]}]}}]}
+Removing one grant retains access through another membership:
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g2","m2"]}]}}]}
+ETL reconciliation: two independent ingestion sources
+{"columns":["invoice"],"rows":[{"cells":["I-17"],"annotation":{"terms":[{"coefficient":1,"factors":["fileA_row1"]},{"coefficient":1,"factors":["fileB_row9"]}]}}]}
+Sensitivity of output multiplicity to fileA_row1:
+{"terms":[{"coefficient":1,"factors":[]}]}
 Finished. moon: ran 11 tasks, now up to date
-Finished. moon: ran 4 tasks, now up to date
-Finished. moon: ran 28 tasks, now up to date
-Artifacts:
-  local/moon-howwhy/cmd/batch  js  D:\moonbit\moon-howwhy\_build\js\debug\build\cmd\batch\batch.js
-  local/moon-howwhy/cmd/demo   js  D:\moonbit\moon-howwhy\_build\js\debug\build\cmd\demo\demo.js
-Finished. moon: ran 5 tasks, now up to date
-Total tests: 90, passed: 90, failed: 0.
-Order + inventory explanation: Ada has two independent derivations
-{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}]}},{"cells":["Bo"],"annotation":{"terms":[{"coefficient":1,"factors":["o3","s2"]}]}}]}
-Minimal sufficient input sets:
-[["o1","s1"],["o2","s2"]]
-Probability with overlapping/shared records is evaluated by possible worlds:
-0.8076000000000001
-What if s2 is removed?
-{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]}]}}]}
-Entitlement audit: membership AND grant; either path suffices
-{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g1","m1"]},{"coefficient":1,"factors":["g2","m2"]}]}}]}
-Removing one grant retains access through another membership:
-{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g2","m2"]}]}}]}
-ETL reconciliation: two independent ingestion sources
-{"columns":["invoice"],"rows":[{"cells":["I-17"],"annotation":{"terms":[{"coefficient":1,"factors":["fileA_row1"]},{"coefficient":1,"factors":["fileB_row9"]}]}}]}
-Sensitivity of output multiplicity to fileA_row1:
-{"terms":[{"coefficient":1,"factors":[]}]}
-Artifacts:
-  local/moon-howwhy/cmd/batch  wasm-gc  D:\moonbit\moon-howwhy\_build\wasm-gc\debug\build\cmd\batch\batch.wasm
-  local/moon-howwhy/cmd/demo   wasm-gc  D:\moonbit\moon-howwhy\_build\wasm-gc\debug\build\cmd\demo\demo.wasm
-Finished. moon: ran 5 tasks, now up to date
-Total tests: 90, passed: 90, failed: 0.
-Order + inventory explanation: Ada has two independent derivations
-{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}]}},{"cells":["Bo"],"annotation":{"terms":[{"coefficient":1,"factors":["o3","s2"]}]}}]}
-Minimal sufficient input sets:
-[["o1","s1"],["o2","s2"]]
-Probability with overlapping/shared records is evaluated by possible worlds:
-0.8076000000000001
-What if s2 is removed?
-{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]}]}}]}
-Entitlement audit: membership AND grant; either path suffices
-{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g1","m1"]},{"coefficient":1,"factors":["g2","m2"]}]}}]}
-Removing one grant retains access through another membership:
-{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g2","m2"]}]}}]}
-ETL reconciliation: two independent ingestion sources
-{"columns":["invoice"],"rows":[{"cells":["I-17"],"annotation":{"terms":[{"coefficient":1,"factors":["fileA_row1"]},{"coefficient":1,"factors":["fileB_row9"]}]}}]}
-Sensitivity of output multiplicity to fileA_row1:
-{"terms":[{"coefficient":1,"factors":[]}]}
-Artifacts:
-  local/moon-howwhy/cmd/batch  wasm  D:\moonbit\moon-howwhy\_build\wasm\debug\build\cmd\batch\batch.wasm
-  local/moon-howwhy/cmd/demo   wasm  D:\moonbit\moon-howwhy\_build\wasm\debug\build\cmd\demo\demo.wasm
-Finished. moon: ran 5 tasks, now up to date
-Total tests: 90, passed: 90, failed: 0.
-Order + inventory explanation: Ada has two independent derivations
-{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}]}},{"cells":["Bo"],"annotation":{"terms":[{"coefficient":1,"factors":["o3","s2"]}]}}]}
-Minimal sufficient input sets:
-[["o1","s1"],["o2","s2"]]
-Probability with overlapping/shared records is evaluated by possible worlds:
-0.8076000000000001
-What if s2 is removed?
-{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]}]}}]}
-Entitlement audit: membership AND grant; either path suffices
-{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g1","m1"]},{"coefficient":1,"factors":["g2","m2"]}]}}]}
-Removing one grant retains access through another membership:
-{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g2","m2"]}]}}]}
-ETL reconciliation: two independent ingestion sources
-{"columns":["invoice"],"rows":[{"cells":["I-17"],"annotation":{"terms":[{"coefficient":1,"factors":["fileA_row1"]},{"coefficient":1,"factors":["fileB_row9"]}]}}]}
-Sensitivity of output multiplicity to fileA_row1:
-{"terms":[{"coefficient":1,"factors":[]}]}
 {"seed": 20261204, "polynomial_world_cases": 240, "assertions": 960, "generated_raw_relation_cases": 80, "status": "passed; run moon test for generated cases"}
-Finished. moon: ran 11 tasks, now up to date
+Finished. moon: ran 1 task, now up to date
 Total tests: 90, passed: 90, failed: 0.
 {
   "ok": true,
