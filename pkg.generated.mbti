@@ -1,0 +1,75 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "niuniu513-ask/moon-howwhy"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn add(Polynomial, Polynomial) -> Result[Polynomial, String]
+
+pub fn constant(Int32) -> Result[Polynomial, String]
+
+pub fn delete_tokens(Relation, Array[String]) -> Result[Relation, String]
+
+pub fn derivative(Polynomial, String) -> Result[Polynomial, String]
+
+pub fn evaluate(Polynomial, Map[String, Double]) -> Result[Double, String]
+
+pub fn multiply(Polynomial, Polynomial) -> Result[Polynomial, String]
+
+pub fn natural_join(Relation, Relation) -> Result[Relation, String]
+
+pub fn polynomial(Array[Term]) -> Result[Polynomial, String]
+
+pub fn probability(Polynomial, Map[String, Double]) -> Result[Double, String]
+
+pub fn process_json(String) -> String
+
+pub fn project(Relation, Array[String]) -> Result[Relation, String]
+
+pub fn relation(Array[String], Array[Row]) -> Result[Relation, String]
+
+pub fn rename(Relation, Array[String]) -> Result[Relation, String]
+
+pub fn select_equal(Relation, String, String) -> Result[Relation, String]
+
+pub fn source(Array[String], Array[Array[String]], Array[String]) -> Result[Relation, String]
+
+pub fn survives(Polynomial, Array[String]) -> Result[Bool, String]
+
+pub fn token(String) -> Result[Polynomial, String]
+
+pub fn union_all(Relation, Relation) -> Result[Relation, String]
+
+pub fn witnesses(Polynomial) -> Result[Array[Array[String]], String]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @json.ToJson)
+pub(all) struct Polynomial {
+  terms : Array[Term]
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Relation {
+  columns : Array[String]
+  rows : Array[Row]
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Row {
+  cells : Array[String]
+  annotation : Polynomial
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Term {
+  coefficient : Int32
+  factors : Array[String]
+}
+
+// Type aliases
+
+// Traits
