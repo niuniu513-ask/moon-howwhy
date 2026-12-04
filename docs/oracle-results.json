@@ -1,0 +1,7 @@
+{
+  "seed": 20261204,
+  "polynomial_world_cases": 240,
+  "assertions": 960,
+  "generated_raw_relation_cases": 80,
+  "status": "passed; run moon test for generated cases"
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "terms": [
+      {"coefficient": 1, "factors": ["a", "b"]},
+      {"coefficient": 1, "factors": ["a", "c"]}
+    ],
+    "weights": {"a": 0.5, "b": 0.5, "c": 0.5}
+  }
+]
