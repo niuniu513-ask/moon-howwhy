@@ -16,6 +16,10 @@ pub fn derivative(Polynomial, String) -> Result[Polynomial, String]
 
 pub fn evaluate(Polynomial, Map[String, Double]) -> Result[Double, String]
 
+pub fn impacts(Polynomial) -> Result[Array[Impact], String]
+
+pub fn influence(Polynomial, String) -> Result[Int32, String]
+
 pub fn multiply(Polynomial, Polynomial) -> Result[Polynomial, String]
 
 pub fn natural_join(Relation, Relation) -> Result[Relation, String]
@@ -30,15 +34,21 @@ pub fn project(Relation, Array[String]) -> Result[Relation, String]
 
 pub fn relation(Array[String], Array[Row]) -> Result[Relation, String]
 
+pub fn relation_impacts(Relation) -> Result[Array[Impact], String]
+
 pub fn rename(Relation, Array[String]) -> Result[Relation, String]
 
 pub fn select_equal(Relation, String, String) -> Result[Relation, String]
+
+pub fn smallest_witness(Polynomial) -> Result[Array[String], String]
 
 pub fn source(Array[String], Array[Array[String]], Array[String]) -> Result[Relation, String]
 
 pub fn survives(Polynomial, Array[String]) -> Result[Bool, String]
 
 pub fn token(String) -> Result[Polynomial, String]
+
+pub fn tokens(Polynomial) -> Result[Array[String], String]
 
 pub fn union_all(Relation, Relation) -> Result[Relation, String]
 
@@ -47,6 +57,12 @@ pub fn witnesses(Polynomial) -> Result[Array[Array[String]], String]
 // Errors
 
 // Types and methods
+#derive(Eq, @json.ToJson)
+pub(all) struct Impact {
+  token : String
+  count : Int32
+}
+
 #derive(Eq, @json.ToJson)
 pub(all) struct Polynomial {
   terms : Array[Term]

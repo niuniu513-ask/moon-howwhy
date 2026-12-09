@@ -1,5 +1,12 @@
 ///|
-/// JSON adapter for deterministic batch evaluation. Not a SQL parser.
+/// JSON 适配层：把一批多项式求值请求解码、交给库计算，再编码成 JSON。
+///
+/// 这不是 SQL 解析器，也不接受关系代数表达式；请求里只有规范项与权重。
+/// 单个请求形如 {"terms":[{"coefficient":1,"factors":["a","b"]}],"weights":{"a":0.5,"b":0.5}}，
+/// 数组最长 1000 项，输入文本最长 1,000,000 UTF-16 code units，重复键直接拒绝。
+/// 任一项失败时整个批次返回 {"ok":false,"error":...}，不返回部分结果。
+/// 输出包含规范化后的 polynomial、evaluation（期望重数）、probability（事件概率）、
+/// witnesses（全部包含最小来源集）、smallest_witness（最短一组）、tokens 与 impacts。
 pub fn process_json(text : String) -> String {
   if text.length() > 1000000 {
     return "{\"ok\":false,\"error\":\"JSON size limit 1000000 code units\"}"
@@ -16,6 +23,10 @@ pub fn process_json(text : String) -> String {
 }
 
 ///|
+/// 解码请求数组并逐项计算。
+///
+/// 系数必须是 0..10^9 的整数，权重必须是数值；所有域错误都转成字符串，
+/// 由 process_json 包成 ok=false 的响应，绝不吞掉错误返回半份结果。
 fn decode(value : Json) -> Result[Json, String] {
   let items = match value {
     Array(items) => items
@@ -89,12 +100,27 @@ fn decode(value : Json) -> Result[Json, String] {
       Ok(x) => x
       Err(e) => return Err(e)
     }
+    let shortest : Json = match smallest_witness(p) {
+      Ok(x) => @json.to_json(x)
+      Err(_) => @json.to_json(([] : Array[String]))
+    }
+    let names = match tokens(p) {
+      Ok(x) => x
+      Err(e) => return Err(e)
+    }
+    let ranked = match impacts(p) {
+      Ok(x) => x
+      Err(e) => return Err(e)
+    }
     out.push(
       Json::object({
         "polynomial": @json.to_json(p),
         "evaluation": @json.to_json(value),
         "probability": @json.to_json(prob),
         "witnesses": @json.to_json(minimal),
+        "smallest_witness": shortest,
+        "tokens": @json.to_json(names),
+        "impacts": @json.to_json(ranked),
       }),
     )
   }

@@ -25,7 +25,12 @@ fn main {
       @lib.probability(p, { "o1": 0.9, "o2": 0.8, "s1": 0.7, "s2": 0.6 }).unwrap(),
     ).stringify(),
   )
+  println("Which input record should an analyst check first?")
+  println(@json.to_json(@lib.relation_impacts(result).unwrap()).stringify())
+  println("Shortest sufficient source set for Ada:")
+  println(@json.to_json(@lib.smallest_witness(p).unwrap()).stringify())
   println("What if s2 is removed?")
+
   println(
     @json.to_json(@lib.delete_tokens(result, ["s2"]).unwrap()).stringify(),
   )
