@@ -5,7 +5,7 @@
 [![CI](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml/badge.svg)](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml)
 [![mooncakes.io](https://img.shields.io/badge/mooncakes.io-niuniu513--ask%2Fmoon--howwhy-blue)](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)
 
-包名 `niuniu513-ask/moon-howwhy`，版本 0.1.0，MIT，无第三方运行依赖。安装：`moon add niuniu513-ask/moon-howwhy`；源码与问题跟踪见 [GitHub 仓库](https://github.com/niuniu513-ask/moon-howwhy)。
+包名 `niuniu513-ask/moon-howwhy`，版本 0.2.0，MIT，无第三方运行依赖。安装：`moon add niuniu513-ask/moon-howwhy`；源码与问题跟踪见 [GitHub 仓库](https://github.com/niuniu513-ask/moon-howwhy)。
 
 ## 真实工作流
 
@@ -26,9 +26,10 @@ moon check --deny-warn --target all -j 1
 moon build --deny-warn --target js -j 1
 moon test --deny-warn --target js -j 1
 moon run cmd/demo --target js
+moon bench --target js --release
+moon build cmd/demo cmd/batch --target js
 node scripts/cli.mjs examples.json
 python scripts/oracle.py
-moon test --deny-warn --target js -j 1
 ```
 
 当前工作区若没有 `moon` 命令，可先设置：
@@ -60,6 +61,12 @@ let explanation = result.rows[0].annotation
 let sufficient = @why.witnesses(explanation).unwrap()
 // sufficient = [["o1", "s1"], ["o2", "s2"]]
 let remaining = @why.delete_tokens(result, ["s2"]).unwrap()
+// 哪条输入记录值得先核对：库存 s2 参与两条推导，其余各一条
+let ranked = @why.relation_impacts(result).unwrap()
+// ranked[0] = { token: "s2", count: 2 }
+// 最短的充分来源集合
+let shortest = @why.smallest_witness(explanation).unwrap()
+// shortest = ["o1", "s1"]
 ```
 
 完整公开签名见 `pkg.generated.mbti`。
@@ -75,10 +82,14 @@ let remaining = @why.delete_tokens(result, ["s2"]).unwrap()
 | `evaluate` | 注释、非负实数权重 → 半环代入值 |
 | `survives` / `witnesses` | 注释 → 删除后的存在性 / 包含意义下最小充分 token 集 |
 | `probability` | 注释、独立 token 概率 → 枚举可能世界的精确事件概率（Double 数值计算） |
+| `tokens` | 注释 → 出现过的全部 token，去重并按字典序 |
+| `influence` / `impacts` | 注释、token → 单个或全部 token 的影响计数，按计数降序、token 升序 |
+| `smallest_witness` | 注释 → 最短充分来源集合，并列取字典序最小 |
+| `relation_impacts` | 关系 → 整表影响计数汇总与排名 |
 
 ## 语义与边界
 
-注释 `a*b + a*c` 表示两条替代推导；同值结果合并时相加，连接时相乘。`a*a` 保留重复使用同一记录的事实，系数记录 bag 重数。`witnesses` 将重复因子视为同一事件并去除非最小超集；它给出所有包含最小的充分来源集，不是寻找一个最短来源集，也不是解释不存在的结果。
+注释 `a*b + a*c` 表示两条替代推导；同值结果合并时相加，连接时相乘。`a*a` 保留重复使用同一记录的事实，系数记录 bag 重数。`witnesses` 将重复因子视为同一事件并去除非最小超集，给出全部包含最小的充分来源集；要找其中最短的一组用 `smallest_witness`，两者都不解释不存在的结果。`influence` 是 `derivative` 在全 1 代入下的取值，`impacts` 按「计数降序、token 字典序升序」排好，可直接当作核对顺序；`relation_impacts` 把整张关系里出现的 token 跨行累加。
 
 `evaluate` 是通常的非负实数代入，**不能直接当成事件概率**。`a*b+a*c` 在三者概率均为 0.5 时，代入值是 0.5，而事件概率是 0.375；`probability` 通过共享 token 的同一可能世界避免重复计数。token 之间须独立；同名 token 在所有关系中表示同一输入事件。不同来源的不同记录必须使用全局唯一 token；有意复用 token 才表示共享来源/自连接。
 
@@ -90,10 +101,12 @@ let remaining = @why.delete_tokens(result, ["s2"]).unwrap()
 
 `examples.json` 是多项式评估批次。`cmd/batch` 接受一个 JSON 数组参数；`scripts/cli.mjs` 从文件或标准输入读取并分块转交 MoonBit，避免 Windows 参数长度限制。每项有 `terms` 与 `weights`，返回规范项、代入值、概率、最小来源集。因同时计算概率，此批次接口权重须在 [0,1]；更一般非负权重使用库 `evaluate`。单个解析输入上限 1,000,000 UTF-16 code units、1000 项请求，重复 JSON 键拒绝。批次任一项失败则整个批次返回错误。CLI 的单项大小还受操作系统参数限制。
 
-`scripts/oracle.py` 用 Python `Counter`、`Fraction` 和可能世界独立核对 240 组多项式（960 项结果核对），并从原始行对枚举生成 80 个关系回归测试；生成文件已随项目交付。10 个手写测试覆盖 bag/self-join、共享来源概率、错误、边界和复制语义。详见 `docs/VALIDATION.md`。
+`scripts/oracle.py` 用 Python `Counter`、`Fraction` 和可能世界独立核对 240 组多项式（960 项结果核对），并从原始行对枚举生成 80 个关系回归测试；生成文件已随项目交付。测试共 104 个，在 js/wasm/wasm-gc 三目标各跑一遍；手写用例覆盖 bag/self-join、共享来源概率、检查 API 的计数与排序、每个资源上限、每条错误分支与防御性复制。库代码行覆盖率 98.2%（448/456 行），未覆盖的 23 行都是「对已校验值重新校验」的防御分支。基准数字见 `docs/BENCHMARK.md`，设计取舍见 `docs/DESIGN.md`，九项验收证据见 `docs/ACCEPTANCE.md`。
 
 ## 生态关系与赛事
 
 通用多项式、半环、数据血缘图均已有 MoonBit 项目，本项目不声称发明这些基础能力。独立价值是**由关系运算自动推导行级备选/合取来源，并保持可执行的删除与解释语义**。已与 MedSeal、MoonLineage、MoonFlowGraph、Fathom SQL、luna-poly 比较；结果、原始查询范围和未查到的内容见 `SOURCES.md` 和 `docs/NOVELTY.md`。
 
-截至 2026-12-04，有限公开检索未发现相同核心，不是全网零重叠保证。比赛适用信息见 `docs/CONTEST.md`。当前仅本地构建，未初始化 Git、提交、上传、报名或发布，不能称已通过官方审核。申报书须由参赛者理解项目后人工撰写。
+截至 2026-12-09，有限公开检索未发现相同核心，不是全网零重叠保证。比赛适用信息见 `docs/CONTEST.md`。
+
+仓库已公开推送并通过 CI，0.2.0 发布于 Mooncakes（`moon add niuniu513-ask/moon-howwhy`）。申报书按赛事要求单独提交，不随仓库发布。变更历史见 `CHANGELOG.md`，参与开发见 `CONTRIBUTING.md`。
