@@ -5,7 +5,7 @@
 | # | 验收标准 | 结论 | 证据 |
 |---|---|---|---|
 | 1 | MoonBit 为主实现，`moonc` 不低于 0.10.14 | 通过 | 全部核心代码是 MoonBit（`moon.mod` 单包 + 两个可执行子包），无其他语言实现的主逻辑；本机 `moonc v0.10.21+06da1ed44`、`moon 0.1.20261117`。`scripts/cli.mjs` 与 `scripts/oracle.py` 只做交叉核对，不参与库行为 |
-| 2 | 公开 GitHub 仓库，有意义的提交历史 | 通过 | <https://github.com/niuniu513-ask/moon-howwhy>，PUBLIC，默认分支 main，MIT；25 个提交，2026-12-04 建库、2026-12-09 增补 0.2.0，按 `feat`/`fix`/`test`/`docs`/`perf`/`chore` 分层，单个提交只做一件事 |
+| 2 | 公开 GitHub 仓库，有意义的提交历史 | 通过 | <https://github.com/niuniu513-ask/moon-howwhy>，PUBLIC，默认分支 main，MIT；2026-12-04 建库、2026-12-09 增补 0.2.0，提交按 `feat`/`fix`/`test`/`docs`/`perf`/`chore` 分层，单个提交只做一件事 |
 | 3 | 源码结构清晰，核心功能真实可运行 | 通过 | `provenance.mbt`（多项式半环与派生量）、`relation.mbt`（关系代数与 token 分配）、`json_io.mbt`（适配层）职责分离；`moon check --deny-warn --target all -j 1` 通过；`moon run cmd/demo` 在 js/wasm/wasm-gc 三目标输出逐行一致 |
 | 4 | README 可复现 | 通过 | README 给出安装、构建、测试、演示、基准、oracle、CLI 的完整命令与预期输出；2026-12-09 按 README 逐条执行，结果与文中描述一致（见 `docs/VALIDATION.md`） |
 | 5 | CI 覆盖 check + build + test，线上成功 | 通过 | `.github/workflows/check.yml`：`moon check --deny-warn --target all`、三个目标各自 `moon build`/`moon test`/`moon run cmd/demo`、`python scripts/oracle.py`、`node scripts/cli.mjs`；run [48211527577](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/48211527577) 在 67cfedb 上 success（19s） |
