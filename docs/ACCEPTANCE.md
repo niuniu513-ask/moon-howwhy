@@ -1,26 +1,34 @@
-# 终审验收自查 — 0.2.0（2026-12-09）
+# 终审验收自查 — 0.3.0（2026-12-15）
 
-对照赛事九项验收标准逐项给出证据与结论。三态结论：**通过** = 有可复核的实测证据；**部分** = 有证据但存在明确未覆盖范围；**未覆盖** = 本次没有证据。
+对照赛事九项验收标准逐项给出本地与线上证据。以下「通过」是项目按公开材料完成的自检，不代表官方终审结论。
 
-| # | 验收标准 | 结论 | 证据 |
+| # | 验收标准 | 自检 | 证据 |
 |---|---|---|---|
-| 1 | MoonBit 为主实现，`moonc` 不低于 0.10.14 | 通过 | 全部核心代码是 MoonBit（`moon.mod` 单包 + 两个可执行子包），无其他语言实现的主逻辑；本机 `moonc v0.10.21+06da1ed44`、`moon 0.1.20261117`。`scripts/cli.mjs` 与 `scripts/oracle.py` 只做交叉核对，不参与库行为 |
-| 2 | 公开 GitHub 仓库，有意义的提交历史 | 通过 | <https://github.com/niuniu513-ask/moon-howwhy>，PUBLIC，默认分支 main，MIT；2026-12-04 建库、2026-12-09 增补 0.2.0，提交按 `feat`/`fix`/`test`/`docs`/`perf`/`chore` 分层，单个提交只做一件事 |
-| 3 | 源码结构清晰，核心功能真实可运行 | 通过 | `provenance.mbt`（多项式半环与派生量）、`relation.mbt`（关系代数与 token 分配）、`json_io.mbt`（适配层）职责分离；`moon check --deny-warn --target all -j 1` 通过；`moon run cmd/demo` 在 js/wasm/wasm-gc 三目标输出逐行一致 |
-| 4 | README 可复现 | 通过 | README 给出安装、构建、测试、演示、基准、oracle、CLI 的完整命令与预期输出；2026-12-09 按 README 逐条执行，结果与文中描述一致（见 `docs/VALIDATION.md`） |
-| 5 | CI 覆盖 check + build + test，线上成功 | 通过 | `.github/workflows/check.yml`：`moon check --deny-warn --target all`、三个目标各自 `moon build`/`moon test`/`moon run cmd/demo`、`python scripts/oracle.py`、`node scripts/cli.mjs`；run [48211527577](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/48211527577) 在 67cfedb 上 success（19s） |
-| 6 | 至少一个可运行示例 | 通过 | `moon run cmd/demo --target js` 无需参数即可跑：订单×库存的 Ada 双推导、witnesses、事件概率 0.8076000000000001、影响排名（s2 计数 2）、最短来源集 `["o1","s1"]`、删 s2 重算、权限审计、ETL 对账；`cmd/batch` 另有 JSON 批处理入口 |
-| 7 | 核心测试覆盖边界与错误路径 | 通过 | 104 个测试 × 三目标；`edge_wbtest.mbt` 逐条触发 JSON 体积/批量/语法/结构/数值错误、多项式与关系的每个资源上限、连接 work limit 与输出行上限、派生操作的重新校验与溢出；`inspection_wbtest.mbt` 覆盖新 API 的计数、排序、并列与空输入；库代码行覆盖率 98.2%（448/456），未覆盖 23 行均为对已校验值的防御分支 |
-| 8 | Mooncakes 已发布且可安装 | 通过 | `niuniu513-ask/moon-howwhy@0.2.0` 已发布（`moon publish` 服务端 200 OK）；独立模块 `moon add niuniu513-ask/moon-howwhy` 拉到 0.2.0，调用 `impacts`/`smallest_witness`/`influence`/`tokens` 运行得到 `[a=2, b=1, c=1]`、`[a, b]`、`2`、`[a, b, c]` |
-| 9 | OSI 许可证与来源合规 | 通过 | `LICENSE` 为 MIT，`moon.mod` 声明 `license = "MIT"`；无第三方运行依赖，`THIRD_PARTY_NOTICES.md` 说明仅用 MoonBit 标准库；`SOURCES.md` 列出来源与检索范围，`docs/NOVELTY.md` 记录与既有工作的差异 |
+| 1 | MoonBit 主实现，`moonc` 不低于 0.10.14 | 通过 | 全部核心库与两个命令用 MoonBit 实现；`moon.mod` 单包 + `cmd/demo`/`cmd/batch`。本机及 CI 的 `moonc` 为 0.10.21 系列，`moon check --deny-warn --target all` 通过。Node/Python 只做独立交叉核对，不承载库语义 |
+| 2 | 公开 GitHub 仓库，有意义的提交历史 | 通过 | <https://github.com/niuniu513-ask/moon-howwhy>，PUBLIC，默认 main，MIT。0.3.0 的 WMC 引擎、基准、oracle、文档按主题分别提交；此前 0.1.0/0.2.0 的演化历史保留 |
+| 3 | 源码结构清晰，核心功能真实可运行 | 通过 | `provenance.mbt` 多项式半环与派生量，`model_count.mbt` 编译式 WMC，`relation.mbt` 正关系代数，`json_io.mbt` 适配层；三个目标各 110 个测试通过；演示三目标输出一致 |
+| 4 | README 可复现 | 通过 | README 给出依赖、安装、构建、测试、演示、基准、oracle、CLI 命令与预期输出；2026-12-15 按文档完整执行，日志在 `docs/verification.log` |
+| 5 | CI 覆盖 check + build + test，线上成功 | 通过 | `.github/workflows/check.yml` 包含 `moon check --deny-warn --target all`、js/wasm/wasm-gc 构建/测试/演示、Python oracle、JSON 适配器；run [49529991981](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/49529991981) success |
+| 6 | 至少一个可运行示例 | 通过 | `moon run cmd/demo --target js` 免参数输出：Ada 两条替代推导、事件概率、影响排名、最短来源集、删除来源后的 what-if、权限与 ETL 场景；`cmd/batch` 提供 JSON 批处理 |
+| 7 | 核心测试覆盖边界与错误路径 | 通过 | 110 测试 × 三目标；新增 `model_count_wbtest.mbt` 覆盖独立单位子句、概率 0/1 常量、包含/重复因子、共享链与分量、非法权重、确定性预算耗尽；旧套件继续覆盖系数/规模/JSON/连接/删除边界。JS 插桩点覆盖率 640/661 = 96.8% |
+| 8 | Mooncakes 已发布且可安装 | 通过 | `niuniu513-ask/moon-howwhy@0.3.0` 发布；独立模块 `moon add niuniu513-ask/moon-howwhy` 并运行新概率能力，安装验证记录见 `docs/VALIDATION.md` 与仓库说明 |
+| 9 | OSI 许可证与来源合规 | 通过 | `LICENSE`/`moon.mod` 为 MIT；`THIRD_PARTY_NOTICES.md` 说明只使用 MoonBit 标准库，无第三方运行依赖；`SOURCES.md`、`docs/NOVELTY.md` 记录 semiring、luna-poly 等既有工作与差异；未复制外部实现 |
 
-## 明确未覆盖
+## 本次 0.3.0 的关键验证
 
-- **native 目标运行**：本机没有 C 编译器，`moon test --target native` 无法构建运行时。CI 的 `moon check --target all` 覆盖 native 的类型检查，运行未覆盖。
-- **格式化跨版本**：`moon fmt --check` 是本机固定工具链的提交门槛，CI 使用官方最新工具链，只校验类型与测试，不比较格式。
-- **性能跨平台**：基准只在 js 目标、本机单次运行，见 `docs/BENCHMARK.md` 的局限说明。
-- **规模**：token ≤ 16、项数/行数 ≤ 4096 等上限是设计选择，超限返回 `Err`，不是待修的性能缺陷。
+- 精确概率由显式枚举改为编译式加权模型计数：包含消去、单项闭式、独立分量分解、Shannon 展开与记忆化；公开签名保持不变，属于内部算法升级。
+- 旧 256 项 × 16 token 负载由 0.2.0 的 4.23 ms 降到本机 0.3.0 实测 19.00 µs；新增 4096 个独立单位子句约 70.62 ms、40 token 独立两因子项约 19.83 µs。详见 `docs/BENCHMARK.md`，仅作量级与回归参考。
+- 独立交叉核对：240 组枚举/世界或闭式小用例、10 组 >16 token 的大负载闭式、960+20 条 Python 断言、80 组生成关系回归；全部通过。
+- `scripts/verify.ps1` 完整执行退出码 0；`moon fmt --check`、`moon info`、全目标 check、三目标 build/test/demo 均通过。
 
-## 包内容合规
+## 明确未覆盖与诚实边界
 
-`moon publish` 生成的 `niuniu513-ask-moon-howwhy-0.2.0.zip` 已逐项核对：不含 `申报书.md`、不含个人信息、不含构建产物与临时文件，只含源码、测试、文档、脚本与许可证。
+- **native 运行**：本机没有 C 编译器，未执行 `moon test --target native`；`moon check --target all` 及 Linux CI 覆盖 native 类型检查。
+- **官方终审**：官方审核结论仍由主办方给出；报名表已提交，申报书未经本次任务改动。
+- **概率最坏情况**：编译式 WMC 仍是精确指数最坏算法，不宣称通用 #SAT；2,000,000 工作单位预算超限返回 `Err`。随机/稠密共享公式可能被拒绝，这是明确语义。
+- **性能范围**：基准仅 js 本机单次，范围与波动已记录；wasm/wasm-gc 只验证正确性。
+- **报名/奖金**：最终名次、奖励与验收日期以官方通知为准，本文件不作保证。
+
+## 包内容
+
+`moon publish` 打包后解压并运行 `moon check` 通过。归档只含源码、测试、文档、脚本、许可证与 README 等发布文件；不含 `申报书.md`、`.git`、`_build` 或工作区个人材料。

@@ -60,3 +60,5 @@ New-project justification should say: it delivers positive relational provenance
 ## Delivered implementation scope
 
 The retained project is moon-howwhy. It implements expanded canonical polynomials, not compressed circuits or a generic semiring-trait framework. No cost semiring, SQL parser or database adapter is delivered. Read README.md and SOURCES.md for final APIs and limits; candidate wording elsewhere records research history only.
+
+0.3.0 update (2026-12-15): exact event probability for the algebraic provenance DNF is now computed internally by compiled weighted model counting (subsumption, linear single-clause evaluation, independent-component factorization, Shannon expansion, memoization, and a deterministic work budget). This is an engineering extension of standard WMC ideas, not a novelty claim for model counting or #SAT. No external solver is embedded and no upstream code is copied. The independent Python oracle and closed-form checks remain reference evidence only.

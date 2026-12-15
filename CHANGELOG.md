@@ -2,6 +2,30 @@
 
 本项目遵循语义化版本：主版本改动公开 API 的破坏性语义，次版本增加向后兼容能力，修订版本只修缺陷与文档。
 
+## 0.3.0 — 2026-12-15
+
+### 新增
+
+- 内置编译式加权模型计数引擎（`model_count.mbt`）：在替代推导 DNF 上做子句包含消去、单项合取闭式求值、独立连通分量分解、Shannon 展开与记忆化；全程保持精确 Double 语义，不引入外部依赖，也不对外暴露内部公式类型。
+- 单次 `probability` 调用的确定性工作预算 2,000,000 单位；计费与机器速度无关，超限固定返回 `Err("probability work limit 2000000")`。独立分量相乘，避免数千个互不相交单位子句形成指数枚举或深链递归。
+- `model_count_wbtest.mbt`：6 个新测试覆盖 17/64/256/4096 个独立单位子句的精确闭式、概率 0/1 常量与文字、包含项与重复因子、共享链与独立分量、非法权重优先拒绝、确定性预算耗尽。测试总数 104 → 110。
+- `provenance_bench_test.mbt`：新增 4096 个独立单位子句、40 token 独立两因子子句两项 >16 token 基准；共 8 项。
+- `scripts/oracle.py`：在原有 240 组枚举核对之外新增 10 组独立闭式大负载（17–256 token、20 条断言），重生成 80 个关系回归用例。
+
+### 变更
+
+- `probability` 不再枚举 2^token 个可能世界，删除 token ≤ 16 与「世界 × 项数 ≤ 10,000,000」旧门槛；仍受 DNF 规模上限和单次确定性工作预算约束，最坏情况仍可指数增长。
+- 旧 `probability` 负载（256 项 × 16 token）同一台机器同次基准由 0.2.0 的 4.23 ms 降到 0.3.0 的 19.00 µs；该对照仅为本机单次采样，范围与噪声见 `docs/BENCHMARK.md`。
+- `probability` 与 `tokens` 收集 token 名由数组线性查重改为 `Map`，消除大规模 token 集合的 O(n²) 去重。
+- README、`docs/DESIGN.md`、`docs/BENCHMARK.md`、`docs/VALIDATION.md`、`docs/ACCEPTANCE.md` 与 `docs/CONTEST.md` 同步到 0.3.0；申报书按参赛者要求保持不改。
+
+### 验证
+
+- js / wasm / wasm-gc 三目标各 110 个测试通过；`moon check --deny-warn --target all -j 1` 通过。
+- 新增 JS 库覆盖率 640/661 = 96.8%；公开 API 未变，`pkg.generated.mbti` 无需变更。
+- 独立 JavaScript 枚举/闭式核对 360 组小规模公式最大绝对偏差 8.44e-15；构建后 `scripts/oracle.py` 的 240 组枚举、10 组大负载闭式与 80 组关系回归通过。
+- 0.3.0 已于 Mooncakes 发布并完成独立消费模块安装验证，线上 CI 与 Release 见 `docs/VALIDATION.md`。
+
 ## 0.2.0 — 2026-12-09
 
 ### 新增

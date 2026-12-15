@@ -1,39 +1,34 @@
 {
   "project": "moon-howwhy",
-  "date": "2026-12-04",
-  "git_initialized": true,
-  "git_commit": "db7930fe16632723def3292c6e818165d2829387",
-  "git_commit_count": 19,
+  "date": "2026-12-15",
+  "version": "0.3.0",
   "repository": "https://github.com/niuniu513-ask/moon-howwhy",
-  "release": "https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.1.0",
-  "ci_workflow": "https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml",
-  "mooncakes": "https://mooncakes.io/docs/niuniu513-ask/moon-howwhy",
+  "release": "https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.3.0",
   "package": "niuniu513-ask/moon-howwhy",
-  "version": "0.1.0",
-  "toolchain": "moon 0.1.20261117 / moonc v0.10.21",
+  "mooncakes": "https://mooncakes.io/docs/niuniu513-ask/moon-howwhy",
+  "source_commit": "389d8c83f95e6bc5492248b4721b2100325288ac",
+  "toolchain": "moon 0.1.20261117 / moonc 0.10.21+06da1ed44",
   "tests": {
-    "js": 90,
-    "wasm": 90,
-    "wasm_gc": 90,
+    "js": 110,
+    "wasm": 110,
+    "wasm_gc": 110,
     "oracle_world_cases": 240,
     "oracle_assertions": 960,
+    "oracle_closed_form_cases": 10,
+    "oracle_closed_form_assertions": 20,
     "oracle_raw_cases": 80
   },
+  "coverage": {
+    "instrumented_points_covered": 640,
+    "instrumented_points_total": 661,
+    "percent": 96.8
+  },
+  "note": "source_commit is the pushed code/test commit verified by CI run 49529991981; documentation hashes describe this 0.3.0 release tree and exclude this manifest itself.",
   "files": [
     {
-      "path": ".gitattributes",
-      "bytes": 93,
-      "sha256": "2d5c51b98423d02776c4feeb8e5ee3ec2bd44c00603855fd6443c5f8b6910750"
-    },
-    {
-      "path": ".github/workflows/check.yml",
-      "bytes": 1290,
-      "sha256": "64eed85012bc2106e7960924ecd4e2ba136a8f9bd4c2ca251f9be2efc28e8e4c"
-    },
-    {
-      "path": ".gitignore",
-      "bytes": 72,
-      "sha256": "38471ed0f4044bd03937211624f9e5045b37fe72e57bfe8c48a060ef72652777"
+      "path": "CHANGELOG.md",
+      "bytes": 5247,
+      "sha256": "52e1f65f2d4eba13df50515c99947eb87c07f5672048cbbe05cea53f8075c9eb"
     },
     {
       "path": "cmd/batch/main.mbt",
@@ -52,8 +47,8 @@
     },
     {
       "path": "cmd/demo/main.mbt",
-      "bytes": 2244,
-      "sha256": "cd59ecd71fee40790eed8149b28159bc5541d50fa4401b5b62e6eadf100eddd4"
+      "bytes": 2510,
+      "sha256": "22f30f0225cf2a2a6e9c5463b03eb68e062513a31fb3cc2596c36e84232fffc1"
     },
     {
       "path": "cmd/demo/moon.pkg",
@@ -66,19 +61,39 @@
       "sha256": "08500c2bdfa5a50fe6571bdfd70c9c71f706c93f74536b68812e6a234b73d48b"
     },
     {
+      "path": "CONTRIBUTING.md",
+      "bytes": 2608,
+      "sha256": "1bae349598a0474b0bd1d976f0d2ee3b5d1ca694126227f79f53aeb4e1baee59"
+    },
+    {
+      "path": "docs/ACCEPTANCE.md",
+      "bytes": 4502,
+      "sha256": "0b87b2a9b6c6a986e9df84046044abaf1880479e68a986057e8d0e77674897dc"
+    },
+    {
+      "path": "docs/BENCHMARK.md",
+      "bytes": 3235,
+      "sha256": "bdaa097c2b64f69e3b8339d018b24f7e3d1507c3df713210d49675c9ded1010e"
+    },
+    {
       "path": "docs/CONTEST.md",
-      "bytes": 4005,
-      "sha256": "a0b0cd56057a7ad81ec2e207635370deeab99c040d32410d440d51da488083bc"
+      "bytes": 4827,
+      "sha256": "3648ce985edb674c0702d9b8a07c7dec1e3a19e3fab20d18f1bb0d1ff74be65f"
+    },
+    {
+      "path": "docs/DESIGN.md",
+      "bytes": 7399,
+      "sha256": "ccd54ada4f3965e82652ab1fb700fc03d184c80353b7dfb303a27b82c0351571"
     },
     {
       "path": "docs/NOVELTY.md",
-      "bytes": 11016,
-      "sha256": "418f0584cdeaa6eabbdfbe3629c07cf420ec51d3f81f0b6c52b3fdc8043d3263"
+      "bytes": 11566,
+      "sha256": "77ff94c8ad8ca78107375a1a8a9eb24d26695b70859e75fac399a2fd454f7722"
     },
     {
       "path": "docs/oracle-results.json",
-      "bytes": 179,
-      "sha256": "352bd6c50807933355157e4b7bf4d5ddf16f1e69b89748e2407907c4c0469b3f"
+      "bytes": 240,
+      "sha256": "899c7f6d20a7ce1748856707cfa4cce182264a67b9f2bbc9de611c03af8792aa"
     },
     {
       "path": "docs/research-evidence-manifest.json",
@@ -87,13 +102,18 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 2606,
-      "sha256": "af5a02895372fa5d65d8464abbf6a8bb946c138dc93946d803000a102b94ce30"
+      "bytes": 4485,
+      "sha256": "e23d256dab5e1f25bce9931a7a568ac8dabf423210ecb9155cfacb49d9f71acb"
     },
     {
       "path": "docs/verification.log",
-      "bytes": 6962,
-      "sha256": "0cf3848bca2514fc9b6201ea91f2648502cde52feec08263ebbc5e9fcbdba063"
+      "bytes": 15534,
+      "sha256": "a07bd83854ade7241542543c32fb91669294a424ad67e9460670d2e9e73e7c98"
+    },
+    {
+      "path": "edge_wbtest.mbt",
+      "bytes": 12535,
+      "sha256": "92e502014414184c91dcca65a22fd06762fe8a29caefc64dd9cda18bdf3890e1"
     },
     {
       "path": "examples.json",
@@ -101,9 +121,14 @@
       "sha256": "0b1db3b1f60435ebb462488a080e48fbaba7e443d711220555e45ab2e9caf184"
     },
     {
+      "path": "inspection_wbtest.mbt",
+      "bytes": 5565,
+      "sha256": "627ef9bd6f131fdc34bb2dfffd0a0715d5734c573799a807484d59b28d5bf871"
+    },
+    {
       "path": "json_io.mbt",
-      "bytes": 2846,
-      "sha256": "bb09fca55eb1cd2daeb416d4bdceca11b4730d4fc34c2d35d23dd59c088e9adb"
+      "bytes": 4172,
+      "sha256": "67d37b66171251c070f7244d99122cbd5eecf27e18691fe771b25e4340aa5aee"
     },
     {
       "path": "LICENSE",
@@ -111,14 +136,24 @@
       "sha256": "b25a900f5a2c6bb31e2f98be586d358437731302c48408e765adf3ce45b09f66"
     },
     {
+      "path": "model_count.mbt",
+      "bytes": 9783,
+      "sha256": "7c3b69b500c61c64617144a048fc6110d41e6a582e6a5be04317f5a400268ed4"
+    },
+    {
+      "path": "model_count_wbtest.mbt",
+      "bytes": 6304,
+      "sha256": "a3ce395727f7f3e2ef52fab8d6e973fee8737042265d97eb8e3d934ca754d566"
+    },
+    {
       "path": "moon.mod",
-      "bytes": 354,
-      "sha256": "1bf12c0ce4503715b3669e8e08e629b015a7d4cbc0e960d95f8425352fc605e0"
+      "bytes": 361,
+      "sha256": "01a2d0a0e58f72b0cf30e9e430cc8a7907d21b19680aa33ed4cf64de6842756f"
     },
     {
       "path": "moon.pkg",
-      "bytes": 38,
-      "sha256": "0c9c8b5768ee43ba43fead81e79b877ec73f2ab9742f23fc18d5c816775b3272"
+      "bytes": 89,
+      "sha256": "776c19ae0f548170bf24e16f5bdd494e54a7d25aa79bf1354c8a704f63e56fc6"
     },
     {
       "path": "oracle_generated_wbtest.mbt",
@@ -127,13 +162,18 @@
     },
     {
       "path": "pkg.generated.mbti",
-      "bytes": 1869,
-      "sha256": "983d726ec9129a75b545e649817c8bd43db4294a2567e004ec34d0df53849ca3"
+      "bytes": 2278,
+      "sha256": "d95e95112ac56438e3d02980a3dbb28544a5131e67c09da28b16c5b66ceaf881"
     },
     {
       "path": "provenance.mbt",
-      "bytes": 7618,
-      "sha256": "9fb69fbafbbca361973a0e9dff49d16dc99030f932f00a44813dbaea03a18998"
+      "bytes": 14575,
+      "sha256": "3f9650c9d065bd259a7add149d92ab8ccdaa97d5ebfd2ae7729dfb87204c21ee"
+    },
+    {
+      "path": "provenance_bench_test.mbt",
+      "bytes": 4533,
+      "sha256": "7845d98ecb686a140b1bf6b3750b883f36bc0e0eff856fc95e0575880dc58d73"
     },
     {
       "path": "provenance_wbtest.mbt",
@@ -142,13 +182,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 7584,
-      "sha256": "9e9df27d300bfb75542ad47f82a84ee561d4f40a9b3a2e4bdc1b47fad9d4fe6c"
+      "bytes": 9432,
+      "sha256": "b48fa361456ca52510ca1e1ad638e6da3ec5cf200986d182a7ef5ab30ed976dc"
     },
     {
       "path": "relation.mbt",
-      "bytes": 5898,
-      "sha256": "73c64f42f6988bc08d04bdcc3ad3eccccd94f18f37352ff152e4fe5cae24b67e"
+      "bytes": 9528,
+      "sha256": "b3d142596861de5c3afb1cb13d45efab68ce43d2a3eaa36679be298a07129e5e"
     },
     {
       "path": "scripts/cli.mjs",
@@ -157,8 +197,8 @@
     },
     {
       "path": "scripts/oracle.py",
-      "bytes": 4732,
-      "sha256": "7bbcc41cef241212d4a8a2913d3cea3be7a823146b18e1869be4df9f11de7398"
+      "bytes": 6590,
+      "sha256": "6201fc0f7434d225d25dee469ff95977c3b686464d62646cadd3d6c7833272d3"
     },
     {
       "path": "scripts/verify.ps1",

@@ -5,7 +5,7 @@
 [![CI](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml/badge.svg)](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml)
 [![mooncakes.io](https://img.shields.io/badge/mooncakes.io-niuniu513--ask%2Fmoon--howwhy-blue)](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)
 
-包名 `niuniu513-ask/moon-howwhy`，版本 0.2.0，MIT，无第三方运行依赖。安装：`moon add niuniu513-ask/moon-howwhy`；源码与问题跟踪见 [GitHub 仓库](https://github.com/niuniu513-ask/moon-howwhy)。
+包名 `niuniu513-ask/moon-howwhy`，版本 0.3.0，MIT，无第三方运行依赖。安装：`moon add niuniu513-ask/moon-howwhy`；源码与问题跟踪见 [GitHub 仓库](https://github.com/niuniu513-ask/moon-howwhy)。
 
 ## 真实工作流
 
@@ -81,7 +81,7 @@ let shortest = @why.smallest_witness(explanation).unwrap()
 | `add` / `multiply` / `derivative` | 注释 → 合并、组合或形式灵敏度 |
 | `evaluate` | 注释、非负实数权重 → 半环代入值 |
 | `survives` / `witnesses` | 注释 → 删除后的存在性 / 包含意义下最小充分 token 集 |
-| `probability` | 注释、独立 token 概率 → 枚举可能世界的精确事件概率（Double 数值计算） |
+| `probability` | 注释、独立 token 概率 → 精确事件概率（编译式加权模型计数，有确定性工作预算） |
 | `tokens` | 注释 → 出现过的全部 token，去重并按字典序 |
 | `influence` / `impacts` | 注释、token → 单个或全部 token 的影响计数，按计数降序、token 升序 |
 | `smallest_witness` | 注释 → 最短充分来源集合，并列取字典序最小 |
@@ -91,22 +91,22 @@ let shortest = @why.smallest_witness(explanation).unwrap()
 
 注释 `a*b + a*c` 表示两条替代推导；同值结果合并时相加，连接时相乘。`a*a` 保留重复使用同一记录的事实，系数记录 bag 重数。`witnesses` 将重复因子视为同一事件并去除非最小超集，给出全部包含最小的充分来源集；要找其中最短的一组用 `smallest_witness`，两者都不解释不存在的结果。`influence` 是 `derivative` 在全 1 代入下的取值，`impacts` 按「计数降序、token 字典序升序」排好，可直接当作核对顺序；`relation_impacts` 把整张关系里出现的 token 跨行累加。
 
-`evaluate` 是通常的非负实数代入，**不能直接当成事件概率**。`a*b+a*c` 在三者概率均为 0.5 时，代入值是 0.5，而事件概率是 0.375；`probability` 通过共享 token 的同一可能世界避免重复计数。token 之间须独立；同名 token 在所有关系中表示同一输入事件。不同来源的不同记录必须使用全局唯一 token；有意复用 token 才表示共享来源/自连接。
+`evaluate` 是通常的非负实数代入，**不能直接当成事件概率**。`a*b+a*c` 在三者概率均为 0.5 时，代入值是 0.5，而事件概率是 0.375；`probability` 在替代推导 DNF 上做精确加权模型计数（子句包含消去、单项闭式、独立分量分解、Shannon 展开与记忆化），通过共享 token 的同一可能世界避免重复计数。token 之间须独立；同名 token 在所有关系中表示同一输入事件。不同来源的不同记录必须使用全局唯一 token；有意复用 token 才表示共享来源/自连接。
 
 关系采用字符串单元格、精确相等与 bag 语义；列名唯一，自然连接按同名列相等，无公共列时做笛卡尔积；零列关系受支持。`project` 不执行 SQL DISTINCT。无 SQL 解析、NULL 三值逻辑、差集、否定、outer join、聚合、递归查询或数据库连接器。本期 API 是正关系代数内核，未来适配层可直接构造 `Relation`，但这些未来能力不计作已完成。
 
-采用**展开的规范稀疏多项式**，不是压缩电路，也不承诺大规模查询性能。上限：64 列，4096 输入/输出行，4096 规范项，单项次数 64，系数 0..10^9；规范化输入或乘法工作项最多 65536；连接输入行对最多 65536；概率 token 最多 16，世界×项数最多 10,000,000。超限返回 `Err`，不截断成“完整结果”。多项式与关系公开记录方便集成，公开操作重新校验并复制数组；调用方不应并发修改传入数组。
+采用**展开的规范稀疏多项式**，不是压缩电路，也不承诺大规模查询性能。上限：64 列，4096 输入/输出行，4096 规范项，单项次数 64，系数 0..10^9；规范化输入或乘法工作项最多 65536；连接输入行对最多 65536。`probability` 不预设 token 数上限，也不枚举全部世界；它用单次调用 2,000,000 个确定性工作单位的预算约束最坏情况（含稠密 #P 困难公式），超限返回 `Err("probability work limit 2000000")`，不返回近似或截断结果。多项式与关系公开记录方便集成，公开操作重新校验并复制数组；调用方不应并发修改传入数组。
 
 ## JSON 与验证
 
 `examples.json` 是多项式评估批次。`cmd/batch` 接受一个 JSON 数组参数；`scripts/cli.mjs` 从文件或标准输入读取并分块转交 MoonBit，避免 Windows 参数长度限制。每项有 `terms` 与 `weights`，返回规范项、代入值、概率、最小来源集。因同时计算概率，此批次接口权重须在 [0,1]；更一般非负权重使用库 `evaluate`。单个解析输入上限 1,000,000 UTF-16 code units、1000 项请求，重复 JSON 键拒绝。批次任一项失败则整个批次返回错误。CLI 的单项大小还受操作系统参数限制。
 
-`scripts/oracle.py` 用 Python `Counter`、`Fraction` 和可能世界独立核对 240 组多项式（960 项结果核对），并从原始行对枚举生成 80 个关系回归测试；生成文件已随项目交付。测试共 104 个，在 js/wasm/wasm-gc 三目标各跑一遍；手写用例覆盖 bag/self-join、共享来源概率、检查 API 的计数与排序、每个资源上限、每条错误分支与防御性复制。库代码行覆盖率 98.2%（448/456 行），未覆盖的 23 行都是「对已校验值重新校验」的防御分支。基准数字见 `docs/BENCHMARK.md`，设计取舍见 `docs/DESIGN.md`，九项验收证据见 `docs/ACCEPTANCE.md`。
+`scripts/oracle.py` 用 Python `Counter`、`Fraction` 和可能世界独立核对 240 组多项式（960 条结果断言）；另以独立闭式核对 10 组超过 16 token 的负载（5 组 17–256 个独立单位子句、5 组 18–256 token 的独立两因子子句，20 条断言），并从原始行对枚举生成 80 个关系回归测试；生成文件已随项目交付。测试共 110 个，在 js/wasm/wasm-gc 三目标各跑一遍；新增用例覆盖编译式概率引擎的解析闭式、去重/包含/重复因子、共享链、独立分量、输入概率 0/1、非法权重与确定性预算。库代码覆盖率 96.8%（640/661 个插桩点）；未覆盖的 21 个点主要是防御性预算传播、浮点夹取与不可达的输入校验分支。基准数字见 `docs/BENCHMARK.md`，设计取舍见 `docs/DESIGN.md`，九项验收证据见 `docs/ACCEPTANCE.md`。
 
 ## 生态关系与赛事
 
 通用多项式、半环、数据血缘图均已有 MoonBit 项目，本项目不声称发明这些基础能力。独立价值是**由关系运算自动推导行级备选/合取来源，并保持可执行的删除与解释语义**。已与 MedSeal、MoonLineage、MoonFlowGraph、Fathom SQL、luna-poly 比较；结果、原始查询范围和未查到的内容见 `SOURCES.md` 和 `docs/NOVELTY.md`。
 
-截至 2026-12-09，有限公开检索未发现相同核心，不是全网零重叠保证。比赛适用信息见 `docs/CONTEST.md`。
+截至 2026-12-15，有限公开检索未发现相同核心，不是全网零重叠保证。比赛适用信息见 `docs/CONTEST.md`。
 
-仓库已公开推送并通过 CI，0.2.0 发布于 Mooncakes（`moon add niuniu513-ask/moon-howwhy`）。申报书按赛事要求单独提交，不随仓库发布。变更历史见 `CHANGELOG.md`，参与开发见 `CONTRIBUTING.md`。
+仓库已公开推送并通过 CI，0.3.0 发布于 Mooncakes（`moon add niuniu513-ask/moon-howwhy`）。申报书按赛事要求单独提交，不随仓库发布。变更历史见 `CHANGELOG.md`，参与开发见 `CONTRIBUTING.md`。
