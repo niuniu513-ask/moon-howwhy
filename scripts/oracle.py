@@ -53,6 +53,40 @@ for start in range(0, len(requests), 8):
         assert abs(result['probability'] - float(prob)) < 1e-10, index
         assert set(map(frozenset, result['witnesses'])) == minimal, index
 
+# Larger >16-token cases with an independent closed form: disjoint components
+# factor, so P(at least one) = 1 - product(1 - P(component)).
+closed_requests, closed_expected = [], []
+for n in [17, 32, 64, 128, 256]:
+    terms = [dict(coefficient=1 + i % 3, factors=[f'u{i}']) for i in range(n)]
+    weights = {f'u{i}': F((i * 7) % 9 + 1, 10) for i in range(n)}
+    miss = F(1)
+    for p in weights.values():
+        miss *= 1 - p
+    closed_requests.append(dict(terms=terms, weights={k: float(v) for k, v in weights.items()}))
+    closed_expected.append((1 - miss, sorted(weights)))
+for m in [9, 17, 32, 64, 128]:
+    terms, weights = [], {}
+    for i in range(m):
+        a, b = f'a{i}', f'b{i}'
+        weights[a] = F(i % 7 + 1, 10)
+        weights[b] = F((i * 3) % 7 + 1, 10)
+        # Repeated a in every third term is idempotent for existence semantics.
+        factors = [a, b, a] if i % 3 == 0 else [a, b]
+        terms.append(dict(coefficient=1 + i % 2, factors=factors))
+    miss = F(1)
+    for i in range(m):
+        miss *= 1 - weights[f'a{i}'] * weights[f'b{i}']
+    closed_requests.append(dict(terms=terms, weights={k: float(v) for k, v in weights.items()}))
+    closed_expected.append((1 - miss, sorted(weights)))
+for index, (request, (expected_prob, expected_names)) in enumerate(zip(closed_requests, closed_expected)):
+    raw = subprocess.check_output(['node', str(ROOT / '_build/js/debug/build/cmd/batch/batch.js'),
+                                   json.dumps([request], separators=(',', ':'))], text=True)
+    response = json.loads(raw)
+    assert response['ok'], response
+    result = response['result'][0]
+    assert result['tokens'] == expected_names, index
+    assert abs(result['probability'] - float(expected_prob)) < 1e-10, index
+
 # Generate raw relational query expectations independently: enumerate every pair
 # of original source rows, not already-merged annotated input relations.
 def mb(value):
@@ -92,6 +126,7 @@ except (OSError, subprocess.CalledProcessError) as exc:
     print('warning: could not run moon fmt on generated tests:', exc)
 
 report = dict(seed=20261204, polynomial_world_cases=len(requests), assertions=len(requests)*4,
+              closed_form_cases=len(closed_requests), closed_form_assertions=2*len(closed_requests),
               generated_raw_relation_cases=80, status='passed; run moon test for generated cases')
 (ROOT / 'docs/oracle-results.json').write_text(json.dumps(report, indent=2)+'\n')
 print(json.dumps(report))
