@@ -318,16 +318,18 @@ pub fn witnesses(p : Polynomial) -> Result[Array[Array[String]], String] {
 }
 
 ///|
-/// 精确事件概率：把每个 token 视为独立事件，枚举全部可能世界后求
-/// 「至少一条推导成立」的概率。
+/// 精确事件概率：把每个 token 视为独立事件，求「至少一条推导成立」的概率。
 ///
 /// 与 evaluate 的区别是关键：a*b + a*c 在三个权重都是 0.5 时事件概率是
-/// 0.375，因为两条推导共享 a，直接代入会重复计数。本函数按 token 掩码枚举
-/// 2^n 个世界，逐世界判断是否至少一条推导成立，避免重复计数。
+/// 0.375，因为两条推导共享 a，直接代入会重复计数。本函数在替代推导的
+/// DNF 上做精确加权模型计数（Shannon 展开 + 记忆化 + 单位子句化简 +
+/// 独立连通分量分解），不再枚举 2^n 个世界，结果与逐世界枚举一致。
 ///
-/// 限制：最多 16 个 token（2^16 个世界），世界数乘项数不超过 10,000,000；
-/// 概率必须落在 [0,1]。常量项（无因子）在所有世界成立，因此
-/// probability(constant(5)) 为 1.0。
+/// 概率必须落在 [0,1]；p=0 的 token 使含它的项失效，p=1 的 token 从项中
+/// 消去。常量项（无因子）在任何世界都成立，因此 probability(constant(5))
+/// 为 1.0。精确计数仍可能遇到 #P 困难的稠密公式：单次调用的确定性工作预算
+/// 为 2,000,000 单位，超过时返回 Err("probability work limit 2000000")，
+/// 不返回近似值或截断结果。
 pub fn probability(
   p : Polynomial,
   probabilities : Map[String, Double],
@@ -337,15 +339,14 @@ pub fn probability(
     Err(e) => return Err(e)
   }
   let names : Array[String] = []
+  let seen : Map[String, Bool] = Map([])
   for t in p.terms {
     for f in t.factors {
-      if !names.contains(f) {
+      if !seen.contains(f) {
+        seen[f] = true
         names.push(f)
       }
     }
-  }
-  if names.length() > 16 {
-    return Err("possible-world token limit 16")
   }
   let ps : Array[Double] = []
   for name in names {
@@ -358,35 +359,7 @@ pub fn probability(
     }
     ps.push(v)
   }
-  let mut answer = 0.0
-  let masks : Array[Int32] = []
-  for term in p.terms {
-    let mut mask = 0
-    for f in term.factors {
-      match names.search(f) {
-        Some(i) => mask = mask | (1 << i)
-        None => ()
-      }
-    }
-    masks.push(mask)
-  }
-  if masks.length() * (1 << names.length()) > 10000000 {
-    return Err("possible-world work limit 10000000")
-  }
-  for world = 0; world < 1 << names.length(); world = world + 1 {
-    let mut mass = 1.0
-    for i = 0; i < names.length(); i = i + 1 {
-      if (world & (1 << i)) == 0 {
-        mass = mass * (1.0 - ps[i])
-      } else {
-        mass = mass * ps[i]
-      }
-    }
-    if masks.any(mask => (world & mask) == mask) {
-      answer = answer + mass
-    }
-  }
-  Ok(answer)
+  compiled_probability(p, names, ps)
 }
 
 ///|
@@ -400,9 +373,11 @@ pub fn tokens(p : Polynomial) -> Result[Array[String], String] {
     Err(e) => return Err(e)
   }
   let names : Array[String] = []
+  let seen : Map[String, Bool] = Map([])
   for t in p.terms {
     for f in t.factors {
-      if !names.contains(f) {
+      if !seen.contains(f) {
+        seen[f] = true
         names.push(f)
       }
     }

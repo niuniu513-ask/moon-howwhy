@@ -163,7 +163,7 @@ test "derived operations validate raw records and their own limits" {
   assert_true(evaluate(big, heavy) is Err("invalid nonnegative weight"))
   heavy["a"] = -1.0
   assert_true(evaluate(big, heavy) is Err("invalid nonnegative weight"))
-  // 可能世界上限：17 个 token 超过 2^16。
+  // 超过旧枚举上限的 17 个独立 token：编译式计数给出精确解。
   let many = polynomial(
     Array::makei(17, i => { coefficient: 1, factors: ["p" + i.to_string()], }),
   ).unwrap()
@@ -171,9 +171,8 @@ test "derived operations validate raw records and their own limits" {
   for i in 0..<17 {
     weights["p" + i.to_string()] = 0.5
   }
-  assert_true(
-    probability(many, weights) is Err("possible-world token limit 16"),
-  )
+  let many_prob = probability(many, weights).unwrap()
+  assert_true((many_prob - (1.0 - 1.0 / 131072.0)).abs() < 1.0e-12)
 }
 
 ///|
@@ -339,7 +338,9 @@ test "join multiplication, probability work limit and influence overflow" {
   }
   ignore(heavy_left)
   assert_true(natural_join(left, right) is Err("coefficient overflow"))
-  // 16 个 token × 153 项超过 10,000,000 的工作量上限。
+  // 16 个 token × 153 项：旧枚举超出工作量上限，现在由编译式计数求值。
+  // 其中含全部 16 个单位子句，事件等价于「至少一个 token 出现」，
+  // 故概率为 1 - 0.5^16 = 0.9999847412109375。
   let names = Array::makei(16, i => "w" + i.to_string())
   let terms : Array[Term] = []
   for n in names {
@@ -365,9 +366,8 @@ test "join multiplication, probability work limit and influence overflow" {
   for n in names {
     weights[n] = 0.5
   }
-  assert_true(
-    probability(wide, weights) is Err("possible-world work limit 10000000"),
-  )
+  let wide_prob = probability(wide, weights).unwrap()
+  assert_true((wide_prob - 0.9999847412109375).abs() < 1.0e-12)
   assert_true(
     probability(token("solo").unwrap(), Map([])) is Err("missing token: solo"),
   )
