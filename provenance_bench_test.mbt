@@ -50,7 +50,7 @@ test "bench evaluate 4096 terms x 16 tokens" (it : @bench.T) {
 }
 
 ///|
-/// 可能世界展开：16 个 token 的 65536 个世界，叠 256 项多项式。
+/// 旧枚举基线负载：16 个 token、256 项，交给编译式概率引擎作回归对照。
 test "bench probability 256 terms x 16 tokens" (it : @bench.T) {
   let p = bench_polynomial(256, 16)
   let weights = bench_weights(16)
@@ -86,4 +86,54 @@ test "bench relation_impacts on 4096-pair join" (it : @bench.T) {
   let right = bench_relation(64, "R", "right_payload")
   let joined = @moon-howwhy.natural_join(left, right).unwrap()
   it.bench(fn() { it.keep(@moon-howwhy.relation_impacts(joined).unwrap()) })
+}
+
+///|
+/// 4096 个互不相交的单位子句：>16 token、4096 项规模，先按独立分量拆开。
+fn bench_unit_polynomial(n : Int32) -> @moon-howwhy.Polynomial {
+  @moon-howwhy.polynomial(
+    Array::makei(n, i => @moon-howwhy.Term::{
+      coefficient: 1,
+      factors: ["u" + i.to_string()],
+    }),
+  ).unwrap()
+}
+
+///|
+fn bench_unit_weights(n : Int32) -> Map[String, Double] {
+  let weights : Map[String, Double] = Map([])
+  for i = 0; i < n; i = i + 1 {
+    weights["u" + i.to_string()] = 1.0 / (i + 2).to_double()
+  }
+  weights
+}
+
+///|
+test "bench probability 4096 independent unit clauses" (it : @bench.T) {
+  let p = bench_unit_polynomial(4096)
+  let weights = bench_unit_weights(4096)
+  it.bench(fn() { it.keep(@moon-howwhy.probability(p, weights).unwrap()) })
+}
+
+///|
+/// 20 组互不相交的两因子子句（40 个 token），概率有闭式但旧枚举无法处理。
+fn bench_pair_polynomial(
+  m : Int32,
+) -> (@moon-howwhy.Polynomial, Map[String, Double]) {
+  let terms : Array[@moon-howwhy.Term] = []
+  let weights : Map[String, Double] = Map([])
+  for i = 0; i < m; i = i + 1 {
+    let a = "a" + i.to_string()
+    let b = "b" + i.to_string()
+    terms.push({ coefficient: 2, factors: [a, b, a], })
+    weights[a] = 0.2 + (i % 3).to_double() * 0.3
+    weights[b] = 0.4 + (i % 2).to_double() * 0.2
+  }
+  (@moon-howwhy.polynomial(terms).unwrap(), weights)
+}
+
+///|
+test "bench probability 40-token disjoint pairs" (it : @bench.T) {
+  let (p, weights) = bench_pair_polynomial(20)
+  it.bench(fn() { it.keep(@moon-howwhy.probability(p, weights).unwrap()) })
 }
