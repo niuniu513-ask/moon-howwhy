@@ -31,8 +31,7 @@
 ## 当前状态（2026-12-15）
 
 - 仓库：<https://github.com/niuniu513-ask/moon-howwhy>，PUBLIC，默认分支 main，MIT，历史提交持续保留。
-- CI：最近一次代码验收 run [49529991981](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/49529991981) 在 `389d8c8` 上 success，覆盖类型检查、js/wasm/wasm-gc 构建/测试/演示、独立 oracle 与 JSON 适配器。
-- 发布：Mooncakes `niuniu513-ask/moon-howwhy@0.3.0`，GitHub Release `v0.3.0`；0.1.0/0.2.0 保留为历史版本。
+- 0.4.0 的本地验证和新增能力见 `docs/VALIDATION.md`。线上记录分别见 [GitHub Actions](https://github.com/niuniu513-ask/moon-howwhy/actions) 与 [Mooncakes](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)。
 - 报名：12 月报名表已成功提交（记录已含 GitHub ID、项目与仓库链接）；申报书 `申报书.md` 依参赛者要求不再修改，不随仓库发布。
 - 九项验收标准逐条自检见 `docs/ACCEPTANCE.md`；官方审核结论尚未出具，不能将自检等同于官方通过。
 - 截止、补正与验收日期、单人项目额度仍以官方报名表/交流群/章程最新通知为准；本次交付不猜填未知日期。

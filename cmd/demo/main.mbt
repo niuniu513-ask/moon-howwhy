@@ -49,6 +49,13 @@ fn main {
     "user", "permission",
   ]).unwrap()
   println(@json.to_json(access).stringify())
+  println("Minimal deletion plans that revoke Ada's deploy access:")
+  let plans = @lib.minimal_deletions(access.rows[0].annotation, 2).unwrap()
+  println(@json.to_json(plans).stringify())
+  println("Apply the first plan to verify that all paths are blocked:")
+  println(
+    @json.to_json(@lib.delete_tokens(access, plans[0]).unwrap()).stringify(),
+  )
   println("Removing one grant retains access through another membership:")
   println(
     @json.to_json(@lib.delete_tokens(access, ["g1"]).unwrap()).stringify(),

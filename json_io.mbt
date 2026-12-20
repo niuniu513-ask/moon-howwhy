@@ -112,17 +112,27 @@ fn decode(value : Json) -> Result[Json, String] {
       Ok(x) => x
       Err(e) => return Err(e)
     }
-    out.push(
-      Json::object({
-        "polynomial": @json.to_json(p),
-        "evaluation": @json.to_json(value),
-        "probability": @json.to_json(prob),
-        "witnesses": @json.to_json(minimal),
-        "smallest_witness": shortest,
-        "tokens": @json.to_json(names),
-        "impacts": @json.to_json(ranked),
-      }),
-    )
+    let result = {
+      "polynomial": @json.to_json(p),
+      "evaluation": @json.to_json(value),
+      "probability": @json.to_json(prob),
+      "witnesses": @json.to_json(minimal),
+      "smallest_witness": shortest,
+      "tokens": @json.to_json(names),
+      "impacts": @json.to_json(ranked),
+    }
+    match m.get("max_deletions") {
+      None => ()
+      Some(Number(n, ..)) if n >= 0.0 &&
+        n <= 16.0 &&
+        n.to_int().to_double() == n =>
+        match minimal_deletions(p, n.to_int()) {
+          Ok(sets) => result["minimal_deletions"] = @json.to_json(sets)
+          Err(e) => return Err(e)
+        }
+      Some(_) => return Err("max_deletions must be an integer in 0..16")
+    }
+    out.push(Json::object(result))
   }
   Ok(@json.to_json(out))
 }

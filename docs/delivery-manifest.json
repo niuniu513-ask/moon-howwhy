@@ -1,34 +1,51 @@
 {
   "project": "moon-howwhy",
-  "date": "2026-12-15",
-  "version": "0.3.0",
+  "date": "2026-12-20",
+  "version": "0.4.0",
   "repository": "https://github.com/niuniu513-ask/moon-howwhy",
-  "release": "https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.3.0",
   "package": "niuniu513-ask/moon-howwhy",
   "mooncakes": "https://mooncakes.io/docs/niuniu513-ask/moon-howwhy",
-  "source_commit": "389d8c83f95e6bc5492248b4721b2100325288ac",
   "toolchain": "moon 0.1.20261117 / moonc 0.10.21+06da1ed44",
   "tests": {
-    "js": 110,
-    "wasm": 110,
-    "wasm_gc": 110,
+    "js": 115,
+    "wasm": 115,
+    "wasm_gc": 115,
     "oracle_world_cases": 240,
-    "oracle_assertions": 960,
+    "oracle_deletion_cases": 240,
     "oracle_closed_form_cases": 10,
-    "oracle_closed_form_assertions": 20,
     "oracle_raw_cases": 80
   },
-  "coverage": {
-    "instrumented_points_covered": 640,
-    "instrumented_points_total": 661,
-    "percent": 96.8
-  },
-  "note": "source_commit is the pushed code/test commit verified by CI run 49529991981; documentation hashes describe this 0.3.0 release tree and exclude this manifest itself.",
+  "note": "Hashes describe source files in the Git index with normalized line endings. The manifest itself and dotfiles are excluded.",
   "files": [
     {
       "path": "CHANGELOG.md",
-      "bytes": 5247,
-      "sha256": "52e1f65f2d4eba13df50515c99947eb87c07f5672048cbbe05cea53f8075c9eb"
+      "bytes": 5988,
+      "sha256": "a6f73be42c92069bb48bbcb4850c4953f9058ebe28315b4424d5106639ed8578"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 2608,
+      "sha256": "1bae349598a0474b0bd1d976f0d2ee3b5d1ca694126227f79f53aeb4e1baee59"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1102,
+      "sha256": "b25a900f5a2c6bb31e2f98be586d358437731302c48408e765adf3ce45b09f66"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9661,
+      "sha256": "df056b5b118b554361a03e768c60d071a4e35e79ab865744f453aa952e4a16b6"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 4591,
+      "sha256": "d2dc1865ace326c5a9ca09df1d8bf57d8249a741f5d263c12fc488e73a2a8ac7"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 611,
+      "sha256": "8eb71dfceea140aa91a879303d0977026616a1b2de9e0329381a7b934ca83691"
     },
     {
       "path": "cmd/batch/main.mbt",
@@ -47,8 +64,8 @@
     },
     {
       "path": "cmd/demo/main.mbt",
-      "bytes": 2510,
-      "sha256": "22f30f0225cf2a2a6e9c5463b03eb68e062513a31fb3cc2596c36e84232fffc1"
+      "bytes": 2864,
+      "sha256": "daa5094152ad866b6eef12b3528596e921b3cb709cd8120ec6cc6da0bda2d72c"
     },
     {
       "path": "cmd/demo/moon.pkg",
@@ -61,14 +78,19 @@
       "sha256": "08500c2bdfa5a50fe6571bdfd70c9c71f706c93f74536b68812e6a234b73d48b"
     },
     {
-      "path": "CONTRIBUTING.md",
-      "bytes": 2608,
-      "sha256": "1bae349598a0474b0bd1d976f0d2ee3b5d1ca694126227f79f53aeb4e1baee59"
+      "path": "deletion.mbt",
+      "bytes": 3893,
+      "sha256": "4786ca3f5da6cd2519b666638b84733e704048e36b18a5aecb319740972cfb0e"
+    },
+    {
+      "path": "deletion_wbtest.mbt",
+      "bytes": 2356,
+      "sha256": "3d67f2446a7cbe2087db9e424a691669b28ac325cde993397227ef2944af4b5d"
     },
     {
       "path": "docs/ACCEPTANCE.md",
-      "bytes": 4502,
-      "sha256": "0b87b2a9b6c6a986e9df84046044abaf1880479e68a986057e8d0e77674897dc"
+      "bytes": 5220,
+      "sha256": "a01917eb884517251e731c2a7dd7c6136baa626d4154882efe71aa1f252eda94"
     },
     {
       "path": "docs/BENCHMARK.md",
@@ -77,13 +99,13 @@
     },
     {
       "path": "docs/CONTEST.md",
-      "bytes": 4827,
-      "sha256": "3648ce985edb674c0702d9b8a07c7dec1e3a19e3fab20d18f1bb0d1ff74be65f"
+      "bytes": 4692,
+      "sha256": "107d22578c2371211b2a5c3b8cad8fc058738e90ea2b8ac56b2b2f9000497b97"
     },
     {
       "path": "docs/DESIGN.md",
-      "bytes": 7399,
-      "sha256": "ccd54ada4f3965e82652ab1fb700fc03d184c80353b7dfb303a27b82c0351571"
+      "bytes": 8358,
+      "sha256": "d8430377161826bcd5d89b45d96aa27fce7a706adf63527d07d4c452e273ce93"
     },
     {
       "path": "docs/NOVELTY.md",
@@ -91,9 +113,14 @@
       "sha256": "77ff94c8ad8ca78107375a1a8a9eb24d26695b70859e75fac399a2fd454f7722"
     },
     {
+      "path": "docs/VALIDATION.md",
+      "bytes": 5439,
+      "sha256": "45f354f14077f706ae74697193d127d58648b45bd7b95f6d9a69649169200250"
+    },
+    {
       "path": "docs/oracle-results.json",
-      "bytes": 240,
-      "sha256": "899c7f6d20a7ce1748856707cfa4cce182264a67b9f2bbc9de611c03af8792aa"
+      "bytes": 273,
+      "sha256": "4dabb9cb7b28ec75b01d52a579058fce549d9d74620987f23160d8c5396fc938"
     },
     {
       "path": "docs/research-evidence-manifest.json",
@@ -101,14 +128,9 @@
       "sha256": "b458f2ad42f1aedfdef0e217ab1d1b5eaa060160b43cdefe927a2d1b081bec7a"
     },
     {
-      "path": "docs/VALIDATION.md",
-      "bytes": 4485,
-      "sha256": "e23d256dab5e1f25bce9931a7a568ac8dabf423210ecb9155cfacb49d9f71acb"
-    },
-    {
       "path": "docs/verification.log",
-      "bytes": 15534,
-      "sha256": "a07bd83854ade7241542543c32fb91669294a424ad67e9460670d2e9e73e7c98"
+      "bytes": 8061,
+      "sha256": "d19d74dafd0297860498c5586af38b2b8663c0818485c1ba10fc650e56d6c995"
     },
     {
       "path": "edge_wbtest.mbt",
@@ -117,8 +139,8 @@
     },
     {
       "path": "examples.json",
-      "bytes": 177,
-      "sha256": "0b1db3b1f60435ebb462488a080e48fbaba7e443d711220555e45ab2e9caf184"
+      "bytes": 201,
+      "sha256": "6a4ed488e08314f18d2777ef053ea5a8309c53b4ab7797c94f13feeb857987ec"
     },
     {
       "path": "inspection_wbtest.mbt",
@@ -127,28 +149,23 @@
     },
     {
       "path": "json_io.mbt",
-      "bytes": 4172,
-      "sha256": "67d37b66171251c070f7244d99122cbd5eecf27e18691fe771b25e4340aa5aee"
-    },
-    {
-      "path": "LICENSE",
-      "bytes": 1102,
-      "sha256": "b25a900f5a2c6bb31e2f98be586d358437731302c48408e765adf3ce45b09f66"
+      "bytes": 4564,
+      "sha256": "4e901b6fc20b79c5c63b89a23c7495c56213c2fd1eb2849488417b25a5e8ffad"
     },
     {
       "path": "model_count.mbt",
-      "bytes": 9783,
-      "sha256": "7c3b69b500c61c64617144a048fc6110d41e6a582e6a5be04317f5a400268ed4"
+      "bytes": 9947,
+      "sha256": "c54da912a8e07b98ea45f75951a2493bade2aca9603c9a72288faf7916728c77"
     },
     {
       "path": "model_count_wbtest.mbt",
-      "bytes": 6304,
-      "sha256": "a3ce395727f7f3e2ef52fab8d6e973fee8737042265d97eb8e3d934ca754d566"
+      "bytes": 6575,
+      "sha256": "0c72db26cd651a1f03aa694ae9fb94f1d4d0a06b67d1323dd9980aedd0ee51f0"
     },
     {
       "path": "moon.mod",
-      "bytes": 361,
-      "sha256": "01a2d0a0e58f72b0cf30e9e430cc8a7907d21b19680aa33ed4cf64de6842756f"
+      "bytes": 331,
+      "sha256": "af4dd643f6a7b82c3b83fe8561640b9cf276a66bd80da7d8ada51c7f67b7de53"
     },
     {
       "path": "moon.pkg",
@@ -162,8 +179,8 @@
     },
     {
       "path": "pkg.generated.mbti",
-      "bytes": 2278,
-      "sha256": "d95e95112ac56438e3d02980a3dbb28544a5131e67c09da28b16c5b66ceaf881"
+      "bytes": 2363,
+      "sha256": "466aec7b7c0b20ded2dc4212a4a640eaa70c330bdb5f789ae72886aeba97e6d9"
     },
     {
       "path": "provenance.mbt",
@@ -181,11 +198,6 @@
       "sha256": "96ecd35d1d665d9248702617b907ef777920c1e1ad47747904f9110eb43f2fab"
     },
     {
-      "path": "README.md",
-      "bytes": 9432,
-      "sha256": "b48fa361456ca52510ca1e1ad638e6da3ec5cf200986d182a7ef5ab30ed976dc"
-    },
-    {
       "path": "relation.mbt",
       "bytes": 9528,
       "sha256": "b3d142596861de5c3afb1cb13d45efab68ce43d2a3eaa36679be298a07129e5e"
@@ -197,23 +209,13 @@
     },
     {
       "path": "scripts/oracle.py",
-      "bytes": 6590,
-      "sha256": "6201fc0f7434d225d25dee469ff95977c3b686464d62646cadd3d6c7833272d3"
+      "bytes": 7449,
+      "sha256": "48eb08a9ecd182bd449b5a57ffa6c74d4805326fc77ec2ab213b3b5199717e92"
     },
     {
       "path": "scripts/verify.ps1",
       "bytes": 1095,
       "sha256": "abd9ee3421226cbd3e8a23be97a588f1917957208f111c609251ae6dd6511d3b"
-    },
-    {
-      "path": "SOURCES.md",
-      "bytes": 4591,
-      "sha256": "d2dc1865ace326c5a9ca09df1d8bf57d8249a741f5d263c12fc488e73a2a8ac7"
-    },
-    {
-      "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 611,
-      "sha256": "8eb71dfceea140aa91a879303d0977026616a1b2de9e0329381a7b934ca83691"
     }
   ]
 }

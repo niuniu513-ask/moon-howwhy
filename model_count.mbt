@@ -230,15 +230,16 @@ fn count_formula(
       }
     }
     if comps.length() > 1 {
-      let mut q = 1.0
+      let mut union_probability = 0.0
       for c in comps {
         let rc = match count_formula(c, ps, ctx) {
           Ok(v) => v
           Err(e) => return Err(e)
         }
-        q = q * (1.0 - rc)
+        // Accumulate the union directly so a tiny nonzero mass is not lost in 1 - q.
+        union_probability = union_probability + (1.0 - union_probability) * rc
       }
-      let r = clamp01(1.0 - q)
+      let r = clamp01(union_probability)
       ctx.memo[key] = r
       return Ok(r)
     }

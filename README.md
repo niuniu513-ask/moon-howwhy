@@ -5,12 +5,12 @@
 [![CI](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml/badge.svg)](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml)
 [![mooncakes.io](https://img.shields.io/badge/mooncakes.io-niuniu513--ask%2Fmoon--howwhy-blue)](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)
 
-包名 `niuniu513-ask/moon-howwhy`，版本 0.3.0，MIT，无第三方运行依赖。安装：`moon add niuniu513-ask/moon-howwhy`；源码与问题跟踪见 [GitHub 仓库](https://github.com/niuniu513-ask/moon-howwhy)。
+包名 `niuniu513-ask/moon-howwhy`，版本 0.4.0，MIT，无第三方运行依赖。用 `moon add niuniu513-ask/moon-howwhy` 安装，已有依赖可加 `--upgrade`。[GitHub 仓库](https://github.com/niuniu513-ask/moon-howwhy)
 
 ## 真实工作流
 
 1. **查询解释与供应链数据核对**：分析人员输入订单表和库存表，连接后投影客户，输出每个客户来自哪些“订单 AND 库存”组合。删除某批库存记录，可重算哪些客户结果保留。
-2. **权限路径审计**：平台开发者输入成员关系与组授权表，得到每项权限的全部正向授权路径及最小充分记录集；撤销单个授权后识别仍存在的替代路径。这里只分析正向关系，不执行访问控制，也不处理拒绝优先策略。
+2. **权限路径审计**：平台开发者输入成员关系与组授权表，得到每项权限的最小充分记录集。给定撤销条数上限，库会列出能阻断全部授权路径的最小方案，再用 `delete_tokens` 模拟应用其中一组。模型适用于正向授权关系。
 3. **ETL 重复数据诊断**：数据工程师合并多个来源的同一发票，保留 bag 重数与每个输入行的贡献；查询形式导数或删除一个输入 token，解释重复结果是否消失。程序不自行决定哪条业务记录应当去重。
 
 三个合成数据场景均在 `cmd/demo/main.mbt` 中运行。
@@ -67,6 +67,10 @@ let ranked = @why.relation_impacts(result).unwrap()
 // 最短的充分来源集合
 let shortest = @why.smallest_witness(explanation).unwrap()
 // shortest = ["o1", "s1"]
+let plans = @why.minimal_deletions(explanation, 2).unwrap()
+// plans = [["o1", "o2"], ["o1", "s2"], ["o2", "s1"], ["s1", "s2"]]
+let after = @why.delete_tokens(result, plans[0]).unwrap()
+// after.rows = []
 ```
 
 完整公开签名见 `pkg.generated.mbti`。
@@ -81,6 +85,7 @@ let shortest = @why.smallest_witness(explanation).unwrap()
 | `add` / `multiply` / `derivative` | 注释 → 合并、组合或形式灵敏度 |
 | `evaluate` | 注释、非负实数权重 → 半环代入值 |
 | `survives` / `witnesses` | 注释 → 删除后的存在性 / 包含意义下最小充分 token 集 |
+| `minimal_deletions` | 注释、最多删除数 → 全部包含最小的删除方案，按大小和字典序排序 |
 | `probability` | 注释、独立 token 概率 → 精确事件概率（编译式加权模型计数，有确定性工作预算） |
 | `tokens` | 注释 → 出现过的全部 token，去重并按字典序 |
 | `influence` / `impacts` | 注释、token → 单个或全部 token 的影响计数，按计数降序、token 升序 |
@@ -91,6 +96,8 @@ let shortest = @why.smallest_witness(explanation).unwrap()
 
 注释 `a*b + a*c` 表示两条替代推导；同值结果合并时相加，连接时相乘。`a*a` 保留重复使用同一记录的事实，系数记录 bag 重数。`witnesses` 将重复因子视为同一事件并去除非最小超集，给出全部包含最小的充分来源集；要找其中最短的一组用 `smallest_witness`，两者都不解释不存在的结果。`influence` 是 `derivative` 在全 1 代入下的取值，`impacts` 按「计数降序、token 字典序升序」排好，可直接当作核对顺序；`relation_impacts` 把整张关系里出现的 token 跨行累加。
 
+`minimal_deletions(a*b + a*c, 2)` 对应两种方案 `[a]` 与 `[b,c]`。每组都阻断全部推导，恢复组内任意一条记录就会恢复一条推导。删除上限为 0–16。零多项式返回 `[[]]`，表示结果原先就不存在。常量推导或上限内无解时返回 `[]`。搜索超过 2,000,000 工作单位或结果超过 4096 组时返回错误。
+
 `evaluate` 是通常的非负实数代入，**不能直接当成事件概率**。`a*b+a*c` 在三者概率均为 0.5 时，代入值是 0.5，而事件概率是 0.375；`probability` 在替代推导 DNF 上做精确加权模型计数（子句包含消去、单项闭式、独立分量分解、Shannon 展开与记忆化），通过共享 token 的同一可能世界避免重复计数。token 之间须独立；同名 token 在所有关系中表示同一输入事件。不同来源的不同记录必须使用全局唯一 token；有意复用 token 才表示共享来源/自连接。
 
 关系采用字符串单元格、精确相等与 bag 语义；列名唯一，自然连接按同名列相等，无公共列时做笛卡尔积；零列关系受支持。`project` 不执行 SQL DISTINCT。无 SQL 解析、NULL 三值逻辑、差集、否定、outer join、聚合、递归查询或数据库连接器。本期 API 是正关系代数内核，未来适配层可直接构造 `Relation`，但这些未来能力不计作已完成。
@@ -99,9 +106,9 @@ let shortest = @why.smallest_witness(explanation).unwrap()
 
 ## JSON 与验证
 
-`examples.json` 是多项式评估批次。`cmd/batch` 接受一个 JSON 数组参数；`scripts/cli.mjs` 从文件或标准输入读取并分块转交 MoonBit，避免 Windows 参数长度限制。每项有 `terms` 与 `weights`，返回规范项、代入值、概率、最小来源集。因同时计算概率，此批次接口权重须在 [0,1]；更一般非负权重使用库 `evaluate`。单个解析输入上限 1,000,000 UTF-16 code units、1000 项请求，重复 JSON 键拒绝。批次任一项失败则整个批次返回错误。CLI 的单项大小还受操作系统参数限制。
+`examples.json` 是多项式评估批次。`cmd/batch` 接受一个 JSON 数组参数，`scripts/cli.mjs` 从文件或标准输入读取并分块转交 MoonBit。每项有 `terms` 与 `weights`，返回规范项、代入值、概率和最小来源集。传入可选整数 `max_deletions` 后，响应额外返回 `minimal_deletions`。批次权重须在 [0,1]，一般非负权重使用库 `evaluate`。单个解析输入上限为 1,000,000 UTF-16 code units 和 1000 项请求，`cmd/batch` 拒绝重复 JSON 键。任一项失败则整个批次返回错误。CLI 的单项大小还受操作系统参数限制。
 
-`scripts/oracle.py` 用 Python `Counter`、`Fraction` 和可能世界独立核对 240 组多项式（960 条结果断言）；另以独立闭式核对 10 组超过 16 token 的负载（5 组 17–256 个独立单位子句、5 组 18–256 token 的独立两因子子句，20 条断言），并从原始行对枚举生成 80 个关系回归测试；生成文件已随项目交付。测试共 110 个，在 js/wasm/wasm-gc 三目标各跑一遍；新增用例覆盖编译式概率引擎的解析闭式、去重/包含/重复因子、共享链、独立分量、输入概率 0/1、非法权重与确定性预算。库代码覆盖率 96.8%（640/661 个插桩点）；未覆盖的 21 个点主要是防御性预算传播、浮点夹取与不可达的输入校验分支。基准数字见 `docs/BENCHMARK.md`，设计取舍见 `docs/DESIGN.md`，九项验收证据见 `docs/ACCEPTANCE.md`。
+`scripts/oracle.py` 独立核对 240 组多项式和可能世界结果、240 组最小删除方案及 10 组大负载闭式概率，并从原始行对生成 80 个关系回归测试。全部 115 个测试在 JS、WasmGC 和 Wasm 上各运行一次。运行记录见 `docs/VALIDATION.md`，设计取舍见 `docs/DESIGN.md`，验收证据见 `docs/ACCEPTANCE.md`。
 
 ## 生态关系与赛事
 
@@ -109,4 +116,4 @@ let shortest = @why.smallest_witness(explanation).unwrap()
 
 截至 2026-12-15，有限公开检索未发现相同核心，不是全网零重叠保证。比赛适用信息见 `docs/CONTEST.md`。
 
-仓库已公开推送并通过 CI，0.3.0 发布于 Mooncakes（`moon add niuniu513-ask/moon-howwhy`）。申报书按赛事要求单独提交，不随仓库发布。变更历史见 `CHANGELOG.md`，参与开发见 `CONTRIBUTING.md`。
+可在 [GitHub Actions](https://github.com/niuniu513-ask/moon-howwhy/actions) 查看运行结果，在 [Mooncakes](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy) 查看发布版本。变更历史见 `CHANGELOG.md`，参与开发见 `CONTRIBUTING.md`。

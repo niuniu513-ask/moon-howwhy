@@ -20,6 +20,8 @@ pub fn impacts(Polynomial) -> Result[Array[Impact], String]
 
 pub fn influence(Polynomial, String) -> Result[Int32, String]
 
+pub fn minimal_deletions(Polynomial, Int32) -> Result[Array[Array[String]], String]
+
 pub fn multiply(Polynomial, Polynomial) -> Result[Polynomial, String]
 
 pub fn natural_join(Relation, Relation) -> Result[Relation, String]

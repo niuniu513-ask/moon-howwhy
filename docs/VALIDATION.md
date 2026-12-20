@@ -1,10 +1,20 @@
-# 验证记录 — 0.3.0（2026-12-15）
+# 验证记录
+
+## 0.4.0（2026-12-20）
+
+- `scripts/verify.ps1` 验证格式、接口生成和全目标类型检查。JS、WasmGC 与 Wasm 各通过 115 项测试、构建及演示。
+- `scripts/oracle.py` 用独立子集枚举核对 240 个删除结果，包括不同删除上限、零常量、重复来源和重叠路径。原有 240 组多项式与可能世界、10 组独立闭式概率、80 项生成关系回归继续覆盖。
+- 新增回归覆盖 4096 个结果的边界、超出结果和工作上限、无解与空解、JSON 参数校验及旧请求兼容。概率用例验证 `1e-25` 与 `2e-25` 的独立事件并集仍约为 `3e-25`。
+- 权限示例列出撤销两条替代路径的四组最小计划，并重算第一组的实际效果。文件示例的 `a*b+a*c` 返回 `[a]` 和 `[b,c]` 两组删除方案。
+- 完整本地输出见 `verification.log`，线上检查见 [GitHub Actions](https://github.com/niuniu513-ask/moon-howwhy/actions)，注册表版本见 [Mooncakes](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)。Native 本机运行未测。
+
+## 0.3.0（2026-12-15）历史记录
 
 项目：`D:/moonbit/moon-howwhy`；仓库 <https://github.com/niuniu513-ask/moon-howwhy>。工具链：moon 0.1.20261117、moonc v0.10.21+06da1ed44、moonrun 0.1.20261117，Windows 11。
 
 ## 最终本地完整运行
 
-执行 `scripts/verify.ps1`（exit 0）；完整输出保存于 `docs/verification.log`。该脚本依次执行版本、格式检查、接口生成/检查、全目标类型检查、三目标构建/测试/演示、Python oracle、最终格式化与 JS 测试、JSON 适配器。为保证 `moon fmt --check` 可调用外部 diff，本次 PATH 含 Git 的 `cmd`、`usr/bin` 与 MoonBit 工具链 bin。
+执行 `scripts/verify.ps1`（exit 0）。0.3.0 的完整日志可从对应 Git 提交读取。该脚本依次执行版本、格式检查、接口生成/检查、全目标类型检查、三目标构建/测试/演示、Python oracle、最终格式化与 JS 测试、JSON 适配器。
 
 | 检查 | 实测证据 |
 |---|---|

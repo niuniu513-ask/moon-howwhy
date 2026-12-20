@@ -3,7 +3,7 @@ Run after moon build --target js. Only Python stdlib + Node are needed.
 """
 from collections import Counter
 from fractions import Fraction as F
-from itertools import product
+from itertools import combinations, product
 from pathlib import Path
 import json, os, random, subprocess
 
@@ -37,8 +37,18 @@ for _ in range(240):
             prob += mass
     supports = set(map(frozenset, poly))
     minimal = {s for s in supports if not any(t < s for t in supports)}
-    requests.append(dict(terms=terms, weights={k: float(v) for k, v in weights.items()}))
-    expected.append((poly, value, prob, minimal))
+    max_deletions = len(requests) % (len(names) + 1)
+    active_names = sorted(set().union(*supports))
+    # Enumerate every candidate and keep the sets with no sufficient proper subset.
+    sufficient = [set(tokens) for size in range(max_deletions + 1)
+                  for tokens in combinations(active_names, size)
+                  if all(set(tokens) & support for support in supports)]
+    deletion_plans = [sorted(candidate) for candidate in sufficient
+                      if not any(other < candidate for other in sufficient)]
+    deletion_plans.sort(key=lambda plan: (len(plan), plan))
+    requests.append(dict(terms=terms, weights={k: float(v) for k, v in weights.items()},
+                         max_deletions=max_deletions))
+    expected.append((poly, value, prob, minimal, deletion_plans))
 
 for start in range(0, len(requests), 8):
     raw = subprocess.check_output(['node', str(ROOT / '_build/js/debug/build/cmd/batch/batch.js'),
@@ -46,12 +56,13 @@ for start in range(0, len(requests), 8):
     response = json.loads(raw)
     assert response['ok'], response
     for index, result in enumerate(response['result'], start):
-        poly, value, prob, minimal = expected[index]
+        poly, value, prob, minimal, deletion_plans = expected[index]
         actual = {tuple(t['factors']): t['coefficient'] for t in result['polynomial']['terms']}
         assert actual == poly, (index, actual, poly)
         assert abs(result['evaluation'] - float(value)) < 1e-10, index
         assert abs(result['probability'] - float(prob)) < 1e-10, index
         assert set(map(frozenset, result['witnesses'])) == minimal, index
+        assert result['minimal_deletions'] == deletion_plans, index
 
 # Larger >16-token cases with an independent closed form: disjoint components
 # factor, so P(at least one) = 1 - product(1 - P(component)).
@@ -126,7 +137,8 @@ except (OSError, subprocess.CalledProcessError) as exc:
     print('warning: could not run moon fmt on generated tests:', exc)
 
 report = dict(seed=20261204, polynomial_world_cases=len(requests), assertions=len(requests)*4,
+              deletion_exhaustive_comparisons=len(requests),
               closed_form_cases=len(closed_requests), closed_form_assertions=2*len(closed_requests),
               generated_raw_relation_cases=80, status='passed; run moon test for generated cases')
-(ROOT / 'docs/oracle-results.json').write_text(json.dumps(report, indent=2)+'\n')
+(ROOT / 'docs/oracle-results.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8', newline='\n')
 print(json.dumps(report))

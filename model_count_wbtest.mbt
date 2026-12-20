@@ -179,3 +179,10 @@ test "probability enforces a deterministic work budget" {
   }
   assert_true(probability(p, weights) is Err("probability work limit 2000000"))
 }
+
+///|
+test "independent remote tail events keep their nonzero probability" {
+  let p = add(token("a").unwrap(), token("b").unwrap()).unwrap()
+  let actual = probability(p, { "a": 1.0e-25, "b": 2.0e-25 }).unwrap()
+  assert_true((actual / 3.0e-25 - 1.0).abs() < 1.0e-12)
+}
