@@ -27,7 +27,16 @@
 - 有界搜索：240 组小公式的独立 Python 穷举核对保留方案及排序；20 对独立选择触发 `deletion plan work limit 5000000`。手写测试另以独立子集枚举核对极小性、加权成本、必删/保护和预算，含 10^9 成本无溢出、零式、无解、预算 0 与错误约束。
 - 关系扩展：多值选择、列重命名冲突、异名/复合键多对多连接、输出重名歧义、输入/输出上限、共享来源的重复因子与整表注解；检查错误返回而不是部分结果。
 - 报告与协议：正常与空公式的逐字 Markdown 断言、引号/反斜线/换行/动态反引号围栏、非法输入不输出半份报告；14 项 JSON 集成测试检查新旧字段并存、精确错误文本、整批失败与边界类型。
-- 本机编译安装验证与线上 CI 运行状态在对应版本发布后另行回读；本文件区分本地证据与远程状态，不把计划中的工作写成已通过。
+### 发布、远程 CI 与独立安装回执
+
+- **发布**：`moon publish` 返回 `Server status 200 OK`，check / package zip / extract check 通过。随后回读 <https://mooncakes.io/api/v0/modules/niuniu513-ask/moon-howwhy>：`version=0.5.0`、`latest=0.5.0`、`build_status=success`、`yanked=false`，创建时间 `2026-12-21T14:52:47.382805+00:00`，校验和 `a86cc8492f36d37ae9f103c5669ccf803acc301679bc718a780dbf35766cf544`。此前注册表中已有旧版 `0.4.0`，所以本次新能力使用 `0.5.0`，不覆盖既有版本。
+- **GitHub**：`main` 已推送至 <https://github.com/niuniu513-ask/moon-howwhy>；发布提交 `8c9ca7daa8893d932f04a9b40cd992a370799d6f` 上有附注标签 `v0.5.0`，并已创建 <https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.5.0>。
+- **线上 CI**：<https://github.com/niuniu513-ask/moon-howwhy/actions/runs/50827053958> 在相同的 `8c9ca7d` 提交上 `completed / success`。同一组新功能的较早提交 `675634c` 对应 run [50826641010](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/50826641010)，同样成功；发布提交后的这次成功是最终远程回归回执。
+- **独立消费**：在仓库外的新模块 `D:/moonbit/_scratch/consumer-050/verify` 中声明 `niuniu513-ask/moon-howwhy@0.5.0`，执行 `moon add` 从注册表下载该版本。`moon test --deny-warn --target js -j 1` 实际输出 `Total tests: 4, passed: 4, failed: 0`。四项分别调用公开的 `conditional_probability` / `probability_impacts`、`best_deletion_plans` / `deletion_plan_markdown` / `audit_markdown`、`equi_join` / `select_in` / `rename_column` / `relation_annotation`，以及 `process_json` 的按需扩展；不是只在仓库内部跑自测。
+- **下载物完整性**：独立模块实际下载的 `0.5.0` 包有 51 个文件（50 个清单文件加清单自身）。用 `_scratch/check_consumer_hash_050.py` 按 LF 规范化对 50 个文件逐一比较 SHA-256：`manifest_version 0.5.0 manifest_files 50 downloaded 51 mismatches []`；下载的 `moon.mod` 的版本字段为 `0.5.0`。该清单对应发布提交时的源码，后续仅更新文档回执不等同于重发包。
+
+以上区分本地实现证据、注册表回读、GitHub Actions 与独立模块实装；官方终审结论仍由主办方给出。
+
 ## 0.3.0（2026-12-15）历史记录
 
 项目：`D:/moonbit/moon-howwhy`；仓库 <https://github.com/niuniu513-ask/moon-howwhy>。工具链：moon 0.1.20261117、moonc v0.10.21+06da1ed44、moonrun 0.1.20261117，Windows 11。

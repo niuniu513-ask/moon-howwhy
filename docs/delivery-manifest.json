@@ -28,8 +28,8 @@
   "files": [
     {
       "path": "CHANGELOG.md",
-      "bytes": 5137,
-      "sha256": "ac6a043c218401fc93807101f63e635e7761ef6527d2d82b87008c593eb899eb"
+      "bytes": 5769,
+      "sha256": "8110b58ee7cff0f36abc41a5b2547f376aec88df003815217e2f04a39657d69c"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -108,8 +108,8 @@
     },
     {
       "path": "docs/ACCEPTANCE.md",
-      "bytes": 6078,
-      "sha256": "cd89013e03fcaacfaa1e3e3682db6f7882f4fbe8b35234e8d3040361936eec03"
+      "bytes": 6796,
+      "sha256": "b91be163882ea6bd4ce4fa5966038cddf54ea45c71ea012dafa43a1ef5bfa264"
     },
     {
       "path": "docs/BENCHMARK.md",
@@ -133,8 +133,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 9147,
-      "sha256": "5485a48934ac26d1e52b411a9b652ff1ec292d3676607e0e34bdb60f9fcb2009"
+      "bytes": 11276,
+      "sha256": "2ec23aeae9893162e0c5d9b45991eb041cd4a4b6a8f5e7493c5d91ad94fea848"
     },
     {
       "path": "docs/oracle-results.json",

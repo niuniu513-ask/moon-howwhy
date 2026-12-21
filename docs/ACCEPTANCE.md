@@ -8,8 +8,10 @@
 - **正确性交叉检查**：Python oracle 240 组可能世界、240 组删除穷举、10 组闭式概率、80 项原始关系生成继续通过。加权规划器另有独立子集穷举与工作量上限测试；条件概率有全集枚举对账；协议/报告测试固定预期输出。
 - **可交付规模**：全部 MoonBit 源码 7667 原始行；即使剔除生成式 oracle 测试，仍有 5550 原始行、4672 非空非注释行，超过 4000；功能并非由填充注释或生成测试支撑。
 - **覆盖与入口**：JS 插桩分支点 1326/1366 = 97.1%；基础与扩展 JSON 示例都由真实 `cmd/batch` + Node 运行并逐字段回读。命令、实际输出与测法边界见 `docs/VALIDATION.md`。
+- **可发布、可独立安装**：Mooncakes `niuniu513-ask/moon-howwhy@0.5.0` 回读 `build_status=success`、`yanked=false`，包 SHA-256 `a86cc8492f36d37ae9f103c5669ccf803acc301679bc718a780dbf35766cf544`。仓库外新模块从注册表安装后 4 项公开 API 测试全部通过；实际下载的 50 个清单文件逐一哈希匹配、0 差异。
+- **远程回归与交付入口**：发布提交 `8c9ca7d` 的 GitHub Actions run [50827053958](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/50827053958) `completed / success`；附注标签与 [GitHub Release v0.5.0](https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.5.0) 已上线。0.5.0 的详细回执见 `docs/VALIDATION.md`。
 
-下表与下方关键验证是 0.3.0 当时发布后的历史快照，保留用于追溯，不当作 0.5.0 的远程回执。
+下表与下方关键验证是 0.3.0 当时发布后的历史快照，保留用于追溯，不重复充当 0.5.0 的远程回执。
 
 ## 0.3.0 自查记录（2026-12-15）
 

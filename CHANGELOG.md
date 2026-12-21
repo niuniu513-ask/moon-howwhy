@@ -23,6 +23,7 @@
 
 - `moon check --deny-warn --target all -j 1` 通过；JS、Wasm、WasmGC 三个目标各 164 个测试通过。
 - `scripts/oracle.py` 的 240 组多项式、240 组最小删除方案、10 组闭式概率及 80 组原始关系回归继续通过；重新运行 CLI 和演示程序，见 `docs/VALIDATION.md`。
+- 发布与消费：`moon publish` 返回 200，注册表回读 0.5.0 的 `build_status=success`、`yanked=false`，包校验和 `a86cc8492f36d37ae9f103c5669ccf803acc301679bc718a780dbf35766cf544`。发布提交 `8c9ca7d` 的 GitHub Actions run [50827053958](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/50827053958) 成功；[v0.5.0 Release](https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.5.0) 已发布。仓库外独立模块从 Mooncakes 安装 0.5.0 后 4 项公开 API 测试全通过，下载物 50 个清单文件逐一哈希匹配。清单、校验方式与远程回执见 `docs/VALIDATION.md`。
 
 ## 0.4.0 — 2026-12-20
 
