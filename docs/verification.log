@@ -1,14 +1,14 @@
 moon 0.1.20261117 (eb64713 2026-11-17) D:\moonbit\_tools\moon-audit-20261118\bin\moon.exe
 moonc v0.10.21+06da1ed44 (2026-11-16) D:\moonbit\_tools\moon-audit-20261118\bin\moonc.exe
 moonrun 0.1.20261117 (eb64713 2026-11-17) D:\moonbit\_tools\moon-audit-20261118\bin\moonrun.exe
-Finished. moon: ran 18 tasks, now up to date
-Finished. moon: no work to do
-Finished. moon: ran 26 tasks, now up to date
+Finished. moon: ran 27 tasks, now up to date
+Finished. moon: ran 3 tasks, now up to date
+Finished. moon: ran 7 tasks, now up to date
+Finished. moon: ran 5 tasks, now up to date
 Artifacts:
-Finished. moon: no work to do
   niuniu513-ask/moon-howwhy/cmd/batch  js  D:\moonbit\moon-howwhy\_build\js\debug\build\cmd\batch\batch.js
   niuniu513-ask/moon-howwhy/cmd/demo   js  D:\moonbit\moon-howwhy\_build\js\debug\build\cmd\demo\demo.js
-Total tests: 115, passed: 115, failed: 0.
+Total tests: 164, passed: 164, failed: 0.
 Order + inventory explanation: Ada has two independent derivations
 {"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}]}},{"cells":["Bo"],"annotation":{"terms":[{"coefficient":1,"factors":["o3","s2"]}]}}]}
 Minimal sufficient input sets:
@@ -33,11 +33,11 @@ ETL reconciliation: two independent ingestion sources
 {"columns":["invoice"],"rows":[{"cells":["I-17"],"annotation":{"terms":[{"coefficient":1,"factors":["fileA_row1"]},{"coefficient":1,"factors":["fileB_row9"]}]}}]}
 Sensitivity of output multiplicity to fileA_row1:
 {"terms":[{"coefficient":1,"factors":[]}]}
-Artifacts:
 Finished. moon: ran 5 tasks, now up to date
+Artifacts:
   niuniu513-ask/moon-howwhy/cmd/batch  wasm-gc  D:\moonbit\moon-howwhy\_build\wasm-gc\debug\build\cmd\batch\batch.wasm
   niuniu513-ask/moon-howwhy/cmd/demo   wasm-gc  D:\moonbit\moon-howwhy\_build\wasm-gc\debug\build\cmd\demo\demo.wasm
-Total tests: 115, passed: 115, failed: 0.
+Total tests: 164, passed: 164, failed: 0.
 Order + inventory explanation: Ada has two independent derivations
 {"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}]}},{"cells":["Bo"],"annotation":{"terms":[{"coefficient":1,"factors":["o3","s2"]}]}}]}
 Minimal sufficient input sets:
@@ -62,11 +62,11 @@ ETL reconciliation: two independent ingestion sources
 {"columns":["invoice"],"rows":[{"cells":["I-17"],"annotation":{"terms":[{"coefficient":1,"factors":["fileA_row1"]},{"coefficient":1,"factors":["fileB_row9"]}]}}]}
 Sensitivity of output multiplicity to fileA_row1:
 {"terms":[{"coefficient":1,"factors":[]}]}
+Finished. moon: ran 5 tasks, now up to date
 Artifacts:
   niuniu513-ask/moon-howwhy/cmd/batch  wasm  D:\moonbit\moon-howwhy\_build\wasm\debug\build\cmd\batch\batch.wasm
   niuniu513-ask/moon-howwhy/cmd/demo   wasm  D:\moonbit\moon-howwhy\_build\wasm\debug\build\cmd\demo\demo.wasm
-Finished. moon: ran 5 tasks, now up to date
-Total tests: 115, passed: 115, failed: 0.
+Total tests: 164, passed: 164, failed: 0.
 Order + inventory explanation: Ada has two independent derivations
 {"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}]}},{"cells":["Bo"],"annotation":{"terms":[{"coefficient":1,"factors":["o3","s2"]}]}}]}
 Minimal sufficient input sets:
@@ -91,10 +91,10 @@ ETL reconciliation: two independent ingestion sources
 {"columns":["invoice"],"rows":[{"cells":["I-17"],"annotation":{"terms":[{"coefficient":1,"factors":["fileA_row1"]},{"coefficient":1,"factors":["fileB_row9"]}]}}]}
 Sensitivity of output multiplicity to fileA_row1:
 {"terms":[{"coefficient":1,"factors":[]}]}
-Finished. moon: ran 18 tasks, now up to date
+Finished. moon: ran 27 tasks, now up to date
 {"seed": 20261204, "polynomial_world_cases": 240, "assertions": 960, "deletion_exhaustive_comparisons": 240, "closed_form_cases": 10, "closed_form_assertions": 20, "generated_raw_relation_cases": 80, "status": "passed; run moon test for generated cases"}
 Finished. moon: ran 1 task, now up to date
-Total tests: 115, passed: 115, failed: 0.
+Total tests: 164, passed: 164, failed: 0.
 {
   "ok": true,
   "result": [

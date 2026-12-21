@@ -1,13 +1,33 @@
 # 验证记录
 
-## 0.4.0（2026-12-20）
+## 0.4.0（2026-12-21）
 
-- `scripts/verify.ps1` 验证格式、接口生成和全目标类型检查。JS、WasmGC 与 Wasm 各通过 115 项测试、构建及演示。
-- `scripts/oracle.py` 用独立子集枚举核对 240 个删除结果，包括不同删除上限、零常量、重复来源和重叠路径。原有 240 组多项式与可能世界、10 组独立闭式概率、80 项生成关系回归继续覆盖。
-- 新增回归覆盖 4096 个结果的边界、超出结果和工作上限、无解与空解、JSON 参数校验及旧请求兼容。概率用例验证 `1e-25` 与 `2e-25` 的独立事件并集仍约为 `3e-25`。
-- 权限示例列出撤销两条替代路径的四组最小计划，并重算第一组的实际效果。文件示例的 `a*b+a*c` 返回 `[a]` 和 `[b,c]` 两组删除方案。
-- 完整本地输出见 `verification.log`，线上检查见 [GitHub Actions](https://github.com/niuniu513-ask/moon-howwhy/actions)，注册表版本见 [Mooncakes](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)。Native 本机运行未测。
+以下为 0.4.0 本地验证的实测结果。运行环境：Windows，moon 0.1.20261117、moonc v0.10.21+06da1ed44、moonrun 0.1.20261117；工作目录 `D:/moonbit/moon-howwhy`。完整机器可读环境头与逐步输出保存在 `docs/verification.log`。
 
+### 完整检查与三个运行目标
+
+- 执行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1 -MoonHome D:/moonbit/_tools/moon-audit-20261118`，退出码 0。脚本实际执行版本输出、`moon fmt --check`、`moon info`、`moon check --deny-warn --target all -j 1`、三个目标的构建/测试/演示、Python oracle、最终格式化和 JS 测试、Node CLI 基础示例。
+- JS、WasmGC、Wasm 各 `Total tests: 164, passed: 164, failed: 0`。三目标上来自 `cmd/demo` 的演示都正常完成，演示涵盖 Ada 的两条独立推导与最少来源集、删除后的 what-if、影响排名、概率与带约束撤销计划。
+- 本机没有 C 编译器，native 只做 `moon check --target all` 的类型/接口检查，没有声称 native 运行通过。JS/Wasm/WasmGC 的运行结果均实际取得。
+
+### 独立 oracle 与公开入口
+
+- `python scripts/oracle.py` 退出 0，回传 `{"seed": 20261204, "polynomial_world_cases": 240, "assertions": 960, "deletion_exhaustive_comparisons": 240, "closed_form_cases": 10, "closed_form_assertions": 20, "generated_raw_relation_cases": 80, "status": "passed; run moon test for generated cases"}`。其中 80 项生成式关系结果由随后的 164 项 MoonBit 测试实际执行，不能把 oracle 的摘要单独当作测试通过。
+- `moon build cmd/batch --target js -j 1` 后执行 `node scripts/cli.mjs examples.json`，得到 `ok:true`、`evaluation:0.5`、`probability:0.375`，保留 `minimal_deletions:[["a"],["b","c"]]` 等原有字段。
+- `node scripts/cli.mjs extended-examples.json` 得到 `ok:true`、4 条结果。首个基础请求概率 `0.26`，没有扩展字段；第二项在 `evidence:{a:true}` 下 `conditional_probability:0.52`，归因为 a `.52/.0/.52`、b `.5/.1/.4`、c `.5/.2/.3`（依次 present/absent/delta），权重成本给出 `{removed:[a],cost:3}` 与 `{removed:[b,c],cost:4}`；第三项的必删/保护约束下只有 `{removed:[a,c],cost:3}`；末项为空式，返回零概率与空归因，显式假开关不启用归因。完整 JSON 响应由 `cmd/batch` 实际输出。
+
+### 覆盖与源码规模
+
+- `moon test --enable-coverage --target js -j 1`：164 passed。随后 `moon coverage analyze -p niuniu513-ask/moon-howwhy -- -f summary`：report 196/199、json_io 202/208、deletion 68/70、relation 157/158、provenance 185/187、model_count 213/227、sensitivity 51/55、relation_ext 93/95、deletion_plan 161/167，合计 **1326/1366 = 97.1%**。未覆盖点包含防御性重验、极端预算分支等；该比例是 JS 插桩分支点统计，不代表所有输入穷尽证明。
+- 2026-12-21 对工作区实际文件按换行计：MoonBit `.mbt` 23 个文件共 **7667 行**；加上 CLI、oracle 与验证脚本共 **7857 行**。为排除靠生成测试凑数，剔除 `oracle_generated_wbtest.mbt` 后，其余 MoonBit 文件仍有 **5550 行**；其中再去掉空行与 `//` 起首的注释行，仍有 **4672 行**。全部手写与脚本（剔除生成文件）为 5740 原始行、4854 非空非注释行。行数只说明交付规模，功能正确性以真实测试、独立 oracle 和公开示例为依据。
+
+### 0.4.0 测试重点
+
+- 条件概率：以独立枚举的 `evaluate(restricted)` 世界概率对照真实归一化条件；覆盖证据为真/假、固定 token 无需权重、未知证据、非法未使用权重、空公式和 128 token 上限。概率归因验证结果排序、单变量只翻转一次、先验 0/1 的边界与非法权重。
+- 有界搜索：240 组小公式的独立 Python 穷举核对保留方案及排序；20 对独立选择触发 `deletion plan work limit 5000000`。手写测试另以独立子集枚举核对极小性、加权成本、必删/保护和预算，含 10^9 成本无溢出、零式、无解、预算 0 与错误约束。
+- 关系扩展：多值选择、列重命名冲突、异名/复合键多对多连接、输出重名歧义、输入/输出上限、共享来源的重复因子与整表注解；检查错误返回而不是部分结果。
+- 报告与协议：正常与空公式的逐字 Markdown 断言、引号/反斜线/换行/动态反引号围栏、非法输入不输出半份报告；14 项 JSON 集成测试检查新旧字段并存、精确错误文本、整批失败与边界类型。
+- 本机编译安装验证与线上 CI 运行状态在对应版本发布后另行回读；本文件区分本地证据与远程状态，不把计划中的工作写成已通过。
 ## 0.3.0（2026-12-15）历史记录
 
 项目：`D:/moonbit/moon-howwhy`；仓库 <https://github.com/niuniu513-ask/moon-howwhy>。工具链：moon 0.1.20261117、moonc v0.10.21+06da1ed44、moonrun 0.1.20261117，Windows 11。
