@@ -1,8 +1,8 @@
 # 验证记录
 
-## 0.4.0（2026-12-21）
+## 0.5.0（2026-12-21）
 
-以下为 0.4.0 本地验证的实测结果。运行环境：Windows，moon 0.1.20261117、moonc v0.10.21+06da1ed44、moonrun 0.1.20261117；工作目录 `D:/moonbit/moon-howwhy`。完整机器可读环境头与逐步输出保存在 `docs/verification.log`。
+以下为 0.5.0 本地验证的实测结果。运行环境：Windows，moon 0.1.20261117、moonc v0.10.21+06da1ed44、moonrun 0.1.20261117；工作目录 `D:/moonbit/moon-howwhy`。完整机器可读环境头与逐步输出保存在 `docs/verification.log`。
 
 ### 完整检查与三个运行目标
 
@@ -21,7 +21,7 @@
 - `moon test --enable-coverage --target js -j 1`：164 passed。随后 `moon coverage analyze -p niuniu513-ask/moon-howwhy -- -f summary`：report 196/199、json_io 202/208、deletion 68/70、relation 157/158、provenance 185/187、model_count 213/227、sensitivity 51/55、relation_ext 93/95、deletion_plan 161/167，合计 **1326/1366 = 97.1%**。未覆盖点包含防御性重验、极端预算分支等；该比例是 JS 插桩分支点统计，不代表所有输入穷尽证明。
 - 2026-12-21 对工作区实际文件按换行计：MoonBit `.mbt` 23 个文件共 **7667 行**；加上 CLI、oracle 与验证脚本共 **7857 行**。为排除靠生成测试凑数，剔除 `oracle_generated_wbtest.mbt` 后，其余 MoonBit 文件仍有 **5550 行**；其中再去掉空行与 `//` 起首的注释行，仍有 **4672 行**。全部手写与脚本（剔除生成文件）为 5740 原始行、4854 非空非注释行。行数只说明交付规模，功能正确性以真实测试、独立 oracle 和公开示例为依据。
 
-### 0.4.0 测试重点
+### 0.5.0 测试重点
 
 - 条件概率：以独立枚举的 `evaluate(restricted)` 世界概率对照真实归一化条件；覆盖证据为真/假、固定 token 无需权重、未知证据、非法未使用权重、空公式和 128 token 上限。概率归因验证结果排序、单变量只翻转一次、先验 0/1 的边界与非法权重。
 - 有界搜索：240 组小公式的独立 Python 穷举核对保留方案及排序；20 对独立选择触发 `deletion plan work limit 5000000`。手写测试另以独立子集枚举核对极小性、加权成本、必删/保护和预算，含 10^9 成本无溢出、零式、无解、预算 0 与错误约束。

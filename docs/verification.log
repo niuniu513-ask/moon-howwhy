@@ -2,8 +2,8 @@ moon 0.1.20261117 (eb64713 2026-11-17) D:\moonbit\_tools\moon-audit-20261118\bin
 moonc v0.10.21+06da1ed44 (2026-11-16) D:\moonbit\_tools\moon-audit-20261118\bin\moonc.exe
 moonrun 0.1.20261117 (eb64713 2026-11-17) D:\moonbit\_tools\moon-audit-20261118\bin\moonrun.exe
 Finished. moon: ran 27 tasks, now up to date
-Finished. moon: ran 3 tasks, now up to date
-Finished. moon: ran 7 tasks, now up to date
+Finished. moon: no work to do
+Finished. moon: ran 10 tasks, now up to date
 Finished. moon: ran 5 tasks, now up to date
 Artifacts:
   niuniu513-ask/moon-howwhy/cmd/batch  js  D:\moonbit\moon-howwhy\_build\js\debug\build\cmd\batch\batch.js

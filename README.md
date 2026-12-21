@@ -5,7 +5,7 @@
 [![CI](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml/badge.svg)](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml)
 [![mooncakes.io](https://img.shields.io/badge/mooncakes.io-niuniu513--ask%2Fmoon--howwhy-blue)](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)
 
-包名 `niuniu513-ask/moon-howwhy`，版本 0.4.0，MIT，无第三方运行依赖。用 `moon add niuniu513-ask/moon-howwhy` 安装，已有依赖可加 `--upgrade`。[GitHub 仓库](https://github.com/niuniu513-ask/moon-howwhy)
+包名 `niuniu513-ask/moon-howwhy`，版本 0.5.0，MIT，无第三方运行依赖。用 `moon add niuniu513-ask/moon-howwhy` 安装，已有依赖可加 `--upgrade`。[GitHub 仓库](https://github.com/niuniu513-ask/moon-howwhy)
 
 ## 真实工作流
 
