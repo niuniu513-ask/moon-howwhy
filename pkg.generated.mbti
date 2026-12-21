@@ -8,13 +8,25 @@ import {
 // Values
 pub fn add(Polynomial, Polynomial) -> Result[Polynomial, String]
 
+pub fn audit_markdown(Polynomial, Map[String, Double]) -> Result[String, String]
+
+pub fn best_deletion_plans(Polynomial, Map[String, Int32], Array[String], Array[String], Int32, Int32) -> Result[Array[DeletionPlan], String]
+
+pub fn conditional_probability(Polynomial, Map[String, Double], Map[String, Bool]) -> Result[Double, String]
+
 pub fn constant(Int32) -> Result[Polynomial, String]
 
 pub fn delete_tokens(Relation, Array[String]) -> Result[Relation, String]
 
+pub fn deletion_plan_markdown(Polynomial, Map[String, Int32], Array[String], Array[String], Int32, Int32) -> Result[String, String]
+
 pub fn derivative(Polynomial, String) -> Result[Polynomial, String]
 
+pub fn equi_join(Relation, Relation, Array[String], Array[String]) -> Result[Relation, String]
+
 pub fn evaluate(Polynomial, Map[String, Double]) -> Result[Double, String]
+
+pub fn explain_markdown(Polynomial) -> Result[String, String]
 
 pub fn impacts(Polynomial) -> Result[Array[Impact], String]
 
@@ -30,17 +42,25 @@ pub fn polynomial(Array[Term]) -> Result[Polynomial, String]
 
 pub fn probability(Polynomial, Map[String, Double]) -> Result[Double, String]
 
+pub fn probability_impacts(Polynomial, Map[String, Double]) -> Result[Array[ProbabilityImpact], String]
+
 pub fn process_json(String) -> String
 
 pub fn project(Relation, Array[String]) -> Result[Relation, String]
 
 pub fn relation(Array[String], Array[Row]) -> Result[Relation, String]
 
+pub fn relation_annotation(Relation) -> Result[Polynomial, String]
+
 pub fn relation_impacts(Relation) -> Result[Array[Impact], String]
 
 pub fn rename(Relation, Array[String]) -> Result[Relation, String]
 
+pub fn rename_column(Relation, String, String) -> Result[Relation, String]
+
 pub fn select_equal(Relation, String, String) -> Result[Relation, String]
+
+pub fn select_in(Relation, String, Array[String]) -> Result[Relation, String]
 
 pub fn smallest_witness(Polynomial) -> Result[Array[String], String]
 
@@ -60,6 +80,12 @@ pub fn witnesses(Polynomial) -> Result[Array[Array[String]], String]
 
 // Types and methods
 #derive(Eq, @json.ToJson)
+pub(all) struct DeletionPlan {
+  removed : Array[String]
+  cost : Int32
+}
+
+#derive(Eq, @json.ToJson)
 pub(all) struct Impact {
   token : String
   count : Int32
@@ -68,6 +94,14 @@ pub(all) struct Impact {
 #derive(Eq, @json.ToJson)
 pub(all) struct Polynomial {
   terms : Array[Term]
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct ProbabilityImpact {
+  token : String
+  present : Double
+  absent : Double
+  delta : Double
 }
 
 #derive(Eq, @json.ToJson)

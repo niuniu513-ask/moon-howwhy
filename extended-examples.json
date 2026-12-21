@@ -1,0 +1,29 @@
+[
+  {
+    "terms": [{"coefficient":1,"factors":["a","b"]},{"coefficient":1,"factors":["a","c"]}],
+    "weights": {"a":0.5,"b":0.4,"c":0.2}
+  },
+  {
+    "terms": [{"coefficient":1,"factors":["a","b"]},{"coefficient":1,"factors":["a","c"]}],
+    "weights": {"a":0.5,"b":0.4,"c":0.2},
+    "evidence": {"a":true},
+    "include_probability_impacts": true,
+    "max_plan_cost": 4,
+    "removal_costs": {"a":3,"b":2,"c":2}
+  },
+  {
+    "terms": [{"coefficient":1,"factors":["a","b"]},{"coefficient":1,"factors":["a","c"]},{"coefficient":1,"factors":["b","c"]}],
+    "weights": {"a":0.5,"b":0.4,"c":0.2},
+    "max_plan_cost": 3,
+    "removal_costs": {"a":2},
+    "protected_tokens": ["b"],
+    "required_tokens": ["a"],
+    "plan_limit": 2
+  },
+  {
+    "terms": [],
+    "weights": {},
+    "evidence": {},
+    "include_probability_impacts": false
+  }
+]
