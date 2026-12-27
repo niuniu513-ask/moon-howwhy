@@ -1,6 +1,30 @@
 # 验证记录
 
-## 0.5.0（2026-12-21）
+## 0.5.1（2026-12-27）验收工具链更新
+
+本节记录按 2026-12-27 当期验收通知（`moonc ≥ 1.0.0-rc3`）重新验证的实测结果；0.5.0 的完整验证与发布回执作为历史保留在后文。
+
+### 官方工具链安装与完整性
+
+- 官方下载页 <https://www.moonbitlang.cn/download/> 列出的 Windows x64 归档为 `https://cli.moonbitlang.cn/binaries/latest/moonbit-windows-x86_64.zip`。下载到本地为 95,578,401 字节，实测 SHA-256 为 `185e2d51d0e8f64fbd08b78927f5f3ef10c88b7207adcb3771ecd3222edae1b2`，与官方 `https://cli.moonbitlang.cn/binaries/latest/moonbit-windows-x86_64.zip.sha256` 的内容完全一致。
+- 审阅官方 `https://cli.moonbitlang.cn/install/powershell.ps1` 后，用官方脚本把工具链装入独立目录 `D:/moonbit/_tools/moon-acceptance-20261227`；安装成功并完成 `moon bundle`（781 tasks）。旧工具链 `D:/moonbit/_tools/moon-audit-20261118` 保留，可用回滚。
+- 新工具链 `moon version --all` 实测：`moon 0.1.20261218 (6ec65ea 2026-12-18)`、`moonc v1.0.0-rc3+59b6157b9 (2026-12-22)`、`moonrun 0.1.20261218 (6ec65ea 2026-12-18)`，编译器版本满足 `moonc ≥ 1.0.0-rc3`。
+
+### 完整本地检查、三个运行目标与示例
+
+- 以 `-MoonHome D:/moonbit/_tools/moon-acceptance-20261227` 执行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1`，退出码 **0**；完整环境头和逐步输出重写入 166 行的 `docs/verification.log`。脚本包含版本、格式检查、`moon info`、`moon check --deny-warn --target all -j 1`、三目标构建/测试/演示、Python oracle、最终格式化与 JS 测试、基础 JSON CLI，均通过。
+- JS、Wasm、WasmGC 各 `Total tests: 164, passed: 164, failed: 0.`；`cmd/demo` 在三个目标上均运行成功，演示两条独立推导、删除后的 what-if、影响排名、概率与受约束删除计划。`cmd/batch` 的基础与扩展 JSON 实跑通过。
+- Native 边界不变：`moon check --deny-warn --target all -j 1` 通过；`moon test --deny-warn --target native -j 1` 因环境缺少编译器退出 1，报 `Error: failed to build runtime object ... C:\msys64\ucrt64\bin\cc.exe`。因此 native 只有类型检查证据，运行证据为 JS、Wasm、WasmGC 三目标。
+- `python scripts/oracle.py` 退出 0：`seed=20261204`、240 组多项式/可能世界与 960 条断言、240 组删除穷举、10 组闭式与 20 条断言、生成 80 项关系回归，`status: passed; run moon test for generated cases`；上述 80 项由同次 164 项 MoonBit 测试实际执行。
+- `node scripts/cli.mjs extended-examples.json` 退出 0、`ok:true`、4 条结果：第二项 `conditional_probability=0.52`，归因 a `.52/0/.52`、b `.5/.1/.4`、c `.5/.2/.3`，成本方案 `{removed:[a],cost:3}` 与 `{removed:[b,c],cost:4}`；第三项受约束规划唯一返回 `{removed:[a,c],cost:3}`；末项为空式零概率且显式假开关不启用归因。
+
+### 覆盖率、源码规模与本版差异
+
+- 在 rc3 下重跑 `moon test --enable-coverage --deny-warn --target js -j 1`：164 passed；`moon coverage analyze -p niuniu513-ask/moon-howwhy -- -f summary` 回传 report 196/199、json_io 202/208、deletion 68/70、relation 157/158、provenance 185/187、model_count 213/227、sensitivity 51/55、relation_ext 93/95、deletion_plan 161/167，合计 **1326/1366 = 97.1%**。
+- 源码规模仍为全部 `.mbt` 7667 原始行；剔除生成式 `oracle_generated_wbtest.mbt` 后 5550 原始行、4672 行非空非注释手写代码；全部手写与脚本剔除生成文件为 5740 原始行、4854 行非空非注释。本补丁不新增业务源码或测试，靠已有真实实现与测试达到规模。
+- `moon info` 在 rc3 下只把根包与 `cmd/demo`、`cmd/batch` 三个 `pkg.generated.mbti` 的首行生成器注释更新为 `// Generated file, DON'T EDIT IT`；公开 API 文本没有改动。0.5.1 是工具链兼容与文档修订，不改变运行时行为。
+
+## 0.5.0（2026-12-21）历史记录
 
 以下为 0.5.0 本地验证的实测结果。运行环境：Windows，moon 0.1.20261117、moonc v0.10.21+06da1ed44、moonrun 0.1.20261117；工作目录 `D:/moonbit/moon-howwhy`。完整机器可读环境头与逐步输出保存在 `docs/verification.log`。
 

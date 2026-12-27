@@ -1,11 +1,11 @@
 {
   "project": "moon-howwhy",
-  "date": "2026-12-21",
-  "version": "0.5.0",
+  "date": "2026-12-27",
+  "version": "0.5.1",
   "repository": "https://github.com/niuniu513-ask/moon-howwhy",
   "package": "niuniu513-ask/moon-howwhy",
   "mooncakes": "https://mooncakes.io/docs/niuniu513-ask/moon-howwhy",
-  "toolchain": "moon 0.1.20261117 / moonc 0.10.21+06da1ed44",
+  "toolchain": "moon 0.1.20261218 / moonc 1.0.0-rc3+59b6157b9 / moonrun 0.1.20261218",
   "tests": {
     "js": 164,
     "wasm": 164,
@@ -28,13 +28,13 @@
   "files": [
     {
       "path": "CHANGELOG.md",
-      "bytes": 5769,
-      "sha256": "8110b58ee7cff0f36abc41a5b2547f376aec88df003815217e2f04a39657d69c"
+      "bytes": 7033,
+      "sha256": "8b3c6c3d02416e7b1f4bf365fb55b754163194208cf6119cda951acfb3d3a78f"
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 2608,
-      "sha256": "1bae349598a0474b0bd1d976f0d2ee3b5d1ca694126227f79f53aeb4e1baee59"
+      "bytes": 2758,
+      "sha256": "32dc4a2216c59900a2c6ee15235eebd3b31ca00696e6d4fd8c14fdbc646f9105"
     },
     {
       "path": "LICENSE",
@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 17033,
-      "sha256": "dfde0ca353cff6dae4592f7e2a2a48e2ce20411688c10d86a0ee5165db11d806"
+      "bytes": 17178,
+      "sha256": "93519efd86111bd03f0dff29c542ab104d96dd3a98fd8615d4b4ce419f46c902"
     },
     {
       "path": "SOURCES.md",
@@ -68,8 +68,8 @@
     },
     {
       "path": "cmd/batch/pkg.generated.mbti",
-      "bytes": 164,
-      "sha256": "956955547c37e1a6dd9020f1ba9c2dbfc3aa9f243b1fa438d73c350c2afdd09e"
+      "bytes": 151,
+      "sha256": "dc60f315d3890fade8b7be3d553108b7c5ec61921f9fc0f4b634daa9c4ba5b90"
     },
     {
       "path": "cmd/demo/main.mbt",
@@ -83,8 +83,8 @@
     },
     {
       "path": "cmd/demo/pkg.generated.mbti",
-      "bytes": 163,
-      "sha256": "08500c2bdfa5a50fe6571bdfd70c9c71f706c93f74536b68812e6a234b73d48b"
+      "bytes": 150,
+      "sha256": "49074817be79962ad5a45ef04676c9123501f74f2054f267d38a07dc5a25305a"
     },
     {
       "path": "deletion.mbt",
@@ -108,8 +108,8 @@
     },
     {
       "path": "docs/ACCEPTANCE.md",
-      "bytes": 6796,
-      "sha256": "b91be163882ea6bd4ce4fa5966038cddf54ea45c71ea012dafa43a1ef5bfa264"
+      "bytes": 11654,
+      "sha256": "6fbf0678cefd5e43bf718cfde7a0888023be294c1fe56b962e5f074e0a4db55c"
     },
     {
       "path": "docs/BENCHMARK.md",
@@ -118,13 +118,13 @@
     },
     {
       "path": "docs/CONTEST.md",
-      "bytes": 4692,
-      "sha256": "abea72039aa4821cfe1687e991611292213b821f84a01302aa955205945020c2"
+      "bytes": 5809,
+      "sha256": "7630540e85b7546ee3e5f6ea962c3e171759fa745a35b4642d1e3fec0ebbef4b"
     },
     {
       "path": "docs/DESIGN.md",
-      "bytes": 15901,
-      "sha256": "a359f79fe512e325d0061c3f4c8e5a0b6f84f57a1d45ebf59b4d8e197b666f3e"
+      "bytes": 16002,
+      "sha256": "cac7f934c7109c39638c1eb0ef500f2830002fc11738208d91cede4af3217b6f"
     },
     {
       "path": "docs/NOVELTY.md",
@@ -133,8 +133,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 11276,
-      "sha256": "2ec23aeae9893162e0c5d9b45991eb041cd4a4b6a8f5e7493c5d91ad94fea848"
+      "bytes": 15262,
+      "sha256": "b594a2799b099b3f0107ae61b37076ba996a635b31102cd3087c485cabc11959"
     },
     {
       "path": "docs/oracle-results.json",
@@ -148,8 +148,8 @@
     },
     {
       "path": "docs/verification.log",
-      "bytes": 8075,
-      "sha256": "02482430802e4cb7b46df018dbf7a966d0a91c52553295bc0b6109f32797d8c1"
+      "bytes": 8090,
+      "sha256": "77aa30f9ad93f058799890c8ce92a5149a6df64d23127a434d67c37f78aa6edc"
     },
     {
       "path": "edge_wbtest.mbt",
@@ -194,7 +194,7 @@
     {
       "path": "moon.mod",
       "bytes": 331,
-      "sha256": "eec910f45d470fa2dda9fad4ee8db2d5626775cb2609a223b39463b94a40664d"
+      "sha256": "92d18d71a55fa5d79bfc1e140bafa19018f9c5f8d51bce3d7a6217a3e39090ba"
     },
     {
       "path": "moon.pkg",
@@ -208,8 +208,8 @@
     },
     {
       "path": "pkg.generated.mbti",
-      "bytes": 3555,
-      "sha256": "02c718ea4ee1138980c076c96b216e3459ebcbda4587bcc08a627eabf52ea32a"
+      "bytes": 3542,
+      "sha256": "aaf6ecb0ce5967351ad37a535dac43af525e919ee56015b2fbe98b2471d58809"
     },
     {
       "path": "provenance.mbt",

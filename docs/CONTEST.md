@@ -28,10 +28,17 @@
 - 表单标题为12月，但隐私说明残留「11月黑客松」；已保存原文，不擅自修正。
 - 章程写新项目验收后自动参与季度，表单仍给参与/不参与季度选项；正式申报时按官方说明确认。
 
-## 当前状态（2026-12-15）
+## 2026-12-27 验收通知复核
+
+- 用户于 2026-12-27 转达当期验收指南：已通过初审的选手验收前无需再提交表格，继续开发并将内容上传 GitHub；验收依据 **2026-12-31 23:59 的仓库快照**，验收在 **2027 年 1 月第一周**进行。
+- 当期九项要求：MoonBit 主要实现且 `moonc ≥ 1.0.0-rc3`；公开 GitHub 与清晰提交；源码完成核心功能；README 可复现；CI 覆盖检查/构建/测试；至少一个可运行示例；完整核心测试；发布 Mooncakes；OSI 许可证与来源合规。该编译器门槛取代此前本地沿用旧的 0.10.14 口径。
+- 参照项目 <https://github.com/Milky2018/abc2midi> 被官方说明为约 70 分水平，仅作完成度与代码质量参照，不构成通过保证或官方评分。
+- 已将官方工具链装入独立目录并实测 `moonc v1.0.0-rc3+59b6157b9`；0.5.1 重新验证、发布状态和逐项证据见 `docs/VALIDATION.md` 与 `docs/ACCEPTANCE.md`。本次不需要重新填报名表，`申报书.md` 不再改动。
+
+## 当前状态（2026-12-27）
 
 - 仓库：<https://github.com/niuniu513-ask/moon-howwhy>，PUBLIC，默认分支 main，MIT，历史提交持续保留。
-- 0.5.0 的本地验证和新增能力见 `docs/VALIDATION.md`。线上记录分别见 [GitHub Actions](https://github.com/niuniu513-ask/moon-howwhy/actions) 与 [Mooncakes](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)。
+- 0.5.0 的功能与独立消费证据保留在 `docs/VALIDATION.md`；0.5.1 为验收工具链兼容补丁。线上记录分别见 [GitHub Actions](https://github.com/niuniu513-ask/moon-howwhy/actions) 与 [Mooncakes](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)。
 - 报名：12 月报名表已成功提交（记录已含 GitHub ID、项目与仓库链接）；申报书 `申报书.md` 依参赛者要求不再修改，不随仓库发布。
 - 九项验收标准逐条自检见 `docs/ACCEPTANCE.md`；官方审核结论尚未出具，不能将自检等同于官方通过。
-- 截止、补正与验收日期、单人项目额度仍以官方报名表/交流群/章程最新通知为准；本次交付不猜填未知日期。
+- 本次验收快照为 2026-12-31 23:59，后续补正、验收安排与季度参与/奖金发放以官方最新通知为准；本次交付不猜填其他未知日期。

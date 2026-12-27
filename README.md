@@ -5,7 +5,7 @@
 [![CI](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml/badge.svg)](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml)
 [![mooncakes.io](https://img.shields.io/badge/mooncakes.io-niuniu513--ask%2Fmoon--howwhy-blue)](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)
 
-包名 `niuniu513-ask/moon-howwhy`，版本 0.5.0，MIT，无第三方运行依赖。用 `moon add niuniu513-ask/moon-howwhy` 安装，已有依赖可加 `--upgrade`。[GitHub 仓库](https://github.com/niuniu513-ask/moon-howwhy)
+包名 `niuniu513-ask/moon-howwhy`，版本 0.5.1，MIT，无第三方运行依赖。用 `moon add niuniu513-ask/moon-howwhy` 安装，已有依赖可加 `--upgrade`。[GitHub 仓库](https://github.com/niuniu513-ask/moon-howwhy)
 
 ## 真实工作流
 
@@ -17,7 +17,7 @@
 
 ## 使用
 
-需要 MoonBit 工具链，当前验证版本为 `moonc v0.10.21`（2026-11-16）。JS 示例需要 Node.js；独立对照脚本需要 Python 3.10+ 标准库。
+需要 MoonBit 工具链，当前验证版本为 `moon 0.1.20261218`、`moonc v1.0.0-rc3+59b6157b9`、`moonrun 0.1.20261218`（2026-12-27 验收指南要求 `moonc ≥ 1.0.0-rc3`）。JS 示例需要 Node.js；独立对照脚本需要 Python 3.10+ 标准库。
 
 在本项目目录运行：
 
@@ -36,7 +36,7 @@ python scripts/oracle.py
 当前工作区若没有 `moon` 命令，可先设置：
 
 ```powershell
-$env:MOON_HOME = 'D:/moonbit/_tools/moon-audit-20261118'
+$env:MOON_HOME = 'D:/moonbit/_tools/moon-acceptance-20261227'
 $env:PATH = "$env:MOON_HOME/bin;$env:PATH"
 ```
 
@@ -179,7 +179,7 @@ let plan_report = @why.deletion_plan_markdown(
 
 批次权重须在 [0,1]，一般非负权重使用库 `evaluate`。单个解析输入上限为 1,000,000 UTF-16 code units 和 1000 项请求，`cmd/batch` 拒绝重复 JSON 键。任一项失败则整个批次返回错误。CLI 的单项大小还受操作系统参数限制。
 
-`scripts/oracle.py` 独立核对 240 组多项式和可能世界结果、240 组最小删除方案及 10 组大负载闭式概率，并从原始行对生成 80 个关系回归测试。项目现有 164 个测试，覆盖新增条件概率、概率归因、关系扩展、加权删除规划、Markdown 报告和 JSON 协议；三个可执行目标 JS、WasmGC、Wasm 各运行 164 个测试并通过。当前 JS 插桩覆盖率 1326/1366 = 97.1%。运行记录见 `docs/VALIDATION.md`，设计取舍见 `docs/DESIGN.md`，验收证据见 `docs/ACCEPTANCE.md`。
+`scripts/oracle.py` 独立核对 240 组多项式和可能世界结果、240 组最小删除方案及 10 组大负载闭式概率，并从原始行对生成 80 个关系回归测试。项目现有 164 个测试，覆盖条件概率、概率归因、关系扩展、加权删除规划、Markdown 报告和 JSON 协议；2026-12-27 在 `moonc v1.0.0-rc3+59b6157b9` 下重跑，三个可执行目标 JS、WasmGC、Wasm 各 164 个测试通过，JS 插桩覆盖率仍为 1326/1366 = 97.1%。运行记录见 `docs/VALIDATION.md`，设计取舍见 `docs/DESIGN.md`，验收证据见 `docs/ACCEPTANCE.md`。
 
 ## 生态关系与赛事
 

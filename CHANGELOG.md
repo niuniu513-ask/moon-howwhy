@@ -2,6 +2,16 @@
 
 本项目遵循语义化版本：主版本改动公开 API 的破坏性语义，次版本增加向后兼容能力，修订版本只修缺陷与文档。
 
+## 0.5.1 — 2026-12-27
+
+### 验收工具链兼容
+
+- 按 2026-12-27 当期验收通知，最低编译器要求为 `moonc ≥ 1.0.0-rc3`。从官方下载页列出的 Windows x64 归档 `moonbit-windows-x86_64.zip` 安装独立工具链；归档 95,578,401 字节，SHA-256 `185e2d51d0e8f64fbd08b78927f5f3ef10c88b7207adcb3771ecd3222edae1b2`，与官方 `.sha256` 文件一致。
+- `moon version --all` 实际输出 `moon 0.1.20261218 (6ec65ea 2026-12-18)`、`moonc v1.0.0-rc3+59b6157b9 (2026-12-22)`、`moonrun 0.1.20261218 (6ec65ea 2026-12-18)`。
+- 用新编译器执行 `moon info` 只更新根包与两个命令包 `.mbti` 的首行生成标记（由 `Generated using moon info` 改为 `Generated file`）；全部公开类型、函数签名与行为不变。
+- 在独立工具链下重新执行 `scripts/verify.ps1`，退出码 0。JS、Wasm、WasmGC 各 164 项测试通过；三目标演示、Python oracle、基础 JSON 示例均通过；扩展 JSON 示例仍输出四类预期结果。覆盖率保持 1326/1366 = 97.1%。完整日志与证据见 `docs/VALIDATION.md` 和 `docs/verification.log`。
+- 本补丁无算法、API 或测试改动；版本号更新与生成接口标记同步，便于验收方明确对应 `moonc ≥ 1.0.0-rc3` 的发布物。
+
 ## 0.5.0 — 2026-12-21
 
 ### 新增

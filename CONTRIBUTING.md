@@ -2,7 +2,7 @@
 
 ## 环境
 
-- MoonBit 工具链：本仓库在 `moon 0.1.20261117`、`moonc v0.10.21+06da1ed44` 上验证；`moon.mod` 要求的最低 `moonc` 版本为 0.10.14。
+- MoonBit 工具链：2026-12-27 按当期验收指南在 `moon 0.1.20261218`、`moonc v1.0.0-rc3+59b6157b9`、`moonrun 0.1.20261218` 上重新验证；编译器最低版本为 `1.0.0-rc3`。较早的 0.5.0 记录使用 `moonc v0.10.21+06da1ed44`，保留在 `docs/VALIDATION.md` 作为历史证据。
 - Node.js：仅 `scripts/cli.mjs` 与 JS 目标运行需要。
 - Python 3.10+：仅 `scripts/oracle.py` 独立核对需要，只用标准库。
 - 本机没有 C 编译器，native 目标只做类型检查；提交前至少跑通 js/wasm/wasm-gc 三个目标的测试。
