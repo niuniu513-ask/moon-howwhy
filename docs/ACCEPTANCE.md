@@ -1,5 +1,7 @@
 # 终审验收自查
 
+> 后文 0.5.0 与 0.3.0 段落中的 Native 环境限制为历史记录；2026-12-27 晚修复 MSVC x64 环境后的当前实测见上方 0.5.1 节。
+
 ## 0.5.1 验收工具链更新（2026-12-27）
 
 参赛者已确认项目通过初审。按 2026-12-27 转达的当期验收通知，通过初审者验收前无需再提交表格，只需持续开发并把内容上传 GitHub；验收取 **2026-12-31 23:59 的仓库快照**，并在 **2027 年 1 月第一周**进行。本项目已有 164 项测试与自洽 API，本补丁的增量是满足新编译器最低版本 `moonc ≥ 1.0.0-rc3` 的兼容验证，不改变运行时行为；`申报书.md` 不修改、不放进公开仓库或发布包。
@@ -7,12 +9,12 @@
 ### 当前本地与工程证据
 
 - **实际工具链**：官方 Windows x64 归档独立安装，归档 SHA-256 与官方提供值一致；`moon version --all` 显示 `moon 0.1.20261218`、`moonc v1.0.0-rc3+59b6157b9`（2026-12-22）、`moonrun 0.1.20261218`。编译器达到本期门槛，旧工具链保留作回滚。
-- **可运行性**：以新工具链执行完整 `scripts/verify.ps1` 退出 0；JS、WasmGC、Wasm 各 **164 passed, 0 failed**，三目标演示与基础 CLI 均运行；扩展 CLI 返回 4 条预期结果。完整重写日志为 `docs/verification.log`。
+- **可运行性**：修复本机 MSVC x64 Build Tools 后，以新工具链执行完整 `scripts/verify.ps1` 退出 0；**Native、JS、WasmGC、Wasm 四目标各 164 passed, 0 failed**，四目标演示、基础 CLI 与扩展 CLI 均实际运行通过。Native 在 Windows 上由 MSVC `cl.exe` 19.44.35229 编译为 `.exe` 并执行；脚本自动通过 `vswhere` 加载 `vcvars64.bat`。完整重写日志为 437 行的 `docs/verification.log`。
 - **正确性交叉检查**：Python oracle 独立子集穷举/闭式/枚举继续通过：240 组可能世界（960 条断言）、240 组删除穷举、10 组闭式（20 条断言）、生成 80 组原始关系回归并由同轮 164 项 MoonBit 测试执行。加权规划器、条件概率、关系扩展、报告转义与协议边界测试仍全部通过。
-- **可交付规模**：全部 MoonBit 源码 7667 原始行；剔除生成式 oracle 测试仍 5550 原始行、4672 行非空非注释手写代码；含脚本的去生成手写规模为 5740 / 4854。超过 4000 的规模由真实实现与测试支撑，本补丁没有添加空行、注释或生成测试充数。
+- **可交付规模**：全部 MoonBit 源码 7667 原始行；剔除生成式 oracle 测试仍 5550 原始行、4672 行非空非注释手写代码。`scripts/verify.ps1` 完善为四目标与扩展 CLI 验证后共 57 行；含脚本的去生成手写规模为 5771 原始行 / 4885 行非空非注释。业务源码与测试行数未变，规模由真实实现与测试支撑。
 - **覆盖与入口**：在 rc3 下重测 JS 插桩分支点为 **1326/1366 = 97.1%**；基础 `examples.json` 与扩展 `extended-examples.json` 通过真实 `cmd/batch` + Node 运行并逐字段回读。具体命令、数值、输出与边界见 `docs/VALIDATION.md`。
 - **代码差异**：`moon info` 在 rc3 下只更新三份生成接口文件的首行注释；无运行时源码、公开签名、行为或测试改动。
-- **发布与独立安装**：0.5.1 发布成功，注册表回读 `build_status=success`、`yanked=false`、`latest_version=0.5.1`，包 checksum `92cdcad3916832926594094f5e779d6aeeacb0304f66b13fbe6f992f002a31e3`；仓库外新模块从 Mooncakes 下载后 4 项公开 API 测试全过，发布提交的 50 个清单文件逐一哈希匹配、0 差异。`de57871` 的 push CI run [52109865446](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52109865446) 与附注标签 `v0.5.1` 的 run [52110184727](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52110184727) 均为 `completed / success`，[GitHub Release v0.5.1](https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.5.1) 已公开。完整回执与清单范围见 `docs/VALIDATION.md`。
+- **发布与独立安装**：0.5.1 发布成功，注册表回读 `build_status=success`、`yanked=false`、`latest_version=0.5.1`，包 checksum `92cdcad3916832926594094f5e779d6aeeacb0304f66b13fbe6f992f002a31e3`；仓库外新模块从 Mooncakes 下载后 4 项公开 API 测试全过，发布提交的 50 个清单文件逐一哈希匹配、0 差异。`de57871` 的 push CI run [52109865446](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52109865446) 与附注标签 `v0.5.1` 的 run [52110184727](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52110184727) 均为 `completed / success`，[GitHub Release v0.5.1](https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.5.1) 已公开。上述发布回执指向 `de57871` 打包内容；本机 Native 验证补记、脚本和文档更新发生在发布后，不改变已发布包与 checksum。完整回执与清单范围见 `docs/VALIDATION.md`。
 
 ### 对照 2026-12-27 当期九项指南
 
@@ -20,17 +22,17 @@
 |---|---|---|---|
 | 1 | MoonBit 主实现，`moonc ≥ 1.0.0-rc3` | 通过 | 核心库与两命令均 MoonBit；官方 rc3 工具链安装校验、版本实测与 `moon check --deny-warn --target all` 通过 |
 | 2 | GitHub 仓库公开、提交记录清晰 | 通过 | [公开仓库](https://github.com/niuniu513-ask/moon-howwhy) `main` 保留分主题历史；本轮兼容补丁单独提交并推送 |
-| 3 | 源码结构清晰、核心功能可完成 | 通过 | 多项式半环、编译式 WMC、正关系代数、约束删除规划、报告与 JSON 适配分层；三目标各 164 测试与演示实跑 |
-| 4 | README 目标、安装、使用、示例可复现 | 通过 | README 写明 rc3 前提、安装、API、CLI/扩展示例与边界；`scripts/verify.ps1` 一条命令可复现，日志入库 |
-| 5 | 持续集成覆盖检查、构建、测试 | 通过 | `.github/workflows/check.yml` 含 `moon check --deny-warn --target all`、三目标 `moon build` / `moon test` / `moon run`、Python oracle 与 CLI 适配器；远程运行状态见 `docs/VALIDATION.md` 回执 |
-| 6 | 至少一个可运行示例或最小样例 | 通过 | 三目标 `moon run cmd/demo`；基础与扩展 JSON 批处理示例均由真实 Node CLI 执行 |
-| 7 | 完整测试覆盖核心功能路径 | 通过 | 三目标各 164 项，包含条件归因、加权规划极小性、关系连接/改名/筛选、报告注入防护、JSON 错误边界；JS 插桩覆盖率 97.1% |
+| 3 | 源码结构清晰、核心功能可完成 | 通过 | 多项式半环、编译式 WMC、正关系代数、约束删除规划、报告与 JSON 适配分层；Native、JS、WasmGC、Wasm 四目标各 164 测试与演示实跑 |
+| 4 | README 目标、安装、使用、示例可复现 | 通过 | README 写明 rc3 前提、Windows Native 的 MSVC x64 前提、安装、API、CLI/扩展示例与边界；`scripts/verify.ps1` 在本机自动加载 MSVC 环境后一条命令复现，日志入库 |
+| 5 | 持续集成覆盖检查、构建、测试 | 通过 | `.github/workflows/check.yml` 含 `moon check --deny-warn --target all`、Linux 三目标 JS/WasmGC/Wasm 的 `moon build` / `moon test` / `moon run`、Python oracle 与 CLI 适配器；本机 Windows 另由 `scripts/verify.ps1` 实测四目标。远程运行状态见 `docs/VALIDATION.md` 回执 |
+| 6 | 至少一个可运行示例或最小样例 | 通过 | Native、JS、WasmGC、Wasm 四目标 `moon run cmd/demo`；基础与扩展 JSON 批处理示例均由真实 Node CLI 执行 |
+| 7 | 完整测试覆盖核心功能路径 | 通过 | 四目标各 164 项，包含条件归因、加权规划极小性、关系连接/改名/筛选、报告注入防护、JSON 错误边界；JS 插桩覆盖率 97.1% |
 | 8 | 发布到 mooncakes.io | 通过 | `niuniu513-ask/moon-howwhy@0.5.1` 已发布，回读 `build_status=success`、`latest_version=0.5.1`；独立 consumer 安装测试 4/4，50 个清单文件哈希匹配；0.5.0 与 0.5.1 均未撤回，回执见 `docs/VALIDATION.md` |
 | 9 | OSI 许可证、来源合规 | 通过 | MIT `LICENSE`；`SOURCES.md`、`THIRD_PARTY_NOTICES.md`、`docs/NOVELTY.md` 记录参考与差异，只依赖 MoonBit 标准库；包与公开仓库不含申报书或报名个人信息 |
 
 ### 诚实边界
 
-- 本机没有可用的 native C 编译器，`moon test --target native` 在构建 runtime object 时退出 1（`C:\msys64\ucrt64\bin\cc.exe`）；`moon check --target all` 通过，运行证据来自 JS、Wasm、WasmGC。Linux CI 独立执行三目标。
+- Native 运行证据来自本机 Windows + MSVC x64 Build Tools 17.14.37806.7（修复缺失载荷后）；`scripts/verify.ps1` 自动加载环境，Native 测试 164/164、`.exe` 演示和 batch 构建均通过。GitHub Actions 的 Linux workflow 仍只执行 JS、Wasm、WasmGC 三目标、oracle 与 CLI，不把本机 Native 通过表述为云端 Native 回执。
 - 官方参照项目 [abc2midi](https://github.com/Milky2018/abc2midi) 约 70 分只表示完成度与代码质量的参照，不是官方评分、通过承诺或与其他选手的比较结论。
 - 最终是否为有效提交、是否通过终审、奖励与名次由主办方依据快照认定；以上是项目自查与远程事实回执，不冒充官方审核结果。
 

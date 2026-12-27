@@ -17,7 +17,7 @@
 
 ## 使用
 
-需要 MoonBit 工具链，当前验证版本为 `moon 0.1.20261218`、`moonc v1.0.0-rc3+59b6157b9`、`moonrun 0.1.20261218`（2026-12-27 验收指南要求 `moonc ≥ 1.0.0-rc3`）。JS 示例需要 Node.js；独立对照脚本需要 Python 3.10+ 标准库。
+需要 MoonBit 工具链，当前验证版本为 `moon 0.1.20261218`、`moonc v1.0.0-rc3+59b6157b9`、`moonrun 0.1.20261218`（2026-12-27 验收指南要求 `moonc ≥ 1.0.0-rc3`）。JS 示例需要 Node.js；独立对照脚本需要 Python 3.10+ 标准库。Windows 的 Native 目标另需 MSVC x64 Build Tools（Visual C++ 生成工具与 Windows SDK）；`scripts/verify.ps1` 会用 `vswhere` 自动加载 `vcvars64.bat`，也可用 `-VcVars` 或 `MOON_VCVARS` 指定。
 
 在本项目目录运行：
 
@@ -40,7 +40,7 @@ $env:MOON_HOME = 'D:/moonbit/_tools/moon-acceptance-20261227'
 $env:PATH = "$env:MOON_HOME/bin;$env:PATH"
 ```
 
-其他环境使用实际安装路径。JS、Wasm、WasmGC 均已构建和测试；未验证 Native 执行。`scripts/verify.ps1` 可复现开发检查。
+其他环境使用实际安装路径。Native、JS、WasmGC、Wasm 四个目标均已构建、测试并运行演示；Windows Native 使用 MSVC x64，也可在已加载 `vcvars64.bat` 的 Developer Command Prompt 中直接运行 `moon build/test/run --target native`。`scripts/verify.ps1` 可复现版本检查、格式化、类型检查、四目标构建/测试/演示、独立 oracle 和基础/扩展 JSON 示例。
 
 ## API 示例
 
@@ -179,7 +179,7 @@ let plan_report = @why.deletion_plan_markdown(
 
 批次权重须在 [0,1]，一般非负权重使用库 `evaluate`。单个解析输入上限为 1,000,000 UTF-16 code units 和 1000 项请求，`cmd/batch` 拒绝重复 JSON 键。任一项失败则整个批次返回错误。CLI 的单项大小还受操作系统参数限制。
 
-`scripts/oracle.py` 独立核对 240 组多项式和可能世界结果、240 组最小删除方案及 10 组大负载闭式概率，并从原始行对生成 80 个关系回归测试。项目现有 164 个测试，覆盖条件概率、概率归因、关系扩展、加权删除规划、Markdown 报告和 JSON 协议；2026-12-27 在 `moonc v1.0.0-rc3+59b6157b9` 下重跑，三个可执行目标 JS、WasmGC、Wasm 各 164 个测试通过，JS 插桩覆盖率仍为 1326/1366 = 97.1%。运行记录见 `docs/VALIDATION.md`，设计取舍见 `docs/DESIGN.md`，验收证据见 `docs/ACCEPTANCE.md`。
+`scripts/oracle.py` 独立核对 240 组多项式和可能世界结果、240 组最小删除方案及 10 组大负载闭式概率，并从原始行对生成 80 个关系回归测试。项目现有 164 个测试，覆盖条件概率、概率归因、关系扩展、加权删除规划、Markdown 报告和 JSON 协议；2026-12-27 在 `moonc v1.0.0-rc3+59b6157b9` 下重跑，四个可执行目标 Native、JS、WasmGC、Wasm 各 164 个测试通过，JS 插桩覆盖率仍为 1326/1366 = 97.1%。Native 在 Windows 上由 MSVC Build Tools 17.14.37806.7 的 `cl.exe` 19.44.35229 构建并实际运行。运行记录见 `docs/VALIDATION.md`，设计取舍见 `docs/DESIGN.md`，验收证据见 `docs/ACCEPTANCE.md`。
 
 ## 生态关系与赛事
 

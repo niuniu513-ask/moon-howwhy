@@ -7,6 +7,7 @@
   "mooncakes": "https://mooncakes.io/docs/niuniu513-ask/moon-howwhy",
   "toolchain": "moon 0.1.20261218 / moonc 1.0.0-rc3+59b6157b9 / moonrun 0.1.20261218",
   "tests": {
+    "native": 164,
     "js": 164,
     "wasm": 164,
     "wasm_gc": 164,
@@ -22,19 +23,21 @@
   "source_lines": {
     "moonbit_raw": 7667,
     "moonbit_excluding_generated_raw": 5550,
-    "moonbit_excluding_generated_code": 4672
+    "moonbit_excluding_generated_code": 4672,
+    "moonbit_plus_scripts_excluding_generated_raw": 5771,
+    "moonbit_plus_scripts_excluding_generated_code": 4885
   },
   "note": "Hashes describe source files in the working tree with normalized line endings. The manifest itself and dotfiles are excluded.",
   "files": [
     {
       "path": "CHANGELOG.md",
-      "bytes": 7033,
-      "sha256": "8b3c6c3d02416e7b1f4bf365fb55b754163194208cf6119cda951acfb3d3a78f"
+      "bytes": 7853,
+      "sha256": "cada84f9fd56ba73b267a0eb15e8ebf765b25b8e925e7538e1e95dce5728b3cf"
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 2758,
-      "sha256": "32dc4a2216c59900a2c6ee15235eebd3b31ca00696e6d4fd8c14fdbc646f9105"
+      "bytes": 3239,
+      "sha256": "2f4633ca4b94d1d4f18aab873961f640a670cdecbec01af1ff65a491bd5cbed3"
     },
     {
       "path": "LICENSE",
@@ -43,8 +46,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 17178,
-      "sha256": "93519efd86111bd03f0dff29c542ab104d96dd3a98fd8615d4b4ce419f46c902"
+      "bytes": 17773,
+      "sha256": "f469f8d5ddb893dc605d59bda71535a713add8f4ef3781801642d59515c99e16"
     },
     {
       "path": "SOURCES.md",
@@ -108,8 +111,8 @@
     },
     {
       "path": "docs/ACCEPTANCE.md",
-      "bytes": 12501,
-      "sha256": "ee3c653e5f24d233c6523961ada2155f66851f46048f43240888a530cba5ce2a"
+      "bytes": 13392,
+      "sha256": "6dde42bcb3780771f1b265a11651142b6dca8406c9656ee349c33ac38a716e8b"
     },
     {
       "path": "docs/BENCHMARK.md",
@@ -118,8 +121,8 @@
     },
     {
       "path": "docs/CONTEST.md",
-      "bytes": 6007,
-      "sha256": "7d44dd59924d97d5c2ce545bacbc40d378325b9bc17034e588673da288274561"
+      "bytes": 6191,
+      "sha256": "5dd7de616c43030eb82af5e83b2605bb6eb3bdbe18f763a418865c7064e4973d"
     },
     {
       "path": "docs/DESIGN.md",
@@ -133,8 +136,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 17866,
-      "sha256": "bc0b2b1a8c78a310c81385c782af3226ec0e455c48cdd64db843e94880658e4c"
+      "bytes": 19338,
+      "sha256": "72d1853115f76bab13c824923c41a1760f39d46a415d51e88fa24547578f1daf"
     },
     {
       "path": "docs/oracle-results.json",
@@ -148,8 +151,8 @@
     },
     {
       "path": "docs/verification.log",
-      "bytes": 8090,
-      "sha256": "77aa30f9ad93f058799890c8ce92a5149a6df64d23127a434d67c37f78aa6edc"
+      "bytes": 14725,
+      "sha256": "1ef82b7d78dacc83179e2e7501b6306d2050f0899ccbb9c30073fb87669574ad"
     },
     {
       "path": "edge_wbtest.mbt",
@@ -263,8 +266,8 @@
     },
     {
       "path": "scripts/verify.ps1",
-      "bytes": 1095,
-      "sha256": "abd9ee3421226cbd3e8a23be97a588f1917957208f111c609251ae6dd6511d3b"
+      "bytes": 2827,
+      "sha256": "277aa2403a7c188d567b83ea143c99b0091551390e71e13805cd43e19c7f987b"
     },
     {
       "path": "sensitivity.mbt",

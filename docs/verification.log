@@ -1,9 +1,42 @@
+Loading MSVC x64 environment: D:\VS\BuildTools\VC\Auxiliary\Build\vcvars64.bat
 moon 0.1.20261218 (6ec65ea 2026-12-18) D:\moonbit\_tools\moon-acceptance-20261227\bin\moon.exe
 moonc v1.0.0-rc3+59b6157b9 (2026-12-22) D:\moonbit\_tools\moon-acceptance-20261227\bin\moonc.exe
 moonrun 0.1.20261218 (6ec65ea 2026-12-18) D:\moonbit\_tools\moon-acceptance-20261227\bin\moonrun.exe
-Finished. moon: no work to do
+Finished. moon: ran 27 tasks, now up to date
 Finished. moon: ran 3 tasks, now up to date
-Finished. moon: ran 3 tasks, now up to date
+Finished. moon: ran 7 tasks, now up to date
+  正在创建库 D:\moonbit\moon-howwhy\_build\native\debug\build\cmd\batch\batch.lib 和对象 D:\moonbit\moon-howwhy\_build\native\debug\build\cmd\batch\batch.exp
+  正在创建库 D:\moonbit\moon-howwhy\_build\native\debug\build\cmd\demo\demo.lib 和对象 D:\moonbit\moon-howwhy\_build\native\debug\build\cmd\demo\demo.exp
+Finished. moon: ran 7 tasks, now up to date
+Artifacts:
+  niuniu513-ask/moon-howwhy/cmd/batch  native  D:\moonbit\moon-howwhy\_build\native\debug\build\cmd\batch\batch.exe
+  niuniu513-ask/moon-howwhy/cmd/demo   native  D:\moonbit\moon-howwhy\_build\native\debug\build\cmd\demo\demo.exe
+  正在创建库 D:\moonbit\moon-howwhy\_build\native\debug\test\moon-howwhy.whitebox_test.lib 和对象 D:\moonbit\moon-howwhy\_build\native\debug\test\moon-howwhy.whitebox_test.exp
+Total tests: 164, passed: 164, failed: 0.
+Order + inventory explanation: Ada has two independent derivations
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}]}},{"cells":["Bo"],"annotation":{"terms":[{"coefficient":1,"factors":["o3","s2"]}]}}]}
+Minimal sufficient input sets:
+[["o1","s1"],["o2","s2"]]
+Probability with overlapping/shared records is evaluated by possible worlds:
+0.8076
+Which input record should an analyst check first?
+[{"token":"s2","count":2},{"token":"o1","count":1},{"token":"o2","count":1},{"token":"o3","count":1},{"token":"s1","count":1}]
+Shortest sufficient source set for Ada:
+["o1","s1"]
+What if s2 is removed?
+{"columns":["customer"],"rows":[{"cells":["Ada"],"annotation":{"terms":[{"coefficient":1,"factors":["o1","s1"]}]}}]}
+Entitlement audit: membership AND grant; either path suffices
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g1","m1"]},{"coefficient":1,"factors":["g2","m2"]}]}}]}
+Minimal deletion plans that revoke Ada's deploy access:
+[["g1","g2"],["g1","m2"],["g2","m1"],["m1","m2"]]
+Apply the first plan to verify that all paths are blocked:
+{"columns":["user","permission"],"rows":[]}
+Removing one grant retains access through another membership:
+{"columns":["user","permission"],"rows":[{"cells":["Ada","deploy"],"annotation":{"terms":[{"coefficient":1,"factors":["g2","m2"]}]}}]}
+ETL reconciliation: two independent ingestion sources
+{"columns":["invoice"],"rows":[{"cells":["I-17"],"annotation":{"terms":[{"coefficient":1,"factors":["fileA_row1"]},{"coefficient":1,"factors":["fileB_row9"]}]}}]}
+Sensitivity of output multiplicity to fileA_row1:
+{"terms":[{"coefficient":1,"factors":[]}]}
 Finished. moon: ran 5 tasks, now up to date
 Artifacts:
   niuniu513-ask/moon-howwhy/cmd/batch  js  D:\moonbit\moon-howwhy\_build\js\debug\build\cmd\batch\batch.js
@@ -161,6 +194,244 @@ Total tests: 164, passed: 164, failed: 0.
           "c"
         ]
       ]
+    }
+  ]
+}
+{
+  "ok": true,
+  "result": [
+    {
+      "polynomial": {
+        "terms": [
+          {
+            "coefficient": 1,
+            "factors": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "coefficient": 1,
+            "factors": [
+              "a",
+              "c"
+            ]
+          }
+        ]
+      },
+      "evaluation": 0.30000000000000004,
+      "probability": 0.26,
+      "witnesses": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "smallest_witness": [
+        "a",
+        "b"
+      ],
+      "tokens": [
+        "a",
+        "b",
+        "c"
+      ],
+      "impacts": [
+        {
+          "token": "a",
+          "count": 2
+        },
+        {
+          "token": "b",
+          "count": 1
+        },
+        {
+          "token": "c",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "polynomial": {
+        "terms": [
+          {
+            "coefficient": 1,
+            "factors": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "coefficient": 1,
+            "factors": [
+              "a",
+              "c"
+            ]
+          }
+        ]
+      },
+      "evaluation": 0.30000000000000004,
+      "probability": 0.26,
+      "witnesses": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "smallest_witness": [
+        "a",
+        "b"
+      ],
+      "tokens": [
+        "a",
+        "b",
+        "c"
+      ],
+      "impacts": [
+        {
+          "token": "a",
+          "count": 2
+        },
+        {
+          "token": "b",
+          "count": 1
+        },
+        {
+          "token": "c",
+          "count": 1
+        }
+      ],
+      "conditional_probability": 0.52,
+      "probability_impacts": [
+        {
+          "token": "a",
+          "present": 0.52,
+          "absent": 0,
+          "delta": 0.52
+        },
+        {
+          "token": "b",
+          "present": 0.5,
+          "absent": 0.1,
+          "delta": 0.4
+        },
+        {
+          "token": "c",
+          "present": 0.5,
+          "absent": 0.2,
+          "delta": 0.3
+        }
+      ],
+      "deletion_plans": [
+        {
+          "removed": [
+            "a"
+          ],
+          "cost": 3
+        },
+        {
+          "removed": [
+            "b",
+            "c"
+          ],
+          "cost": 4
+        }
+      ]
+    },
+    {
+      "polynomial": {
+        "terms": [
+          {
+            "coefficient": 1,
+            "factors": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "coefficient": 1,
+            "factors": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "coefficient": 1,
+            "factors": [
+              "b",
+              "c"
+            ]
+          }
+        ]
+      },
+      "evaluation": 0.38000000000000006,
+      "probability": 0.30000000000000004,
+      "witnesses": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "smallest_witness": [
+        "a",
+        "b"
+      ],
+      "tokens": [
+        "a",
+        "b",
+        "c"
+      ],
+      "impacts": [
+        {
+          "token": "a",
+          "count": 2
+        },
+        {
+          "token": "b",
+          "count": 2
+        },
+        {
+          "token": "c",
+          "count": 2
+        }
+      ],
+      "deletion_plans": [
+        {
+          "removed": [
+            "a",
+            "c"
+          ],
+          "cost": 3
+        }
+      ]
+    },
+    {
+      "polynomial": {
+        "terms": []
+      },
+      "evaluation": 0,
+      "probability": 0,
+      "witnesses": [],
+      "smallest_witness": [],
+      "tokens": [],
+      "impacts": [],
+      "conditional_probability": 0
     }
   ]
 }

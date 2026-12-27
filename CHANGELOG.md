@@ -9,8 +9,14 @@
 - 按 2026-12-27 当期验收通知，最低编译器要求为 `moonc ≥ 1.0.0-rc3`。从官方下载页列出的 Windows x64 归档 `moonbit-windows-x86_64.zip` 安装独立工具链；归档 95,578,401 字节，SHA-256 `185e2d51d0e8f64fbd08b78927f5f3ef10c88b7207adcb3771ecd3222edae1b2`，与官方 `.sha256` 文件一致。
 - `moon version --all` 实际输出 `moon 0.1.20261218 (6ec65ea 2026-12-18)`、`moonc v1.0.0-rc3+59b6157b9 (2026-12-22)`、`moonrun 0.1.20261218 (6ec65ea 2026-12-18)`。
 - 用新编译器执行 `moon info` 只更新根包与两个命令包 `.mbti` 的首行生成标记（由 `Generated using moon info` 改为 `Generated file`）；全部公开类型、函数签名与行为不变。
-- 在独立工具链下重新执行 `scripts/verify.ps1`，退出码 0。JS、Wasm、WasmGC 各 164 项测试通过；三目标演示、Python oracle、基础 JSON 示例均通过；扩展 JSON 示例仍输出四类预期结果。覆盖率保持 1326/1366 = 97.1%。完整日志与证据见 `docs/VALIDATION.md` 和 `docs/verification.log`。
+- 首次发布前（当时的脚本只含三目标），在独立工具链下重新执行 `scripts/verify.ps1`，退出码 0。JS、Wasm、WasmGC 各 164 项测试通过；三目标演示、Python oracle、基础 JSON 示例均通过；扩展 JSON 示例仍输出四类预期结果。覆盖率保持 1326/1366 = 97.1%。发布后补齐 Native 与扩展 CLI 的最终证据见下方补记、`docs/VALIDATION.md` 和 `docs/verification.log`。
 - 本补丁无算法、API 或测试改动；版本号更新与生成接口标记同步，便于验收方明确对应 `moonc ≥ 1.0.0-rc3` 的发布物。
+
+### 发布后验证补记（2026-12-27）
+
+- 更正此前“没有 C 编译器”的环境误判：修复本机 Visual Studio Build Tools 缺失的 MSVC x64 C++ 载荷后，`cl.exe` 19.44.35229 可正常编译 rc3 的 Native 产物。
+- `scripts/verify.ps1` 现自动由 `vswhere` 定位并加载 `vcvars64.bat`（可用 `-VcVars` / `MOON_VCVARS` 覆盖），依次验证 Native、JS、WasmGC、Wasm 的构建、164 项测试和演示，并同时运行基础与扩展 JSON CLI。Native 已实际运行通过，不再只是类型检查。
+- 上述是发布后对验证脚本与证据文档的补强，不改变 0.5.1 已发布包或其 checksum；本机实测记录见 `docs/VALIDATION.md` 与 `docs/verification.log`。
 
 ## 0.5.0 — 2026-12-21
 

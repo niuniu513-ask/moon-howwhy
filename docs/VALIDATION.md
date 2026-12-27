@@ -1,5 +1,7 @@
 # 验证记录
 
+> 后文 0.5.0 及更早段落中关于“本机没有 C 编译器 / Native 未运行”的表述是当时的历史记录。该环境误判已于 2026-12-27 晚更正，当前 Native 实测以本页 0.5.1 节为准。
+
 ## 0.5.1（2026-12-27）验收工具链更新
 
 本节记录按 2026-12-27 当期验收通知（`moonc ≥ 1.0.0-rc3`）重新验证的实测结果；0.5.0 的完整验证与发布回执作为历史保留在后文。
@@ -10,18 +12,18 @@
 - 审阅官方 `https://cli.moonbitlang.cn/install/powershell.ps1` 后，用官方脚本把工具链装入独立目录 `D:/moonbit/_tools/moon-acceptance-20261227`；安装成功并完成 `moon bundle`（781 tasks）。旧工具链 `D:/moonbit/_tools/moon-audit-20261118` 保留，可用回滚。
 - 新工具链 `moon version --all` 实测：`moon 0.1.20261218 (6ec65ea 2026-12-18)`、`moonc v1.0.0-rc3+59b6157b9 (2026-12-22)`、`moonrun 0.1.20261218 (6ec65ea 2026-12-18)`，编译器版本满足 `moonc ≥ 1.0.0-rc3`。
 
-### 完整本地检查、三个运行目标与示例
+### 完整本地检查、四个运行目标与示例
 
-- 以 `-MoonHome D:/moonbit/_tools/moon-acceptance-20261227` 执行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1`，退出码 **0**；完整环境头和逐步输出重写入 166 行的 `docs/verification.log`。脚本包含版本、格式检查、`moon info`、`moon check --deny-warn --target all -j 1`、三目标构建/测试/演示、Python oracle、最终格式化与 JS 测试、基础 JSON CLI，均通过。
-- JS、Wasm、WasmGC 各 `Total tests: 164, passed: 164, failed: 0.`；`cmd/demo` 在三个目标上均运行成功，演示两条独立推导、删除后的 what-if、影响排名、概率与受约束删除计划。`cmd/batch` 的基础与扩展 JSON 实跑通过。
-- Native 边界不变：`moon check --deny-warn --target all -j 1` 通过；`moon test --deny-warn --target native -j 1` 因环境缺少编译器退出 1，报 `Error: failed to build runtime object ... C:\msys64\ucrt64\bin\cc.exe`。因此 native 只有类型检查证据，运行证据为 JS、Wasm、WasmGC 三目标。
+- 修复本机 MSVC 环境后，以 `-MoonHome D:/moonbit/_tools/moon-acceptance-20261227` 执行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1`，退出码 **0**（2026-12-27 22:29 Asia/Shanghai）。脚本通过 `vswhere` 定位已安装的 Visual Studio Build Tools 并调用 `vcvars64.bat`，随后执行版本输出、`moon fmt --check`、`moon info`、`moon check --deny-warn --target all -j 1`、四目标构建/测试/演示、Python oracle、最终格式化与 JS 回归，以及基础与扩展 JSON CLI；完整环境头与逐步输出重写入 437 行的 `docs/verification.log`。
+- **Native、JS、WasmGC、Wasm 四目标各 `Total tests: 164, passed: 164, failed: 0.`**。Native 实际生成并运行 `cmd/demo`、`cmd/batch` 的 `.exe`；四目标 `cmd/demo` 均运行至结束，输出同一组 Ada 推导、what-if、影响排名、概率与受约束删除计划。四目标也各有 `cmd/batch` 构建产物；基础与扩展 JSON 随后由 Node CLI 经真实 JS 产物执行，均 `ok:true`。
+- **更正此前判断并完成环境修复**：本机原本就有 GCC，但 rc3 的 Windows Native runtime 要求 MSVC；先前尝试只指向 MSYS2 GCC 且只跑了类型检查，文档却误写成“没有 C 编译器”，也未取得 Native 运行证据。经检查，Visual Studio Build Tools 实例已注册但 C++ 工具载荷不完整；以管理员权限执行 `setup.exe repair --installPath D:\VS\BuildTools --quiet --norestart` 返回 0。`vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -format json` 现回读实例 `66888cde`、版本 `17.14.37806.7`、`isComplete=true`、`isLaunchable=true`、`isRebootRequired=false`；`cl.exe` 自报 `19.44.35229`（x64）。这属于验收环境修复；项目的运行时代码、公开 API、测试和 0.5.1 已发布包均未改动。
 - `python scripts/oracle.py` 退出 0：`seed=20261204`、240 组多项式/可能世界与 960 条断言、240 组删除穷举、10 组闭式与 20 条断言、生成 80 项关系回归，`status: passed; run moon test for generated cases`；上述 80 项由同次 164 项 MoonBit 测试实际执行。
-- `node scripts/cli.mjs extended-examples.json` 退出 0、`ok:true`、4 条结果：第二项 `conditional_probability=0.52`，归因 a `.52/0/.52`、b `.5/.1/.4`、c `.5/.2/.3`，成本方案 `{removed:[a],cost:3}` 与 `{removed:[b,c],cost:4}`；第三项受约束规划唯一返回 `{removed:[a,c],cost:3}`；末项为空式零概率且显式假开关不启用归因。
+- 同一 `scripts/verify.ps1` 现同时执行 `node scripts/cli.mjs examples.json` 与 `node scripts/cli.mjs extended-examples.json`，退出码均为 0、`ok:true`。基础示例返回 `evaluation:0.5`、`probability:0.375` 等原有字段；扩展示例返回 4 条结果：首项 `probability:0.26` 且没有扩展字段；第二项 `conditional_probability=0.52`，归因 a `.52/0/.52`、b `.5/.1/.4`、c `.5/.2/.3`，成本方案 `{removed:[a],cost:3}` 与 `{removed:[b,c],cost:4}`；第三项受约束规划唯一返回 `{removed:[a,c],cost:3}`；末项为空式，零概率且显式假开关不启用归因。原始完整 JSON 见 `docs/verification.log` 的两个顶层文档（`ok:true` 各含 1 条与 4 条 `result`）。
 
 ### 覆盖率、源码规模与本版差异
 
 - 在 rc3 下重跑 `moon test --enable-coverage --deny-warn --target js -j 1`：164 passed；`moon coverage analyze -p niuniu513-ask/moon-howwhy -- -f summary` 回传 report 196/199、json_io 202/208、deletion 68/70、relation 157/158、provenance 185/187、model_count 213/227、sensitivity 51/55、relation_ext 93/95、deletion_plan 161/167，合计 **1326/1366 = 97.1%**。
-- 源码规模仍为全部 `.mbt` 7667 原始行；剔除生成式 `oracle_generated_wbtest.mbt` 后 5550 原始行、4672 行非空非注释手写代码；全部手写与脚本剔除生成文件为 5740 原始行、4854 行非空非注释。本补丁不新增业务源码或测试，靠已有真实实现与测试达到规模。
+- 源码规模仍为全部 `.mbt` 7667 原始行；剔除生成式 `oracle_generated_wbtest.mbt` 后 5550 原始行、4672 行非空非注释手写代码。`scripts/verify.ps1` 增加 Native 环境加载、四目标和扩展 CLI 后共 57 行；重计全部手写与脚本（剔除生成文件）为 5771 原始行、4885 行非空非注释，其中演示与测试等业务源码没有新增行。
 - `moon info` 在 rc3 下只把根包与 `cmd/demo`、`cmd/batch` 三个 `pkg.generated.mbti` 的首行生成器注释更新为 `// Generated file, DON'T EDIT IT`；公开 API 文本没有改动。0.5.1 是工具链兼容与文档修订，不改变运行时行为。
 
 ### 发布、远程 CI 与独立安装回执（2026-12-27）
@@ -31,7 +33,7 @@
 - **GitHub 提交、标签与发布**：准备提交为 `de57871df7a848910dab8dc138af9b4052677df6`（`chore(release): prepare 0.5.1 for moonc 1.0.0-rc3 acceptance`），推送 `main -> main` 成功；附注标签 `v0.5.1`（标签对象 `566d30994322d07d2e6dc7462efe7a5833c861bb`）剥离后指向同一提交。`gh release create v0.5.1` 退出 0；回读为公开、非预发布，链接 <https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.5.1>。
 - **远程 CI**：准备提交 `de57871` 对应 GitHub Actions run [52109865446](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52109865446) 为 `completed / success`。标签触发的 run [52110184727](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52110184727) 也已完成并 `success`；后续只更新回执文档的提交不会重发包。
 - **独立消费**：在仓库外新模块 `D:/moonbit/_scratch/consumer-051/verify` 声明 `niuniu513-ask/moon-howwhy@0.5.1`，用新工具链 `moon add niuniu513-ask/moon-howwhy@0.5.1` 从注册表下载（日志明确 `Downloading ...@0.5.1`），再执行 `moon test --deny-warn --target js -j 1`，实际结果 `Total tests: 4, passed: 4, failed: 0`。四项测试调用公开的条件概率/归因、加权删除规划/报告、关系连接/筛选/改名/标注，以及按需 JSON 协议适配，不是仅在仓库内跑自测。
-- **下载物完整性**：独立模块下载的 `0.5.1` 包有 51 个文件（发布提交的 50 个清单文件加清单自身）。对 50 个文件逐一按 LF 规范化比较 SHA-256，结果 `manifest_version 0.5.1 manifest_files 50 downloaded 51 mismatches []`；下载的 `moon.mod` 实际版本为 `0.5.1`。该下载物对应打包容器的发布提交 `de57871`；本回执写入仓库文档后只更新后续 `main` 的文档与 manifest，不重发包、不移动已发布标签。
+- **下载物完整性**：独立模块下载的 `0.5.1` 包有 51 个文件（发布提交的 50 个清单文件加清单自身）。对 50 个文件逐一按 LF 规范化比较 SHA-256，结果 `manifest_version 0.5.1 manifest_files 50 downloaded 51 mismatches []`；下载的 `moon.mod` 实际版本为 `0.5.1`。该下载物与上述 checksum 对应发布提交 `de57871`；后续 `main` 上的文档、验证脚本与 manifest 更新不重发包、不移动已发布标签。
 
 ## 0.5.0（2026-12-21）历史记录
 

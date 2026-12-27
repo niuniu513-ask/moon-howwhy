@@ -5,12 +5,15 @@
 - MoonBit 工具链：2026-12-27 按当期验收指南在 `moon 0.1.20261218`、`moonc v1.0.0-rc3+59b6157b9`、`moonrun 0.1.20261218` 上重新验证；编译器最低版本为 `1.0.0-rc3`。较早的 0.5.0 记录使用 `moonc v0.10.21+06da1ed44`，保留在 `docs/VALIDATION.md` 作为历史证据。
 - Node.js：仅 `scripts/cli.mjs` 与 JS 目标运行需要。
 - Python 3.10+：仅 `scripts/oracle.py` 独立核对需要，只用标准库。
-- 本机没有 C 编译器，native 目标只做类型检查；提交前至少跑通 js/wasm/wasm-gc 三个目标的测试。
+- Native（Windows）：需要 MSVC x64 Build Tools（Visual C++ 生成工具和 Windows SDK）。`scripts/verify.ps1` 检测到未加载的 MSVC 环境时会用 `vswhere` 找到并导入 `vcvars64.bat`；也可在 Developer Command Prompt 中运行，或通过 `-VcVars` / `MOON_VCVARS` 指定路径。提交前须跑通 native/js/wasm/wasm-gc 四个目标的测试。
 
 ## 常用命令
 
 ```powershell
 moon check --deny-warn --target all -j 1
+moon build --deny-warn --target native -j 1
+moon test --deny-warn --target native -j 1
+moon run cmd/demo --target native
 moon test --deny-warn --target js -j 1
 moon test --deny-warn --target wasm -j 1
 moon test --deny-warn --target wasm-gc -j 1
@@ -28,7 +31,7 @@ node scripts/cli.mjs examples.json
 python scripts/oracle.py
 ```
 
-`scripts/verify.ps1` 把上述检查串成一条可复现流水线。
+`scripts/verify.ps1` 把格式/接口检查、四目标构建/测试/演示、oracle 和两套 JSON CLI 示例串成一条可复现流水线（Windows 自动加载 MSVC x64 环境）。
 
 ## 代码约定
 
@@ -49,4 +52,4 @@ python scripts/oracle.py
 - 提交信息用祈使句，前缀 `feat:` / `fix:` / `test:` / `docs:` / `chore:`。
 - 一个提交只做一件事；格式化与语义改动分开提交。
 - PR 描述写清：改了什么、为什么、如何验证（贴出实际命令与输出摘要）。
-- 合并前必须：`moon fmt --check` 通过、三目标测试通过、CI 绿灯、`docs/VALIDATION.md` 与 `docs/ACCEPTANCE.md` 中受影响的证据更新。
+- 合并前必须：`moon fmt --check` 通过、四目标测试通过、CI 绿灯、`docs/VALIDATION.md` 与 `docs/ACCEPTANCE.md` 中受影响的证据更新。
