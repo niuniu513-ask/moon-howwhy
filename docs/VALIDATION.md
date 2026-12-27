@@ -24,6 +24,15 @@
 - 源码规模仍为全部 `.mbt` 7667 原始行；剔除生成式 `oracle_generated_wbtest.mbt` 后 5550 原始行、4672 行非空非注释手写代码；全部手写与脚本剔除生成文件为 5740 原始行、4854 行非空非注释。本补丁不新增业务源码或测试，靠已有真实实现与测试达到规模。
 - `moon info` 在 rc3 下只把根包与 `cmd/demo`、`cmd/batch` 三个 `pkg.generated.mbti` 的首行生成器注释更新为 `// Generated file, DON'T EDIT IT`；公开 API 文本没有改动。0.5.1 是工具链兼容与文档修订，不改变运行时行为。
 
+### 发布、远程 CI 与独立安装回执（2026-12-27）
+
+- **发布**：在隔离的新工具链目录执行 `moon publish`，返回 `Server status: 200 OK`、退出码 0；发布前完成 `moon check`、打包 zip 校验、解包后再次 `moon check`。实际包为 `_build/publish/niuniu513-ask-moon-howwhy-0.5.1.zip`。
+- **注册表回读**：<https://mooncakes.io/api/v0/modules/niuniu513-ask/moon-howwhy> 返回 `version=0.5.1`、`latest_version=0.5.1`、`build_status=success`、`yanked=false`；元数据 `created_at=2026-12-27T12:39:49.193135+00:00`，`checksum=92cdcad3916832926594094f5e779d6aeeacb0304f66b13fbe6f992f002a31e3`，许可证 MIT，仓库链接正确。版本列表保留 0.5.0 至 0.1.0，未覆盖既有版本。
+- **GitHub 提交、标签与发布**：准备提交为 `de57871df7a848910dab8dc138af9b4052677df6`（`chore(release): prepare 0.5.1 for moonc 1.0.0-rc3 acceptance`），推送 `main -> main` 成功；附注标签 `v0.5.1`（标签对象 `566d30994322d07d2e6dc7462efe7a5833c861bb`）剥离后指向同一提交。`gh release create v0.5.1` 退出 0；回读为公开、非预发布，链接 <https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.5.1>。
+- **远程 CI**：准备提交 `de57871` 对应 GitHub Actions run [52109865446](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52109865446) 为 `completed / success`。标签触发的 run [52110184727](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52110184727) 也已完成并 `success`；后续只更新回执文档的提交不会重发包。
+- **独立消费**：在仓库外新模块 `D:/moonbit/_scratch/consumer-051/verify` 声明 `niuniu513-ask/moon-howwhy@0.5.1`，用新工具链 `moon add niuniu513-ask/moon-howwhy@0.5.1` 从注册表下载（日志明确 `Downloading ...@0.5.1`），再执行 `moon test --deny-warn --target js -j 1`，实际结果 `Total tests: 4, passed: 4, failed: 0`。四项测试调用公开的条件概率/归因、加权删除规划/报告、关系连接/筛选/改名/标注，以及按需 JSON 协议适配，不是仅在仓库内跑自测。
+- **下载物完整性**：独立模块下载的 `0.5.1` 包有 51 个文件（发布提交的 50 个清单文件加清单自身）。对 50 个文件逐一按 LF 规范化比较 SHA-256，结果 `manifest_version 0.5.1 manifest_files 50 downloaded 51 mismatches []`；下载的 `moon.mod` 实际版本为 `0.5.1`。该下载物对应打包容器的发布提交 `de57871`；本回执写入仓库文档后只更新后续 `main` 的文档与 manifest，不重发包、不移动已发布标签。
+
 ## 0.5.0（2026-12-21）历史记录
 
 以下为 0.5.0 本地验证的实测结果。运行环境：Windows，moon 0.1.20261117、moonc v0.10.21+06da1ed44、moonrun 0.1.20261117；工作目录 `D:/moonbit/moon-howwhy`。完整机器可读环境头与逐步输出保存在 `docs/verification.log`。

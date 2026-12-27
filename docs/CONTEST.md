@@ -38,7 +38,7 @@
 ## 当前状态（2026-12-27）
 
 - 仓库：<https://github.com/niuniu513-ask/moon-howwhy>，PUBLIC，默认分支 main，MIT，历史提交持续保留。
-- 0.5.0 的功能与独立消费证据保留在 `docs/VALIDATION.md`；0.5.1 为验收工具链兼容补丁。线上记录分别见 [GitHub Actions](https://github.com/niuniu513-ask/moon-howwhy/actions) 与 [Mooncakes](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)。
+- 0.5.0 的功能与独立消费证据保留在 `docs/VALIDATION.md`；0.5.1 为验收工具链兼容补丁，2026-12-27 已发布到 [Mooncakes](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)、推送附注标签 `v0.5.1` 与 [GitHub Release](https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.5.1)，相关 [GitHub Actions](https://github.com/niuniu513-ask/moon-howwhy/actions) 运行通过，独立 consumer 4/4。详细回执见 `docs/VALIDATION.md`。
 - 报名：12 月报名表已成功提交（记录已含 GitHub ID、项目与仓库链接）；申报书 `申报书.md` 依参赛者要求不再修改，不随仓库发布。
 - 九项验收标准逐条自检见 `docs/ACCEPTANCE.md`；官方审核结论尚未出具，不能将自检等同于官方通过。
 - 本次验收快照为 2026-12-31 23:59，后续补正、验收安排与季度参与/奖金发放以官方最新通知为准；本次交付不猜填其他未知日期。

@@ -108,8 +108,8 @@
     },
     {
       "path": "docs/ACCEPTANCE.md",
-      "bytes": 11654,
-      "sha256": "6fbf0678cefd5e43bf718cfde7a0888023be294c1fe56b962e5f074e0a4db55c"
+      "bytes": 12501,
+      "sha256": "ee3c653e5f24d233c6523961ada2155f66851f46048f43240888a530cba5ce2a"
     },
     {
       "path": "docs/BENCHMARK.md",
@@ -118,8 +118,8 @@
     },
     {
       "path": "docs/CONTEST.md",
-      "bytes": 5809,
-      "sha256": "7630540e85b7546ee3e5f6ea962c3e171759fa745a35b4642d1e3fec0ebbef4b"
+      "bytes": 6007,
+      "sha256": "7d44dd59924d97d5c2ce545bacbc40d378325b9bc17034e588673da288274561"
     },
     {
       "path": "docs/DESIGN.md",
@@ -133,8 +133,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 15262,
-      "sha256": "b594a2799b099b3f0107ae61b37076ba996a635b31102cd3087c485cabc11959"
+      "bytes": 17866,
+      "sha256": "bc0b2b1a8c78a310c81385c782af3226ec0e455c48cdd64db843e94880658e4c"
     },
     {
       "path": "docs/oracle-results.json",

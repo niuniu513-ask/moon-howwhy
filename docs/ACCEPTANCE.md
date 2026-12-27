@@ -12,6 +12,7 @@
 - **可交付规模**：全部 MoonBit 源码 7667 原始行；剔除生成式 oracle 测试仍 5550 原始行、4672 行非空非注释手写代码；含脚本的去生成手写规模为 5740 / 4854。超过 4000 的规模由真实实现与测试支撑，本补丁没有添加空行、注释或生成测试充数。
 - **覆盖与入口**：在 rc3 下重测 JS 插桩分支点为 **1326/1366 = 97.1%**；基础 `examples.json` 与扩展 `extended-examples.json` 通过真实 `cmd/batch` + Node 运行并逐字段回读。具体命令、数值、输出与边界见 `docs/VALIDATION.md`。
 - **代码差异**：`moon info` 在 rc3 下只更新三份生成接口文件的首行注释；无运行时源码、公开签名、行为或测试改动。
+- **发布与独立安装**：0.5.1 发布成功，注册表回读 `build_status=success`、`yanked=false`、`latest_version=0.5.1`，包 checksum `92cdcad3916832926594094f5e779d6aeeacb0304f66b13fbe6f992f002a31e3`；仓库外新模块从 Mooncakes 下载后 4 项公开 API 测试全过，发布提交的 50 个清单文件逐一哈希匹配、0 差异。`de57871` 的 push CI run [52109865446](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52109865446) 与附注标签 `v0.5.1` 的 run [52110184727](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52110184727) 均为 `completed / success`，[GitHub Release v0.5.1](https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.5.1) 已公开。完整回执与清单范围见 `docs/VALIDATION.md`。
 
 ### 对照 2026-12-27 当期九项指南
 
@@ -24,7 +25,7 @@
 | 5 | 持续集成覆盖检查、构建、测试 | 通过 | `.github/workflows/check.yml` 含 `moon check --deny-warn --target all`、三目标 `moon build` / `moon test` / `moon run`、Python oracle 与 CLI 适配器；远程运行状态见 `docs/VALIDATION.md` 回执 |
 | 6 | 至少一个可运行示例或最小样例 | 通过 | 三目标 `moon run cmd/demo`；基础与扩展 JSON 批处理示例均由真实 Node CLI 执行 |
 | 7 | 完整测试覆盖核心功能路径 | 通过 | 三目标各 164 项，包含条件归因、加权规划极小性、关系连接/改名/筛选、报告注入防护、JSON 错误边界；JS 插桩覆盖率 97.1% |
-| 8 | 发布到 mooncakes.io | 通过 | `niuniu513-ask/moon-howwhy` 已在 Mooncakes 发布；0.5.0 回执与独立安装校验保留在 `docs/VALIDATION.md`，本轮 0.5.1 回执见该文件更新 |
+| 8 | 发布到 mooncakes.io | 通过 | `niuniu513-ask/moon-howwhy@0.5.1` 已发布，回读 `build_status=success`、`latest_version=0.5.1`；独立 consumer 安装测试 4/4，50 个清单文件哈希匹配；0.5.0 与 0.5.1 均未撤回，回执见 `docs/VALIDATION.md` |
 | 9 | OSI 许可证、来源合规 | 通过 | MIT `LICENSE`；`SOURCES.md`、`THIRD_PARTY_NOTICES.md`、`docs/NOVELTY.md` 记录参考与差异，只依赖 MoonBit 标准库；包与公开仓库不含申报书或报名个人信息 |
 
 ### 诚实边界
