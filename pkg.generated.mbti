@@ -32,6 +32,8 @@ pub fn impacts(Polynomial) -> Result[Array[Impact], String]
 
 pub fn influence(Polynomial, String) -> Result[Int32, String]
 
+pub fn inspection_priorities(Polynomial, Map[String, Double], Map[String, Bool]) -> Result[Array[InspectionPriority], String]
+
 pub fn minimal_deletions(Polynomial, Int32) -> Result[Array[Array[String]], String]
 
 pub fn multiply(Polynomial, Polynomial) -> Result[Polynomial, String]
@@ -39,6 +41,8 @@ pub fn multiply(Polynomial, Polynomial) -> Result[Polynomial, String]
 pub fn natural_join(Relation, Relation) -> Result[Relation, String]
 
 pub fn polynomial(Array[Term]) -> Result[Polynomial, String]
+
+pub fn polynomial_from_json(String) -> Result[Polynomial, String]
 
 pub fn probability(Polynomial, Map[String, Double]) -> Result[Double, String]
 
@@ -51,6 +55,8 @@ pub fn project(Relation, Array[String]) -> Result[Relation, String]
 pub fn relation(Array[String], Array[Row]) -> Result[Relation, String]
 
 pub fn relation_annotation(Relation) -> Result[Polynomial, String]
+
+pub fn relation_from_json(String) -> Result[Relation, String]
 
 pub fn relation_impacts(Relation) -> Result[Array[Impact], String]
 
@@ -89,6 +95,16 @@ pub(all) struct DeletionPlan {
 pub(all) struct Impact {
   token : String
   count : Int32
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct InspectionPriority {
+  token : String
+  prior : Double
+  present : Double
+  absent : Double
+  delta : Double
+  expected_variance_reduction : Double
 }
 
 #derive(Eq, @json.ToJson)
