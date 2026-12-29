@@ -98,6 +98,68 @@ for index, (request, (expected_prob, expected_names)) in enumerate(zip(closed_re
     assert result['tokens'] == expected_names, index
     assert abs(result['probability'] - float(expected_prob)) < 1e-10, index
 
+# Independent variance-reduction oracle. For each hypothetical observation in a
+# world table, compare the remaining-variance reduction with E[Var(R)|E]. This
+# uses conditional world enumeration, not the library's compiled model counter.
+irng = random.Random(20261229)
+def inspect_world(names, supports, weights, evidence):
+    total = F(0)
+    event = F(0)
+    for bits in product([0, 1], repeat=len(names)):
+        assignment = {n: bool(bit) for n, bit in zip(names, bits)}
+        if any(assignment[k] != v for k, v in evidence.items()):
+            continue
+        mass = F(1)
+        for name in names:
+            mass *= weights[name] if assignment[name] else 1 - weights[name]
+        total += mass
+        if any(s <= {n for n in names if assignment[n]} for s in supports):
+            event += mass
+    return None if total == 0 else (event / total, total)
+inspection_requests, inspection_expected, inspection_comparisons = [], [], 0
+for _ in range(48):
+    names = list('abcde')[:irng.randrange(2, 6)]
+    supports = list(dict.fromkeys(frozenset(irng.choice(names) for _ in range(irng.randrange(1, 4)))
+                                 for _ in range(irng.randrange(1, 6))))
+    names = sorted(set().union(*supports))
+    weights = {n: F(irng.randrange(11), 10) for n in names}
+    evidence = {n: bool(irng.randrange(2)) for n in names if irng.randrange(4) == 0}
+    if inspect_world(names, supports, weights, evidence) is None:
+        evidence = {}
+    q, _ = inspect_world(names, supports, weights, evidence)
+    ranked = []
+    for name in names:
+        if name in evidence or weights[name] in (0, 1):
+            continue
+        qt, _ = inspect_world(names, supports, weights, {**evidence, name: True})
+        qf, _ = inspect_world(names, supports, weights, {**evidence, name: False})
+        prior = weights[name]
+        reduction = q * (1 - q) - (prior * qt * (1 - qt) + (1 - prior) * qf * (1 - qf))
+        assert reduction == prior * (1 - prior) * (qt - qf) ** 2
+        ranked.append((name, prior, qt, qf, qt - qf, reduction))
+    ranked.sort(key=lambda row: (-row[-1], row[0]))
+    request = dict(terms=[dict(coefficient=1, factors=sorted(s)) for s in supports],
+                   weights={n: float(v) for n, v in weights.items()},
+                   include_inspection_priorities=True)
+    request['evidence'] = evidence
+    inspection_requests.append(request)
+    inspection_expected.append((q, ranked))
+raw = subprocess.run(['node', str(ROOT / 'scripts/cli.mjs')], input=json.dumps(inspection_requests),
+                     text=True, encoding='utf-8', capture_output=True)
+assert raw.returncode == 0, raw.stdout
+response = json.loads(raw.stdout)
+assert response['ok'] and len(response['result']) == len(inspection_expected), response
+for index, (result, (q, ranked)) in enumerate(zip(response['result'], inspection_expected)):
+    checklist = result['inspection_priorities']
+    assert abs(result['conditional_probability'] - float(q)) < 1e-12, index
+    assert [item['token'] for item in checklist] == [row[0] for row in ranked], index
+    for item, (name, prior, qt, qf, delta, reduction) in zip(checklist, ranked):
+        actual = [item['prior'], item['present'], item['absent'], item['delta'],
+                  item['expected_variance_reduction']]
+        expected = [float(prior), float(qt), float(qf), float(delta), float(reduction)]
+        assert all(abs(a - b) < 1e-12 for a, b in zip(actual, expected)), (index, name, actual, expected)
+        inspection_comparisons += 1
+
 # Generate raw relational query expectations independently: enumerate every pair
 # of original source rows, not already-merged annotated input relations.
 def mb(value):
@@ -139,6 +201,8 @@ except (OSError, subprocess.CalledProcessError) as exc:
 report = dict(seed=20261204, polynomial_world_cases=len(requests), assertions=len(requests)*4,
               deletion_exhaustive_comparisons=len(requests),
               closed_form_cases=len(closed_requests), closed_form_assertions=2*len(closed_requests),
+              inspection_oracle_cases=len(inspection_requests),
+              inspection_priority_comparisons=inspection_comparisons,
               generated_raw_relation_cases=80, status='passed; run moon test for generated cases')
 (ROOT / 'docs/oracle-results.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8', newline='\n')
 print(json.dumps(report))

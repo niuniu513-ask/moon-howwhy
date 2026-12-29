@@ -5,6 +5,8 @@
   "deletion_exhaustive_comparisons": 240,
   "closed_form_cases": 10,
   "closed_form_assertions": 20,
+  "inspection_oracle_cases": 48,
+  "inspection_priority_comparisons": 69,
   "generated_raw_relation_cases": 80,
   "status": "passed; run moon test for generated cases"
 }
