@@ -25,5 +25,10 @@
     "weights": {},
     "evidence": {},
     "include_probability_impacts": false
+  },
+  {
+    "terms": [{"coefficient":1,"factors":["o1","s1"]},{"coefficient":1,"factors":["o2","s2"]}],
+    "weights": {"o1":0.5,"o2":0.4,"s1":0.3,"s2":0.1},
+    "include_inspection_priorities": true
   }
 ]

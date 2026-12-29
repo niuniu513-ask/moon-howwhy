@@ -54,4 +54,5 @@ try {
   Invoke-Checked 'moon' @('test','--deny-warn','--target','js','-j','1')
   Invoke-Checked 'node' @('scripts/cli.mjs','examples.json')
   Invoke-Checked 'node' @('scripts/cli.mjs','extended-examples.json')
+  Invoke-Checked 'node' @('scripts/check-cli.mjs')
 } finally { Pop-Location }

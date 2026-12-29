@@ -3,8 +3,8 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 # 说明：格式化规则随 moonc 版本漂移，`moon fmt --check` 只在本地固定工具链
-# （0.1.20261117，见 scripts/verify.ps1）中作为提交门槛；CI 使用官方最新工具链，
-# 只验证类型检查、三目标构建/测试/演示、独立 oracle 与 JSON 适配器。
+# （0.1.20261218，见 scripts/verify.ps1）中作为提交门槛；CI 使用官方最新工具链，
+# 验证类型检查、三目标构建/测试/演示、独立 oracle 与 JSON 适配器契约。
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -31,3 +31,5 @@ jobs:
           done
       - run: python scripts/oracle.py
       - run: node scripts/cli.mjs examples.json
+      - run: node scripts/cli.mjs extended-examples.json
+      - run: node scripts/check-cli.mjs
