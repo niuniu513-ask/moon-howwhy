@@ -31,7 +31,10 @@
 
 - 对最终 MoonBit 源码在 rc3 下执行 JS 插桩：`moon test --enable-coverage --deny-warn --target js -j 1` 为 173 passed；`moon coverage analyze -p niuniu513-ask/moon-howwhy -- -f summary` 回传 report 196/199、json_io 302/310、deletion 68/70、relation 157/158、inspection 36/42、provenance 185/187、model_count 213/227、sensitivity 51/55、relation_ext 93/95、deletion_plan 161/167，合计 **1462/1510 = 96.8%**。新增检查优先级模块覆盖主体、错误与排序，未把防御性数值截断等所有分支都算作已覆盖；agent 内部审计与数值 oracle 是对实现的独立补充证据。
 - 源码规模重计：全部 `.mbt` 8,632 原始行；剔除生成式 `oracle_generated_wbtest.mbt` 为 6,515 原始行、5,516 行非空非注释手写代码。本轮脚本共 513 行（`check-cli.mjs` 110/92、`cli.mjs` 137/119、`oracle.py` 208/201、`verify.ps1` 58/58，原始/非空非注释）；剔除生成的 MoonBit 与脚本合计 **7,028 原始行、5,986 行手写代码**。生成式文件行数不计入手写规模。
-- **发布**：0.6.0 的本地验证已完成，发布候选与 `docs/delivery-manifest.json` 对齐；推送、GitHub Actions、Mooncakes 回读和仓库外 consumer 的最终实测回执在发布后补记，不把本地检查当作注册表成功。
+- **发布与远程实测回执（2026-12-29）**：四个分主题提交 `1585df7`（库与 JSON）、`b192c46`（CLI）、`2f90fc8`（oracle）、`a0c0045`（发布文档与验证证据）已推送 `origin/main`；最终发布提交为 `a0c0045151702db85b0cd0db4a92ca84691f1783`。[GitHub Actions run 52450081818](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52450081818) 对该提交为 `completed / success`。附注标签 `v0.6.0`（标签对象 `018de2f2b8f7f84ccf05e7327cd119d7ebb14ed0`） peeled 到同一发布提交，[GitHub Release v0.6.0](https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.6.0) 为公开、非草稿、非预发布。
+- **注册表回读**：发布前 `moon publish --dry-run` 通过打包、解包与 `moon check`；正式 `moon publish` 返回 `Server status: 200 OK`，打包解出后检查通过。随后 [Mooncakes 模块 API](https://mooncakes.io/api/v0/modules/niuniu513-ask/moon-howwhy) 回读 `version=0.6.0`、`latest_version=0.6.0`、`build_status=success`、`yanked=false`、`created_at=2026-12-29T04:38:02.670214+00:00`，`metadata.checksum=e485798335e9e8c488077efe9ba4d8669ce789c72338615f3873a0800c48fbfb`。dry-run 的发布 ZIP 共 56 项（清单 55 项加清单自身），55 项与 `docs/delivery-manifest.json` 逐一匹配。
+- **仓库外独立消费**：在 `D:/moonbit/_scratch/consumer-060` 新建独立模块，使用 rc3 工具链仅 `moon add niuniu513-ask/moon-howwhy@0.6.0` 从注册表解析下载依赖，`moon test --deny-warn --target js -j 1` 实测 **6 passed / 0 failed**。6 项黑盒测试覆盖旧版推导/删除/概率 API、无条件检查排名与数值、证据条件下排除已固定 token、非法权重与未知 evidence、严格 JSON 的规范化与拒绝，以及 `process_json` 显式启用检查字段和未知字段整批原子拒绝。对下载副本逐一核对清单 55 个文件的 SHA-256，0 缺失、0 差异；下载的清单自身也与发布清单哈希相同（共 56 个文件）。
+- **回执范围**：`docs/delivery-manifest.json` 固定发布提交 `a0c0045` 的源码树，且与注册表实际下载内容一致；其后只追加本节及验收/赛事状态回执，不重发包、不改 checksum。
 
 ## 0.5.1（2026-12-27）历史记录
 

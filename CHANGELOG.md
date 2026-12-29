@@ -17,6 +17,7 @@
 - 更正文档中 `equi_join` 曾在数值上无法成立的双重遍历代价及自然连接前置检查的描述；明确实现校验后逐键比较左右每对行，`O(|L||R|k)`，不建哈希表。没有声称性能有未实测的提升。
 - `.github/workflows/check.yml` 增加扩展示例与实际 CLI 契约检查；本地 `scripts/verify.ps1` 同步运行 `check-cli.mjs`。
 - 完整本地结果见 `docs/VALIDATION.md` 的 0.6.0 节；历史 0.5.1 发布回执保留，不把本次改动计入旧版本。
+- 发布后回执（2026-12-29）：提交 `a0c0045`、附注标签 `v0.6.0` 与 GitHub Release 已推送；远程 [CI run 52450081818](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52450081818) 成功，Mooncakes 回读 `0.6.0` 为 `latest_version`、`build_status=success`、未撤回，checksum `e485798335e9e8c488077efe9ba4d8669ce789c72338615f3873a0800c48fbfb`。独立 consumer 6/6 通过；详见 `docs/VALIDATION.md`。
 
 ## 0.5.1 — 2026-12-27
 

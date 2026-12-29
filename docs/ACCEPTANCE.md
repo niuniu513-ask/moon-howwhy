@@ -12,20 +12,20 @@
 - **正确性交叉检查**：旧 240/960、240、10/20、80 项继续通过；新增 48 组独立可能世界枚举、69 个检查候选排名/数值对比。新增 `inspection.mbt` 由 `inspection_priority_wbtest.mbt` 固定数学边界与错误，`json_io.mbt` 由 `json_codec_wbtest.mbt` 固定规范往返与严格拒绝。
 - **本轮独立审计与修复**：只读审计代理复核新数学/JSON/CLI 代码，发现 Windows 命令预算按 Unicode 码点计数会低估代理对，从而对约 14,000 个 emoji 重复 token 的合法大小请求漏报预算而触发 `ENAMETOOLONG`。实现已按 UTF-16 code units 计数，并增加命中该边界的自动回归；最终全量验证重跑通过，契约项 15 项。
 - **可交付规模与覆盖**：全部 `.mbt` 8,632 原始行；剔除生成式 `oracle_generated_wbtest.mbt` 为 6,515 原始行、5,516 行非空非注释手写代码；含四份脚本的去生成规模 7,028 原始行 / 5,986 行手写代码。JS 插桩 **1462/1510 = 96.8%**；覆盖不是全路径，另有独立枚举 oracle 与审计补充。
-- **发布与远程回执**：本轮本地全量验证已完成，候选与清单对齐；实际提交、远程 CI、发布 checksum 与独立消费回执在发布后补记于 `docs/VALIDATION.md`，不把候选等同已发布。
+- **发布与远程回执**：发布提交 `a0c0045` 已推送；[GitHub Actions run 52450081818](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52450081818) 为 `completed / success`，附注标签 `v0.6.0` 与公开 [GitHub Release](https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.6.0) 已就位。[Mooncakes](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy) 回读 `version=latest_version=0.6.0`、`build_status=success`、`yanked=false`，checksum `e485798335e9e8c488077efe9ba4d8669ce789c72338615f3873a0800c48fbfb`；独立仓库外消费者从注册表安装后 6/6 黑盒测试通过，下载副本 55/55 清单文件哈希一致且清单自身相同。完整回执见 `docs/VALIDATION.md`。
 
 ### 对照 2026-12-27 当期九项指南
 
 | # | 验收要求 | 自检 | 当前证据 |
 |---|---|---|---|
 | 1 | MoonBit 主实现，`moonc ≥ 1.0.0-rc3` | 通过 | 核心库、两个命令、oracle 生成回填写测试均 MoonBit；rc3 版本回读与全目标类型检查通过，Node/Python 只作独立核对/传输 |
-| 2 | GitHub 仓库公开、提交记录清晰 | 通过 | [公开仓库](https://github.com/niuniu513-ask/moon-howwhy) 保留原分主题历史；本轮库/CLI/oracle/发布证据按主题提交。本轮远程运行回执在发布后补记。 |
+| 2 | GitHub 仓库公开、提交记录清晰 | 通过 | [公开仓库](https://github.com/niuniu513-ask/moon-howwhy) 保留原分主题历史；本轮库与 JSON `1585df7`、CLI `b192c46`、oracle `2f90fc8`、文档与证据 `a0c0045` 四个主题提交已推送，发布提交的[远程运行](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52450081818)成功。 |
 | 3 | 源码结构清晰、核心功能可完成 | 通过 | 多项式半环、精确 WMC/条件化、检查优先级、正关系代数、约束删除、报告、严格 JSON 分层；四目标各 173 测试与演示实跑 |
 | 4 | README 目标、安装、使用、示例可复现 | 通过 | README 更新安装/验证命令、检查优先级公式与样例、严格解码/批次字段、传输预算语义与边界；一键脚本和实际日志入库 |
-| 5 | CI 覆盖检查、构建、测试 | 通过 | `.github/workflows/check.yml` 保留 all check、三目标 build/test/demo、oracle，新增扩展 CLI 与 15 项契约自动执行。本轮远程运行回执在发布后补记。 |
+| 5 | CI 覆盖检查、构建、测试 | 通过 | `.github/workflows/check.yml` 保留 all check、三目标 build/test/demo、oracle，新增扩展 CLI 与 15 项契约自动执行；[发布提交的远程 run 52450081818](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52450081818) `completed / success`（Linux 上 JS/Wasm/WasmGC、oracle、CLI）。 |
 | 6 | 至少一个可运行示例或最小样例 | 通过 | 四目标 `cmd/demo`；基础/扩展 JSON 由真实批处理执行。扩展第五项实际返回 `.19/.184` 和按 `s1,o1,s2,o2` 排序的检查优先级，旧请求不带可选字段 |
 | 7 | 完整测试覆盖核心功能路径 | 通过 | 四目标各 173 项；新增 3 项检查优先级测试和 6 项 JSON 严格解码回归；另有独立世界枚举 48 组/69 候选与 15 项 CLI 端到端契约；JS 插桩 96.8% |
-| 8 | 发布到 mooncakes.io | 本地通过 | 0.6.0 本地验证通过；推送、发布与独立安装回执在发布后补记到本页所链的 `docs/VALIDATION.md`。 |
+| 8 | 发布到 mooncakes.io | 通过 | [0.6.0](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy) 已发布并回读 `build_status=success`、未撤回，checksum `e485798335e9e8c488077efe9ba4d8669ce789c72338615f3873a0800c48fbfb`；独立仓库外 consumer 6/6 测试通过、清单 55/55 哈希一致。回执见 `docs/VALIDATION.md`。 |
 | 9 | OSI 许可证、来源合规 | 通过 | MIT `LICENSE`；`SOURCES.md`、`THIRD_PARTY_NOTICES.md`、`docs/NOVELTY.md` 继续记录来源与差异，只依赖 MoonBit 标准库；公开包不含申报书/报名个人信息 |
 
 ### 诚实边界

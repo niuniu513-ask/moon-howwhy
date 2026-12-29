@@ -47,5 +47,5 @@
 
 - 不重新报名或提交表格，不动申报书；继续按 rc3 工具链开发、验证、推送并发布。0.6.0 新增下一次核对记录的单步方差收益排名与公开 `InspectionPriority`，新增严格公共 JSON 解码和批处理 `include_inspection_priorities`，并用独立世界枚举对账新增数学。
 - 四目标 Native/JS/WasmGC/Wasm 各 173 项通过；oracle 新增 48 组公式/69 候选比较，CLI 15 项端到端回归；JS 插桩覆盖 1462/1510 = 96.8%。完整实际输出见 `docs/verification-0.6.0.log`，数学/矩阵/审计修复与诚实边界见 `docs/VALIDATION.md`、`docs/ACCEPTANCE.md` 和 `docs/DESIGN.md`。
-- 发布与远程状态：0.6.0 本地验证完成并准备发布，最终提交、CI、Mooncakes 与独立消费回执在发布后补记。
+- 发布与远程状态（2026-12-29）：四个分主题提交已推送，最终发布提交 `a0c0045`；[CI run 52450081818](https://github.com/niuniu513-ask/moon-howwhy/actions/runs/52450081818) `completed / success`。附注标签 `v0.6.0` 与 [GitHub Release](https://github.com/niuniu513-ask/moon-howwhy/releases/tag/v0.6.0) 已公开；Mooncakes 回读 `latest_version=0.6.0`、`build_status=success`、`yanked=false`、checksum `e485798335e9e8c488077efe9ba4d8669ce789c72338615f3873a0800c48fbfb`。仓库外新 consumer 从注册表安装后 6/6 测试通过，下载副本 55/55 清单文件哈希匹配，清单自身也相同；完整回执见 `docs/VALIDATION.md`。之后仅追踪文档与验收记录，不重新报名或改动申报书。
 - 快照仍为 2026-12-31 23:59，最终验收/奖励由主办方依据当期通知认定；这里只记录已实际执行与回读的结果。
