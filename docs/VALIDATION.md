@@ -1,8 +1,39 @@
 # 验证记录
 
-> 后文 0.5.0 及更早段落中关于“本机没有 C 编译器 / Native 未运行”的表述是当时的历史记录。该环境误判已于 2026-12-27 晚更正，当前 Native 实测以本页 0.5.1 节为准。
+> 当前版本为 0.6.0；本页按版本倒序。0.5.0 及更早段落中“本机没有 C 编译器 / Native 未运行”是当时历史记录，0.5.1 晚已修复并实测，见对应章节。
 
-## 0.5.1（2026-12-27）验收工具链更新
+## 0.6.0（2026-12-29）检查优先级、严格 JSON 与 CLI 传输
+
+本版新增下一次核对记录的单步方差收益排序、两个严格 JSON 解码入口、批处理检查优先级选项和可复现 CLI 契约套件。0.5.1 及更早章节保留为历史。
+
+### 完整本地检查与四目标
+
+- 使用独立安装的验收工具链 `D:/moonbit/_tools/moon-acceptance-20261227`：`moon 0.1.20261218 (6ec65ea)`、`moonc v1.0.0-rc3+59b6157b9`、`moonrun 0.1.20261218`。执行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1 -MoonHome D:/moonbit/_tools/moon-acceptance-20261227` 退出码 **0**；实际逐步输出保存在 `docs/verification-0.6.0.log`。脚本自动加载 MSVC x64，执行版本回读、`moon fmt --check`、`moon info`、`moon check --deny-warn --target all -j 1`、四目标构建/测试/演示、独立 oracle、再次格式化、JS 回归、两个 JSON 示例及适配器契约。
+- **Native、JS、WasmGC、Wasm 四目标各 `Total tests: 173, passed: 173, failed: 0`**。新增 9 项包括 3 项检查优先级白盒测试与 6 项严格 JSON 编解码回归。Native 在 Windows 上以 MSVC Build Tools 17.14.37806.7 的 `cl.exe` 19.44.35229 构建为 `.exe` 并实际运行；四目标演示均正常结束。
+- `scripts/cli.mjs examples.json` 与 `scripts/cli.mjs extended-examples.json` 通过真实 JS 批处理产物，均 `ok:true`。基础样例保持 `evaluation:0.5`、`probability:0.375`；扩展样例前四项保持旧字段/值，第五项 `o1*s1+o2*s2` 权重 `o1=.5,o2=.4,s1=.3,s2=.1` 返回 `evaluation=.19`、`probability=.184`，检查优先级严格按 `s1, o1, s2, o2`：
+
+| token | prior | present | absent | delta | expected_variance_reduction |
+|---|---:|---:|---:|---:|---:|
+| `s1` | .3 | .52 | .04 | .48 | .048384 |
+| `o1` | .5 | .328 | .04 | .288 | .020736 |
+| `s2` | .1 | .49 | .15 | .34 | .010404 |
+| `o2` | .4 | .235 | .15 | .085 | .001734 |
+
+  表中是精确小数的方便阅读形式；真实响应的 IEEE-754 近似值写在 `docs/verification-0.6.0.log`，契约测试按浮点容差比较。无 `include_inspection_priorities` 或值为 `false` 的旧请求不带该字段。
+
+### 独立 oracle、协议与独立审计
+
+- `python scripts/oracle.py` 实证 `seed=20261204`、`polynomial_world_cases=240`、`assertions=960`、`deletion_exhaustive_comparisons=240`、`closed_form_cases=10`、`closed_form_assertions=20`、`inspection_oracle_cases=48`、`inspection_priority_comparisons=69`、`generated_raw_relation_cases=80`。新增检查对 48 个小公式枚举独立 Bernoulli 世界，直接计算观察每条记录真/假前后的根事件方差，比较 69 个候选的排名及 `prior/present/absent/delta/expected_variance_reduction`，使用与 MoonBit 实现分离的 Python 算术。
+- `node scripts/check-cli.mjs` 实测 `{"status":"passed","node":"v25.2.1","checks":15}`。15 项 Node 端到端契约覆盖旧/新 fixture、经 stdin 的 1000 项动态分包与含引号/反斜线/换行的原始 token、1001 项拒绝、顶层/嵌套/转义重复键、未知字段整批失败、类型/值域/畸形/空输入、缺文件，以及 ASCII 和代理对单请求超命令预算的结构化拒绝。
+- **审计发现并已修复的缺陷**：独立只读审计确认，初版 Windows `commandCost` 使用 `for…of` 按 Unicode 码点计数，含 emoji 的 14,000 次重复 token 请求被低估（估算 28,079 < 预算 30,000；请求 56,065 code units < 1,000,000 上限），随后子进程实际报 `ENAMETOOLONG`，未按契约在启动前拒绝。最终实现改按 UTF-16 code units 索引逐单位估算，`check-cli.mjs` 新增该边界回归；全量最终验证重跑通过，且实际结果由 14 项变为 15 项。审计同时复核了检查优先级公式、证据固定、排序与错误语义，以及 JSON 封闭字段/整数范围/规范化路径，未报告其他阻断项。
+
+### 覆盖率、源码规模与发布
+
+- 对最终 MoonBit 源码在 rc3 下执行 JS 插桩：`moon test --enable-coverage --deny-warn --target js -j 1` 为 173 passed；`moon coverage analyze -p niuniu513-ask/moon-howwhy -- -f summary` 回传 report 196/199、json_io 302/310、deletion 68/70、relation 157/158、inspection 36/42、provenance 185/187、model_count 213/227、sensitivity 51/55、relation_ext 93/95、deletion_plan 161/167，合计 **1462/1510 = 96.8%**。新增检查优先级模块覆盖主体、错误与排序，未把防御性数值截断等所有分支都算作已覆盖；agent 内部审计与数值 oracle 是对实现的独立补充证据。
+- 源码规模重计：全部 `.mbt` 8,632 原始行；剔除生成式 `oracle_generated_wbtest.mbt` 为 6,515 原始行、5,516 行非空非注释手写代码。本轮脚本共 513 行（`check-cli.mjs` 110/92、`cli.mjs` 137/119、`oracle.py` 208/201、`verify.ps1` 58/58，原始/非空非注释）；剔除生成的 MoonBit 与脚本合计 **7,028 原始行、5,986 行手写代码**。生成式文件行数不计入手写规模。
+- **发布**：0.6.0 的本地验证已完成，发布候选与 `docs/delivery-manifest.json` 对齐；推送、GitHub Actions、Mooncakes 回读和仓库外 consumer 的最终实测回执在发布后补记，不把本地检查当作注册表成功。
+
+## 0.5.1（2026-12-27）历史记录
 
 本节记录按 2026-12-27 当期验收通知（`moonc ≥ 1.0.0-rc3`）重新验证的实测结果；0.5.0 的完整验证与发布回执作为历史保留在后文。
 

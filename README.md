@@ -1,11 +1,11 @@
 # moon-howwhy
 
-纯 MoonBit 的关系查询来源解释库。给原始记录分配 token，执行选择、投影、并集、重命名和自然连接后，结果仍携带“由哪些记录、通过哪些替代路径产生”的多项式。可在精确概率下做条件化与逐记录归因，求解有预算、成本和保护约束的删除方案，并把结论导出为转义安全的 Markdown 审计报告。
+纯 MoonBit 的关系查询来源解释库。给原始记录分配 token，执行选择、投影、并集、重命名和自然连接后，结果仍携带“由哪些记录、通过哪些替代路径产生”的多项式。可在精确概率下做条件化与逐记录归因，按单次核对预期能消去的结果方差排定检查顺序，求解有预算、成本和保护约束的删除方案，并把结论导出为转义安全的 Markdown 审计报告。
 
 [![CI](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml/badge.svg)](https://github.com/niuniu513-ask/moon-howwhy/actions/workflows/check.yml)
 [![mooncakes.io](https://img.shields.io/badge/mooncakes.io-niuniu513--ask%2Fmoon--howwhy-blue)](https://mooncakes.io/docs/niuniu513-ask/moon-howwhy)
 
-包名 `niuniu513-ask/moon-howwhy`，版本 0.5.1，MIT，无第三方运行依赖。用 `moon add niuniu513-ask/moon-howwhy` 安装，已有依赖可加 `--upgrade`。[GitHub 仓库](https://github.com/niuniu513-ask/moon-howwhy)
+包名 `niuniu513-ask/moon-howwhy`，版本 0.6.0，MIT，无第三方运行依赖。用 `moon add niuniu513-ask/moon-howwhy` 安装，已有依赖可加 `--upgrade`。[GitHub 仓库](https://github.com/niuniu513-ask/moon-howwhy)
 
 ## 真实工作流
 
@@ -30,6 +30,7 @@ moon bench --target js --release
 moon build cmd/demo cmd/batch --target js
 node scripts/cli.mjs examples.json
 node scripts/cli.mjs extended-examples.json
+node scripts/check-cli.mjs
 python scripts/oracle.py
 ```
 
@@ -40,7 +41,7 @@ $env:MOON_HOME = 'D:/moonbit/_tools/moon-acceptance-20261227'
 $env:PATH = "$env:MOON_HOME/bin;$env:PATH"
 ```
 
-其他环境使用实际安装路径。Native、JS、WasmGC、Wasm 四个目标均已构建、测试并运行演示；Windows Native 使用 MSVC x64，也可在已加载 `vcvars64.bat` 的 Developer Command Prompt 中直接运行 `moon build/test/run --target native`。`scripts/verify.ps1` 可复现版本检查、格式化、类型检查、四目标构建/测试/演示、独立 oracle 和基础/扩展 JSON 示例。
+其他环境使用实际安装路径。Native、JS、WasmGC、Wasm 四个目标均已构建、测试并运行演示；Windows Native 使用 MSVC x64，也可在已加载 `vcvars64.bat` 的 Developer Command Prompt 中直接运行 `moon build/test/run --target native`。`scripts/verify.ps1` 可复现版本检查、格式化、类型检查、四目标构建/测试/演示、独立 oracle、基础/扩展 JSON 示例及 JSON 适配器契约回归（`check-cli.mjs`）。
 
 ## API 示例
 
@@ -90,6 +91,12 @@ let conditioned = @why.conditional_probability(
 let drivers = @why.probability_impacts(
   explanation, { "o1": 0.5, "o2": 0.4, "s1": 0.3, "s2": 0.1 })
 
+// 尚无新证据时，先核对哪条记录最有机会缩小结果的不确定性
+let next_checks = @why.inspection_priorities(
+  explanation, { "o1": 0.5, "o2": 0.4, "s1": 0.3, "s2": 0.1 }, {})
+// next_checks[0].token == "s1"，预期方差下降约 0.048384
+// next_checks[1].token == "o1"，预期方差下降约 0.020736
+
 // 给任意工具或代码托管平台阅读的安全 Markdown
 let report = @why.audit_markdown(
   explanation, { "o1": 0.5, "o2": 0.4, "s1": 0.3, "s2": 0.1 }).unwrap()
@@ -118,6 +125,7 @@ let plan_report = @why.deletion_plan_markdown(
 | `probability` | 注释、独立 token 概率 → 精确事件概率（编译式加权模型计数，有确定性工作预算） |
 | `conditional_probability` | 注释、权重、已知真假记录 → 条件事件概率，不除以证据概率 |
 | `probability_impacts` | 注释、权重 → 每条记录 fixed-true/fixed-false 的条件概率与差值，按差值降序 |
+| `inspection_priorities` | 注释、权重、已有证据 → 未固定且非退化的候选记录按单步预期方差下降排序 |
 | `best_deletion_plans` | 注释、成本表、保护/必删约束、预算、数量上限 → 按成本/长度/字典序排列的可行方案 |
 | `tokens` | 注释 → 出现过的全部 token，去重并按字典序 |
 | `influence` / `impacts` | 注释、token → 单个或全部 token 的影响计数，按计数降序、token 升序 |
@@ -125,6 +133,7 @@ let plan_report = @why.deletion_plan_markdown(
 | `relation_impacts` | 关系 → 整表影响计数汇总与排名 |
 | `explain_markdown` / `audit_markdown` | 注释（及权重） → 转义安全的来源解释报告 / 概率审计报告 |
 | `deletion_plan_markdown` | 注释与删除约束 → 同参数的 Markdown 方案报告 |
+| `polynomial_from_json` / `relation_from_json` | 严格 JSON 文本 → 经结构和值校验、规范化的多项式 / 关系 |
 
 ## 语义与边界
 
@@ -140,6 +149,20 @@ let plan_report = @why.deletion_plan_markdown(
 
 `probability_impacts(p, probabilities)` 对每个 token 分别计算 `present = P(p | token=true)`、`absent = P(p | token=false)` 和 `delta = present - absent`。三者均为非负单调事件下的精确概率差；`delta` 是可归因的概率影响，不是 `evaluate` 的期望重数灵敏度。排序先按 `delta` 降序，再按 token 字典序；返回项是公开的 `ProbabilityImpact`。
 
+### 下一次核对哪条记录
+
+`probability_impacts` 告诉你固定一条记录为真相对固定为假能拉高多少概率，却没有考虑“还不知道它是真还是假”。`inspection_priorities(p, probabilities, evidence)` 补上这一步：对每个未在 `evidence` 中固定、且先验 `prior` 严格位于 `(0, 1)` 的 token，分别求 `present = P(p | evidence, token=true)` 与 `absent = P(p | evidence, token=false)`。令 `q = |present - absent|`，返回
+
+```text
+expected_variance_reduction = prior * (1 - prior) * q * q
+```
+
+这是结果指示变量的全方差公式：在已有证据下，观察到该记录后，结果的条件期望本身仍有方差 `Var(E[R | evidence, token])`；它正是预期能消去的 `E[Var(R | evidence, token)]` 的补量。按这个值降序、token 升序排列。`prior` 是原始权重，`present`、`absent` 都是条件于已有证据的概率，`delta = present - absent`（对单调事件理论非负，返回时截去浮点负噪声）。每项是公开的 `InspectionPriority`。
+
+它排序的是**一次检查**的预期方差收益，不是熵或互信息，也不是因果效应、记录可信度或影响计数。收益大只表示答案对这条记录更敏感、核对它更可能缩小不确定性，不表示这条记录更可能是错的。接口没有检查成本字段；单步收益第一名不等于任何预算下的最优检查策略，连续选择时应把已观察结果写回 `evidence` 后重算，或由调用方按成本折算。先验为 0 或 1 的记录没有可消去的先验方差，固定记录无需再检查，两者都不进入候选。
+
+概率只对未固定 token 要求提供，已提供的权重仍须有限并在 `[0,1]`；未知证据、缺少候选权重、非法公式、超过 128 个不同 token 或候选条件计数超出预算时整个调用返回 `Err`，不返回部分排名。每个候选各做一次真、一次假的条件计数，每次都重新受 `probability` 的确定性工作预算约束。
+
 ### 加权删除方案与约束
 
 `best_deletion_plans(p, costs, protected_tokens, required_tokens, max_cost, limit)` 将恢复成本纳入阻断决策：未列出的 token 成本为 1，显式成本须为 `1..1000000000`；受保护 token 被禁止删除；必删 token 必须真实出现、不可同时受保护，成本固定计入，包含它的推导视为已阻断，且不参与可选部分的最小性判定。目标是阻断所有剩余推导，同时让可选删除项保持包含极小；正成本保证加入冗余项不会更优。
@@ -154,7 +177,7 @@ let plan_report = @why.deletion_plan_markdown(
 
 ### 关系算子与边界
 
-`select_in` 保留目标列等于给定候选中任意一项的行，重复候选值不影响结果；`rename_column` 只改一列，拒绝空名与已占用名，同名为幂等操作。`equi_join` 接受左右各自的键列列表，按对应位置等值配对，不要求同名；通过先按键分组降为至多输入行对的匹配；左右输入行对超过 65,536 返回错误，输出超过 4,096 行也返回错误。输出保留全部左列与非键右列，若右表非键列与左列重名则返回歧义错误。
+`select_in` 保留目标列等于给定候选中任意一项的行，重复候选值不影响结果；`rename_column` 只改一列，拒绝空名与已占用名，同名为幂等操作。`equi_join` 接受左右各自的键列列表，按对应位置等值配对，不要求同名；实现校验后双重遍历行对并比较相应键值，不做哈希分组，代价为 `O(|L| × |R| × 键数)`。左右行数乘积超过 65,536 在配对前返回错误，输出超过 4,096 行也返回错误。输出保留全部左列与非键右列，若右表非键列与左列重名则返回歧义错误。
 
 关系采用字符串单元格、精确相等与 bag 语义；列名唯一，自然连接按同名列相等，无公共列时做笛卡尔积；零列关系受支持。`project` 不执行 SQL DISTINCT。无 SQL 解析、NULL 三值逻辑、差集、否定、outer join、聚合、递归查询或数据库连接器。本期 API 是正关系代数内核，未来适配层可直接构造 `Relation`，但这些未来能力不计作已完成。
 
@@ -162,14 +185,17 @@ let plan_report = @why.deletion_plan_markdown(
 
 ## JSON 与验证
 
-`examples.json` 是基础多项式评估批次，`extended-examples.json` 展示按需启用的条件概率、概率归因与加权删除方案。`cmd/batch` 接受一个 JSON 数组参数，`scripts/cli.mjs` 从文件或标准输入读取并分块转交 MoonBit。每项有 `terms` 与 `weights`，返回规范项、代入值、概率和最小来源集。传入可选整数 `max_deletions` 后，响应额外返回 `minimal_deletions`。
+`examples.json` 是基础多项式评估批次，`extended-examples.json` 展示按需启用的条件概率、概率归因、检查优先级与加权删除方案。`cmd/batch` 接受一个 JSON 数组参数，`scripts/cli.mjs` 从文件或标准输入读取并转交 MoonBit。每项有 `terms` 与 `weights`，返回规范项、代入值、概率和最小来源集。传入可选整数 `max_deletions` 后，响应额外返回 `minimal_deletions`。
 
-新字段全部按需启用，未提供时响应与 0.3.0 的七项结果完全一致：
+`polynomial_from_json` 与 `relation_from_json` 也可作为库 API 直接调用，分别接受一个多项式或关系的完整 JSON 文本。结构严格：未知字段、重复键（包括嵌套对象和转义后同名的键）、缺失必填字段、类型或域不合法都会返回 `Err`，不会静默忽略或只解析一部分。成功结果规范化，零系数项、重复推导、同值行等按库规则合并。
+
+批量接口的新字段全部按需启用，未提供时响应与 0.3.0 的七项结果完全一致：
 
 | 请求字段 | 约束 | 额外输出 |
 |---|---|---|
 | `evidence` | JSON 对象；值为布尔，键须是公式中的 token | `conditional_probability` |
 | `include_probability_impacts` | 布尔；`false` 等同省略 | `probability_impacts` 数组 |
+| `include_inspection_priorities` | 布尔；`false` 等同省略；与 `evidence` 同用表示在该证据下排序 | `inspection_priorities` 数组 |
 | `max_plan_cost` | 整数 `0..1000000000`；出现该键即启用规划 | `deletion_plans`，成本与删除列表 |
 | `removal_costs` | 仅与规划同用；对象，值为整数 `1..1000000000`，缺省按 1 | 影响方案成本及排序 |
 | `protected_tokens` / `required_tokens` | 仅与规划同用；字符串数组 | 影响可行方案 |
@@ -177,9 +203,11 @@ let plan_report = @why.deletion_plan_markdown(
 
 未提供 `max_plan_cost` 却出现任一规划辅助字段会报 `max_plan_cost required for deletion plan analysis`。数值字段拒绝小数、字符串、布尔、null 与越界值；布尔开关拒绝 0/1；token 数组逐元素校验类型。规划和归因的错误（未知受保护/必删项、互相矛盾、恒真无法阻断、证明预算耗尽）使整批返回 `ok:false`。`max_deletions` 可与规划字段共存，两项结果各自计算。
 
-批次权重须在 [0,1]，一般非负权重使用库 `evaluate`。单个解析输入上限为 1,000,000 UTF-16 code units 和 1000 项请求，`cmd/batch` 拒绝重复 JSON 键。任一项失败则整个批次返回错误。CLI 的单项大小还受操作系统参数限制。
+批次权重须在 [0,1]，一般非负权重使用库 `evaluate`。单个解析输入上限为 1,000,000 UTF-16 code units 和 1000 项请求；请求及嵌套对象均拒绝未知字段，JSON 解析拒绝重复键，任一项失败则整个批次返回 `ok:false`，不带部分结果。
 
-`scripts/oracle.py` 独立核对 240 组多项式和可能世界结果、240 组最小删除方案及 10 组大负载闭式概率，并从原始行对生成 80 个关系回归测试。项目现有 164 个测试，覆盖条件概率、概率归因、关系扩展、加权删除规划、Markdown 报告和 JSON 协议；2026-12-27 在 `moonc v1.0.0-rc3+59b6157b9` 下重跑，四个可执行目标 Native、JS、WasmGC、Wasm 各 164 个测试通过，JS 插桩覆盖率仍为 1326/1366 = 97.1%。Native 在 Windows 上由 MSVC Build Tools 17.14.37806.7 的 `cl.exe` 19.44.35229 构建并实际运行。运行记录见 `docs/VALIDATION.md`，设计取舍见 `docs/DESIGN.md`，验收证据见 `docs/ACCEPTANCE.md`。
+`scripts/cli.mjs` 先检查 JSON 语法、顶层数组和请求条数，再扫描原始文本并保留各请求元素的未改写片段，通过系统参数交给 `cmd/batch`。转义、Unicode 与嵌套结构因此由 MoonBit 的严格解码器判定，而不是被 Node 重新序列化抹平。脚本按实际命令长度动态打包（非 Windows 预算 100,000，Windows 按 libuv 参数转义估算取更保守的 30,000，长度按 UTF-16 code units 计，代理对字符计两个单位），合并各子批的 `result`；任一子批失败立即返回其错误且不返回部分结果。单项超过传输预算时返回 `single request exceeds the command-line transport budget; use process_json directly for larger inputs`；这种超大请求请直接用库的 `process_json` 或 JSON 解码 API。动态分块不改变 1000 项上限。
+
+`scripts/oracle.py` 独立核对 240 组多项式和可能世界结果（960 条断言）、240 组最小删除方案、10 组大负载闭式概率（20 条断言），在随机独立世界枚举上核对新增检查优先级的 48 组公式、69 个候选排名及数值，并从原始行对生成 80 个关系回归测试。项目现有 173 个测试，覆盖条件概率、概率归因、检查优先级、关系扩展、加权删除规划、Markdown 报告及严格 JSON 协议；2026-12-29 在 `moonc v1.0.0-rc3+59b6157b9` 下重跑，Native、JS、WasmGC、Wasm 四目标各 173 个测试通过，JS 插桩覆盖点为 1462/1510 = 96.8%。`scripts/check-cli.mjs` 另有 15 项 Node 契约检查，经真实 JS 批处理入口执行。Native 在 Windows 上由 MSVC Build Tools 17.14.37806.7 的 `cl.exe` 19.44.35229 构建并实际运行。运行记录见 `docs/VALIDATION.md`，设计取舍见 `docs/DESIGN.md`，验收证据见 `docs/ACCEPTANCE.md`。
 
 ## 生态关系与赛事
 

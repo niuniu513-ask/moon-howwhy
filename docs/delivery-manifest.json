@@ -1,38 +1,41 @@
 {
   "project": "moon-howwhy",
-  "date": "2026-12-27",
-  "version": "0.5.1",
+  "date": "2026-12-29",
+  "version": "0.6.0",
   "repository": "https://github.com/niuniu513-ask/moon-howwhy",
   "package": "niuniu513-ask/moon-howwhy",
   "mooncakes": "https://mooncakes.io/docs/niuniu513-ask/moon-howwhy",
   "toolchain": "moon 0.1.20261218 / moonc 1.0.0-rc3+59b6157b9 / moonrun 0.1.20261218",
   "tests": {
-    "native": 164,
-    "js": 164,
-    "wasm": 164,
-    "wasm_gc": 164,
+    "native": 173,
+    "js": 173,
+    "wasm": 173,
+    "wasm_gc": 173,
     "oracle_world_cases": 240,
     "oracle_deletion_cases": 240,
     "oracle_closed_form_cases": 10,
     "oracle_raw_cases": 80,
+    "oracle_inspection_cases": 48,
+    "oracle_inspection_priority_comparisons": 69,
+    "cli_contract_checks": 15,
     "coverage": {
-      "js_instrumented_points": 1326,
-      "js_total_points": 1366
+      "js_instrumented_points": 1462,
+      "js_total_points": 1510
     }
   },
   "source_lines": {
-    "moonbit_raw": 7667,
-    "moonbit_excluding_generated_raw": 5550,
-    "moonbit_excluding_generated_code": 4672,
-    "moonbit_plus_scripts_excluding_generated_raw": 5771,
-    "moonbit_plus_scripts_excluding_generated_code": 4885
+    "moonbit_raw": 8632,
+    "moonbit_excluding_generated_raw": 6515,
+    "moonbit_excluding_generated_code": 5516,
+    "moonbit_plus_scripts_excluding_generated_raw": 7028,
+    "moonbit_plus_scripts_excluding_generated_code": 5986
   },
-  "note": "Hashes describe source files in the working tree with normalized line endings. The manifest itself and dotfiles are excluded.",
+  "note": "Hashes describe release source files in the working tree with normalized line endings. The manifest itself and dotfiles are excluded. Use the release tag for the published snapshot; later audit-document updates do not republish the package.",
   "files": [
     {
       "path": "CHANGELOG.md",
-      "bytes": 7853,
-      "sha256": "cada84f9fd56ba73b267a0eb15e8ebf765b25b8e925e7538e1e95dce5728b3cf"
+      "bytes": 10692,
+      "sha256": "a57ee39d42187cee49589f3976d13576ae99bfaf35425f6d7cb9080b5dbb32e9"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -46,8 +49,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 17773,
-      "sha256": "f469f8d5ddb893dc605d59bda71535a713add8f4ef3781801642d59515c99e16"
+      "bytes": 22311,
+      "sha256": "b564698ce3a50ade5b1c6bd9cc3fbae461e63115fc6052a9beee87a1cbb7986d"
     },
     {
       "path": "SOURCES.md",
@@ -111,8 +114,8 @@
     },
     {
       "path": "docs/ACCEPTANCE.md",
-      "bytes": 13392,
-      "sha256": "6dde42bcb3780771f1b265a11651142b6dca8406c9656ee349c33ac38a716e8b"
+      "bytes": 18745,
+      "sha256": "2cfcbdf8a425a467518229518b9dab822f2301fb78045cfb63415c7a7dcf8705"
     },
     {
       "path": "docs/BENCHMARK.md",
@@ -121,13 +124,13 @@
     },
     {
       "path": "docs/CONTEST.md",
-      "bytes": 6191,
-      "sha256": "5dd7de616c43030eb82af5e83b2605bb6eb3bdbe18f763a418865c7064e4973d"
+      "bytes": 7176,
+      "sha256": "eb310584eb4c55c18fa1ccd4b32b3d568648a5de422709e515ebaae617f8c017"
     },
     {
       "path": "docs/DESIGN.md",
-      "bytes": 16002,
-      "sha256": "cac7f934c7109c39638c1eb0ef500f2830002fc11738208d91cede4af3217b6f"
+      "bytes": 20153,
+      "sha256": "47c87a02e41ec0f5b467394da79ce72ca320a0de8b335054280c085e060ba656"
     },
     {
       "path": "docs/NOVELTY.md",
@@ -136,18 +139,23 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 19338,
-      "sha256": "72d1853115f76bab13c824923c41a1760f39d46a415d51e88fa24547578f1daf"
+      "bytes": 24574,
+      "sha256": "08370eb9939af0fb65d25027c9522e370458094814340431d4691d1aaf812bb8"
     },
     {
       "path": "docs/oracle-results.json",
-      "bytes": 273,
-      "sha256": "4dabb9cb7b28ec75b01d52a579058fce549d9d74620987f23160d8c5396fc938"
+      "bytes": 347,
+      "sha256": "93dc951ed6155d0bc945cd10b0756dcb05a8b74c571d47ba32b149211524c5a3"
     },
     {
       "path": "docs/research-evidence-manifest.json",
       "bytes": 23772,
       "sha256": "b458f2ad42f1aedfdef0e217ab1d1b5eaa060160b43cdefe927a2d1b081bec7a"
+    },
+    {
+      "path": "docs/verification-0.6.0.log",
+      "bytes": 16767,
+      "sha256": "de70e94afbee7f235dc483aade16598c27eb4d9d953434127d428cf482a5bb33"
     },
     {
       "path": "docs/verification.log",
@@ -166,8 +174,18 @@
     },
     {
       "path": "extended-examples.json",
-      "bytes": 844,
-      "sha256": "346ce4b20220af2920c89aa7433abd22a2b0c782fc21c9bcac71831d38020a05"
+      "bytes": 1045,
+      "sha256": "eb9a67dd72c85fbd03cc80feb2d35cb718da03d929b0cbf46e25c526312fdab6"
+    },
+    {
+      "path": "inspection.mbt",
+      "bytes": 4263,
+      "sha256": "0d4334c94fe1755e68e89d4104527216e334952922faa0976ebfc591285f9fd4"
+    },
+    {
+      "path": "inspection_priority_wbtest.mbt",
+      "bytes": 7070,
+      "sha256": "7261be6242245a8c67eee0194f02d65e7a208fb227c06428d425958e6116b892"
     },
     {
       "path": "inspection_wbtest.mbt",
@@ -175,9 +193,14 @@
       "sha256": "627ef9bd6f131fdc34bb2dfffd0a0715d5734c573799a807484d59b28d5bf871"
     },
     {
+      "path": "json_codec_wbtest.mbt",
+      "bytes": 17335,
+      "sha256": "009c52448d77bb7024dd0c1d955abc4c2937337b3caef513ff43d79322a34814"
+    },
+    {
       "path": "json_io.mbt",
-      "bytes": 9952,
-      "sha256": "f3991c1109a90bfbd5c2898f6a1241c22a7f94c02baecaab70fae8a969793c2b"
+      "bytes": 15528,
+      "sha256": "4e558a6962faae98712072f18e7ee25d4d1a95df12301b55a389a7e54ab5d3d2"
     },
     {
       "path": "json_io_ext_wbtest.mbt",
@@ -197,7 +220,7 @@
     {
       "path": "moon.mod",
       "bytes": 331,
-      "sha256": "92d18d71a55fa5d79bfc1e140bafa19018f9c5f8d51bce3d7a6217a3e39090ba"
+      "sha256": "1dbfeb20157a2ed899d7def4fa1c6bc6d23964b50800c622ec2e963db38f3d1d"
     },
     {
       "path": "moon.pkg",
@@ -211,8 +234,8 @@
     },
     {
       "path": "pkg.generated.mbti",
-      "bytes": 3542,
-      "sha256": "aaf6ecb0ce5967351ad37a535dac43af525e919ee56015b2fbe98b2471d58809"
+      "bytes": 3992,
+      "sha256": "cbf1e2e466550c117904396595fbda35267a78f8b39f3582d5ea24e55bc0b527"
     },
     {
       "path": "provenance.mbt",
@@ -255,19 +278,24 @@
       "sha256": "f3ed6addd02a4bf4729d038fea0792836e0986645c715943ffbbdfcc06813e49"
     },
     {
+      "path": "scripts/check-cli.mjs",
+      "bytes": 6264,
+      "sha256": "41f002d1d6ded4b9af458898eaa348d7f56f8dd8507d311c849ac7cd49cf0a10"
+    },
+    {
       "path": "scripts/cli.mjs",
-      "bytes": 1101,
-      "sha256": "8ce7f82ba96a92fdfb70b5345000950ace9c64d7ef97fc9c183d1e84c47e02b5"
+      "bytes": 4966,
+      "sha256": "96ae1a671c9a4a64297a79d0c0d93d1b28864770f0b152d37b36c10deb463fea"
     },
     {
       "path": "scripts/oracle.py",
-      "bytes": 7449,
-      "sha256": "48eb08a9ecd182bd449b5a57ffa6c74d4805326fc77ec2ab213b3b5199717e92"
+      "bytes": 11103,
+      "sha256": "9272a9c4b286705508c68faad84a0b4918e889c3b5c0663a17e87579890cb01b"
     },
     {
       "path": "scripts/verify.ps1",
-      "bytes": 2827,
-      "sha256": "277aa2403a7c188d567b83ea143c99b0091551390e71e13805cd43e19c7f987b"
+      "bytes": 2878,
+      "sha256": "a4594b200b56c8ec0f46d88d1afdaf0e6b3065ddd7437c62a3c385a406aceb3f"
     },
     {
       "path": "sensitivity.mbt",

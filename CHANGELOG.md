@@ -1,6 +1,22 @@
 # 变更记录
 
-本项目遵循语义化版本：主版本改动公开 API 的破坏性语义，次版本增加向后兼容能力，修订版本只修缺陷与文档。
+本项目遵循语义化版本：主版本改动公开 API 的破坏性语义，次版本增加向后兼容能力，修订版本只修缺陷与文档。处于 0.x 时次版本允许明确记录的兼容性收紧；0.6.0 对批处理未知字段改为严格拒绝，已有合法输入与省略新选项的响应保持兼容。
+
+## 0.6.0 — 2026-12-29
+
+### 新增
+
+- `inspection_priorities(p, probabilities, evidence)` 与公开记录 `InspectionPriority { token, prior, present, absent, delta, expected_variance_reduction }`：在当前证据下，为未固定且先验非退化的记录分别求固定真/假的根事件条件概率，按单次检查的预期结果方差下降 `prior*(1-prior)*delta²` 降序、token 升序排列。它是全方差公式中的 `Var(E[R|evidence,token])`，不是熵、互信息、因果效应或检查成本；先验为 0 或 1 的记录跳过。最多 128 个不同 token，每个候选两次条件计数，每次独立受 2,000,000 工作单位预算约束，失败时整体返回 `Err`。
+- `polynomial_from_json` 与 `relation_from_json` 公共解码：完整校验嵌套结构、必填字段、重复键、未知字段、类型、值域和规模，成功结果规范化；错误时不给出部分对象。批处理共用解码器，未知请求/项/多项式/关系/行字段改为拒绝。
+- JSON 协议新增可选布尔 `include_inspection_priorities`（默认关闭，`false` 等同省略）；可与 `evidence` 同用，在该证据下返回 `inspection_priorities`。扩展示例新增对应的五项请求并固定排序、数值和旧响应兼容断言。
+- `scripts/cli.mjs` 保留每个请求元素的原文转发给 MoonBit，按平台参数转义估算与命令长度动态分组，合并结果。接受 1000 个请求；重复键仍由 MoonBit 判定，单元素超过传输预算返回明确 JSON 错误。`scripts/check-cli.mjs` 用 15 项 Node 契约回归覆盖动态分组、恶意转义、重复键、未知字段、错误响应和预算边界。Windows 长度估算按 UTF-16 code units 计算（代理对一个 emoji 计 2），与系统命令口径一致；独立审计复现的 emoji 载荷 `ENAMETOOLONG` 缺陷已修复，单元素超预算会在启动子进程前返回约定的结构化错误。
+- `scripts/oracle.py` 新增独立世界枚举对账：48 组带证据的随机小公式、69 个候选排名/数值比较，验证全方差恒等式与条件概率。Seed 仍为 20261204。
+
+### 修正与验证
+
+- 更正文档中 `equi_join` 曾在数值上无法成立的双重遍历代价及自然连接前置检查的描述；明确实现校验后逐键比较左右每对行，`O(|L||R|k)`，不建哈希表。没有声称性能有未实测的提升。
+- `.github/workflows/check.yml` 增加扩展示例与实际 CLI 契约检查；本地 `scripts/verify.ps1` 同步运行 `check-cli.mjs`。
+- 完整本地结果见 `docs/VALIDATION.md` 的 0.6.0 节；历史 0.5.1 发布回执保留，不把本次改动计入旧版本。
 
 ## 0.5.1 — 2026-12-27
 
